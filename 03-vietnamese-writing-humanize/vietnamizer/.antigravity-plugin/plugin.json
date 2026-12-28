@@ -1,0 +1,22 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "vietnamizer",
+  "displayName": "Vietnamizer",
+  "description": "Viết và biên tập tiếng Việt tự nhiên hơn, giữ ý, dữ kiện, code và giọng người viết; hỏi “Vietnamizer làm được gì?” để xem tính năng và thiết lập giọng.",
+  "version": "0.16.7",
+  "logo": "./assets/icon.svg",
+  "skills": "./.plugin-skills/",
+  "author": {
+    "name": "Fioenix",
+    "url": "https://github.com/fioenix"
+  },
+  "homepage": "https://github.com/finolabs/vietnamizer",
+  "repository": "https://github.com/finolabs/vietnamizer",
+  "license": "MIT",
+  "keywords": ["vietnamese", "writing", "editing", "translation", "agent-skills"],
+  "suggestedPrompts": [
+    "Biên tập bản nháp tiếng Việt này, giữ nguyên ý và giọng người viết.",
+    "Rà phần tiếng Việt trong README này; giữ nguyên code, lệnh, trích dẫn và thuật ngữ.",
+    "Làm bản dịch sát từng chữ này đọc tự nhiên hơn, không thêm dữ kiện."
+  ]
+}

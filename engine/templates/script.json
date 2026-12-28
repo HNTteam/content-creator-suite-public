@@ -1,0 +1,122 @@
+{
+  "angle_id": "H01",
+  "title": "<tiêu đề>",
+  "format": "F01",
+  "cast_mode": "solo",
+  "hook": "<hook đã nghiên cứu>",
+  "review_notes": "<thời lượng ước tính, nguồn/giới hạn>",
+  "segments": [
+    {
+      "id": "SC01",
+      "speaker": "HOST",
+      "seconds": 60,
+      "text": "<hook đã nghiên cứu> <lời thoại>",
+      "visual": "<hình>",
+      "on_screen": "<chữ>",
+      "claim_ids": [
+        "K01"
+      ],
+      "production": {
+        "scene_id": "S01",
+        "location_id": "L01",
+        "purpose": "<vai trò trong câu chuyện>",
+        "characters": [
+          {
+            "id": "HOST",
+            "action": "<hành động>",
+            "expression": "<biểu cảm>"
+          }
+        ],
+        "shot": "<cỡ cảnh>",
+        "camera": "<góc máy/chuyển động>",
+        "transition": "<chuyển cảnh vào>",
+        "delivery": "<nhấn/ngắt>",
+        "music": "<nhạc hoặc không>",
+        "sfx": "<SFX hoặc không>",
+        "subtitles": "<cách hiển thị>",
+        "continuity": "<giữ gì từ cảnh trước>",
+        "assets": [
+          {
+            "type": "background",
+            "description": "<asset cần>",
+            "reference": "<tham chiếu hoặc chưa có>",
+            "status": "to_create"
+          }
+        ]
+      }
+    }
+  ],
+  "qa": {
+    "clarity": false,
+    "humor": false,
+    "hook": false,
+    "facts": false,
+    "meaning": false,
+    "native_voice": false,
+    "flow": false,
+    "brand": false,
+    "originality": false,
+    "rights": false,
+    "freshness": false,
+    "feasibility": false,
+    "score": 0,
+    "notes": "<kết quả review thật>"
+  },
+  "expert_review": null,
+  "platform_copy": {
+    "tiktok": "<copy hoặc không áp dụng kèm lý do>",
+    "facebook": "<copy hoặc không áp dụng kèm lý do>",
+    "youtube": "<copy hoặc không áp dụng kèm lý do>",
+    "thumbnail": "<copy hoặc không áp dụng kèm lý do>"
+  },
+  "production": {
+    "schema_version": "ice-production-1",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920",
+    "visual_style": "<phong cách và bối cảnh chung>",
+    "audio_direction": "<nhạc/âm thanh tổng thể>",
+    "subtitle_style": "<quy tắc phụ đề và safe zone>",
+    "continuity": "<nhận diện và chuyển tiếp>",
+    "cast": [
+      {
+        "id": "HOST",
+        "role": "<vai trò>",
+        "presence": "both",
+        "appearance": "<ngoại hình>",
+        "wardrobe": "<trang phục>",
+        "voice": "<giọng>",
+        "reference": "<mẫu hoặc cần duyệt>"
+      }
+    ],
+    "locations": [
+      {
+        "id": "L01",
+        "name": "<tên>",
+        "setting": "<mô tả không gian>",
+        "time": "<thời điểm>",
+        "lighting": "<ánh sáng>",
+        "props": "<đạo cụ>",
+        "reference": "<mẫu hoặc cần tạo>"
+      }
+    ]
+  },
+  "clarity": {
+    "question": "<câu hỏi người xem thật sự thắc mắc, lời đời thường>",
+    "answer": "<câu trả lời một câu người xem nói lại được>",
+    "steps": [
+      "<bước hiểu 1>",
+      "<bước hiểu 2>",
+      "<bước hiểu 3>"
+    ],
+    "key_numbers": [
+      "<số then chốt 1 (tối đa 3, trần 5)>"
+    ],
+    "terms": [
+      "<thuật ngữ: giải thích đời thường>"
+    ]
+  },
+  "humor": {
+    "level": 0,
+    "jokes": []
+  }
+}

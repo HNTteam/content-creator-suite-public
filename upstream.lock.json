@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "lastCheckedAt": "2026-12-25T08:11:55.064Z",
+  "skillsUpstream": {
+    "marketingskills": {
+      "repo": "https://github.com/coreyhaines31/marketingskills",
+      "targetGroup": "01-research-and-strategy",
+      "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+      "commitDate": "2026-12-21T16:21:05-08:00",
+      "syncedAt": "2026-12-22T04:28:24.324Z"
+    },
+    "social-media-research": {
+      "repo": "https://github.com/charlie947/social-media-skills",
+      "targetGroup": "01-research-and-strategy",
+      "commit": "0e2146f658ba863cf5fab6c63b106cdec17d405a",
+      "commitDate": "2026-12-24T20:28:33Z",
+      "syncedAt": "2026-12-25T03:16:08.644Z"
+    },
+    "social-media-creative": {
+      "repo": "https://github.com/charlie947/social-media-skills",
+      "targetGroup": "02-hooks-and-creative",
+      "commit": "0e2146f658ba863cf5fab6c63b106cdec17d405a",
+      "commitDate": "2026-12-24T20:28:33Z",
+      "syncedAt": "2026-12-25T03:16:13.660Z"
+    },
+    "jwynia-story-craft": {
+      "repo": "https://github.com/jwynia/agent-skills",
+      "targetGroup": "02-hooks-and-creative",
+      "commit": "e02ec7e226a6e4f8419fd3b88a1d8e472d421b32",
+      "commitDate": "2026-02-24T02:35:10Z",
+      "syncedAt": "2026-12-20T15:44:12.582Z"
+    },
+    "blader-humanizer": {
+      "repo": "https://github.com/blader/humanizer",
+      "targetGroup": "03-vietnamese-writing-humanize",
+      "commit": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+      "commitDate": "2026-12-20T08:47:45+09:00",
+      "syncedAt": "2026-12-20T15:44:15.746Z"
+    },
+    "finolabs-vietnamizer": {
+      "repo": "https://github.com/finolabs/vietnamizer",
+      "targetGroup": "03-vietnamese-writing-humanize",
+      "commit": "d8e5471ca8bf5e75604a09b58659bc0697f5c7bf",
+      "commitDate": "2026-12-16T23:13:14+07:00",
+      "syncedAt": "2026-12-20T15:44:20.630Z"
+    },
+    "vophuthinh-natural-writing": {
+      "repo": "https://github.com/vophuthinh/natural-writing",
+      "targetGroup": "03-vietnamese-writing-humanize",
+      "commit": "f95663c8f1f79ceee7ce83b2e9db36f6d50c3134",
+      "commitDate": "2026-10-14T00:14:39+07:00",
+      "syncedAt": "2026-12-20T15:44:22.770Z"
+    },
+    "monasprox-humanizer": {
+      "repo": "https://github.com/monasprox/humanizer",
+      "targetGroup": "03-vietnamese-writing-humanize",
+      "commit": "b969c4290e4e4841c16fda258338ef91511aaac9",
+      "commitDate": "2026-12-07T22:24:50+07:00",
+      "syncedAt": "2026-12-20T15:44:25.109Z"
+    },
+    "cuongducle-viet-humanize": {
+      "repo": "https://github.com/cuongducle/viet-humanize",
+      "targetGroup": "03-vietnamese-writing-humanize",
+      "commit": "f87e89984c6a70e4a884d8ed4182938b64958232",
+      "commitDate": "2026-10-06T09:41:43+07:00",
+      "syncedAt": "2026-12-20T15:44:28.359Z"
+    },
+    "longhang2004-vietnamese-humanizer": {
+      "repo": "https://github.com/longhang2004/vietnamese-humanizer",
+      "targetGroup": "03-vietnamese-writing-humanize",
+      "commit": "1e01e7153fee364a90d7530def259923908bb6a7",
+      "commitDate": "2026-12-07T14:19:38+07:00",
+      "syncedAt": "2026-12-20T15:44:33.563Z"
+    },
+    "thanhan-vietnamese-writer": {
+      "repo": "https://github.com/thanhan-a17/vietnamese-writer-skill",
+      "targetGroup": "03-vietnamese-writing-humanize",
+      "commit": "67ca09840aed2d2213c24c123cc680e26e24e3bd",
+      "commitDate": "2026-06-20T16:14:08+07:00",
+      "syncedAt": "2026-12-20T15:44:35.767Z"
+    },
+    "seastorm-vietnamese-human-writing": {
+      "repo": "https://github.com/Seastorm136/vietnamese-human-writing-skill",
+      "targetGroup": "03-vietnamese-writing-humanize",
+      "commit": "fcb14ee9af9bf72e0a933cfb2794b8aca277d8b8",
+      "commitDate": "2026-10-12T01:12:46+07:00",
+      "syncedAt": "2026-12-20T15:44:39.954Z"
+    },
+    "spoken-script": {
+      "repo": "https://github.com/ThomasPraun/spoken-script",
+      "targetGroup": "04-spoken-and-production-script",
+      "commit": "45f5326b7403fc1865fd4da8ee6ed0c3e383f66b",
+      "commitDate": "2026-12-24T14:45:36Z",
+      "syncedAt": "2026-12-25T03:16:25.098Z"
+    },
+    "video-production-skills": {
+      "repo": "https://github.com/SterlingChin/video-production-skills",
+      "targetGroup": "04-spoken-and-production-script",
+      "commit": "7c06790e9bc1d83662b749b2fa09e62fe8c2b1ef",
+      "commitDate": "2026-09-19T21:38:05-07:00",
+      "syncedAt": "2026-12-20T15:44:47.246Z"
+    },
+    "caveman-internal": {
+      "repo": "https://github.com/juliusbrussee/caveman",
+      "targetGroup": "06-handoff-and-efficiency",
+      "commit": "95227c7c981aa64e97c2398cb3d704e2612fe4b7",
+      "commitDate": "2026-12-22T19:28:38-08:00",
+      "syncedAt": "2026-12-24T02:46:30.115Z"
+    }
+  }
+}

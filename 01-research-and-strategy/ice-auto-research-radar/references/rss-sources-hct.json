@@ -1,0 +1,82 @@
+{
+  "version": "3.0.0",
+  "windowHours": 48,
+  "timezone": "Asia/Ho_Chi_Minh",
+  "description": "Nguồn RSS miễn phí mẫu về tài chính, hàng hóa và kinh tế đời sống. Đổi theo chủ đề kênh của bạn.",
+  "googleNewsFeeds": [
+    {
+      "id": "gn-nguyen-lieu-cong-nghiep",
+      "label": "Nguyên liệu công nghiệp (Cà phê, Cacao, Đường, Cao su, Bông)",
+      "pillarHint": ["C01", "C09"],
+      "layerHint": "A",
+      "url": "https://news.google.com/rss/search?q=(gia+ca+phe+OR+gia+cacao+OR+gia+duong+OR+gia+cao+su+OR+gia+bong)+when:2d&hl=vi&gl=VN&ceid=VN:vi"
+    },
+    {
+      "id": "gn-nong-san-chuoi-cung-ung",
+      "label": "Nông sản & Chuỗi cung ứng (Ngô, Đậu tương, Lúa mì, Logistics)",
+      "pillarHint": ["C03", "C09"],
+      "layerHint": "A",
+      "url": "https://news.google.com/rss/search?q=(gia+lua+mi+OR+dau+tuong+OR+gia+ngo+OR+chuoi+cung+ung+toan+cau)+when:2d&hl=vi&gl=VN&ceid=VN:vi"
+    },
+    {
+      "id": "gn-nang-luong-kim-loai",
+      "label": "Năng lượng & Kim loại công nghiệp (Dầu thô, Khí đốt, Đồng, Bạc)",
+      "pillarHint": ["C03", "C04"],
+      "layerHint": "B",
+      "url": "https://news.google.com/rss/search?q=(gia+dau+tho+OR+khi+tu+nhien+OR+gia+dong+kim+loai+OR+gia+bac)+when:2d&hl=vi&gl=VN&ceid=VN:vi"
+    },
+    {
+      "id": "gn-hang-hoa-phai-sinh-mxv",
+      "label": "Hàng hóa phái sinh, MXV & Phòng hộ giá doanh nghiệp",
+      "pillarHint": ["C02", "C10"],
+      "layerHint": "B",
+      "url": "https://news.google.com/rss/search?q=(MXV+OR+hang+hoa+phai+sinh+OR+so+giao+dich+hang+hoa+OR+phong+ho+gia)+when:2d&hl=vi&gl=VN&ceid=VN:vi"
+    },
+    {
+      "id": "gn-kinh-te-doi-song-hanh-vi",
+      "label": "Kinh tế đời sống, Sức mua, Định giá & Tài chính hành vi",
+      "pillarHint": ["C01", "C04", "C05", "C08"],
+      "layerHint": "C",
+      "url": "https://news.google.com/rss/search?q=(suc+mua+OR+lam+phat+OR+chi+phi+nguyen+lieu+OR+tam+ly+FOMO+dau+tu)+when:2d&hl=vi&gl=VN&ceid=VN:vi"
+    },
+    {
+      "id": "gn-global-commodities-en",
+      "label": "Global Commodities & Supply Chain (EN — Bloomberg/Reuters/FT via Google News)",
+      "pillarHint": ["C03", "C09", "C10"],
+      "layerHint": "B",
+      "url": "https://news.google.com/rss/search?q=(commodities+OR+copper+OR+coffee+futures+OR+crude+oil+supply+chain+OR+hedging)+when:2d&hl=en-US&gl=US&ceid=US:en"
+    }
+  ],
+  "youtubeFeeds": [
+    {
+      "id": "yt-cnbc",
+      "label": "CNBC (Global Supply Chain & Business Explainers)",
+      "channelId": "UCvJJ_dzjViJCoLf5uKUTwoA",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCvJJ_dzjViJCoLf5uKUTwoA"
+    },
+    {
+      "id": "yt-bloomberg-originals",
+      "label": "Bloomberg Originals (Global Economy, Commodities & Energy)",
+      "channelId": "UCUMZ7gohGI9HcU9VNsr2FJQ",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCUMZ7gohGI9HcU9VNsr2FJQ"
+    },
+    {
+      "id": "yt-vox",
+      "label": "Vox (Everyday Objects & Hidden Systems)",
+      "channelId": "UCLXo7UDZvByw2ixzpQCufnA",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLXo7UDZvByw2ixzpQCufnA"
+    },
+    {
+      "id": "yt-economics-explained",
+      "label": "Economics Explained (Macroeconomics & Commodity Flows)",
+      "channelId": "UCZ4AMrDcNrfy3X6nsU8-rPg",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZ4AMrDcNrfy3X6nsU8-rPg"
+    },
+    {
+      "id": "yt-plain-bagel",
+      "label": "The Plain Bagel (Personal & Behavioral Finance)",
+      "channelId": "UCFCEuCsyWP0YkP3CZ3Mr01Q",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCFCEuCsyWP0YkP3CZ3Mr01Q"
+    }
+  ]
+}

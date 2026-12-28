@@ -1,0 +1,45 @@
+{
+  "as_of": "2026-12-17",
+  "coverage": "TEMPLATE ONLY — yêu cầu riêng, chưa quét trend",
+  "topics": [
+    {
+      "id": "T01",
+      "title": "<câu hỏi>",
+      "pillar": "C01",
+      "why_now": "Yêu cầu trực tiếp của người dùng",
+      "angle": "<góc khai thác>",
+      "kind": "uncertain",
+      "confidence": "medium",
+      "signals": [],
+      "scores": {
+        "curiosity": 5,
+        "value": 5,
+        "verification": 4,
+        "visual": 4,
+        "brand": 5,
+        "feasibility": 4
+      },
+      "opportunity": 0,
+      "tier": "CORE",
+      "vibe": "VB01",
+      "scope_link": "<liên hệ trực tiếp>",
+      "scope_check": {
+        "passed": true,
+        "rationale": "<giải thích>"
+      }
+    }
+  ],
+  "input_mode": "scoped_discovery",
+  "user_brief": {
+    "request": "<nguyên văn yêu cầu của anh>",
+    "constraints": [],
+    "references": []
+  },
+  "guided": {
+    "request": "<nguyên văn>",
+    "scope": "<phạm vi>",
+    "constraints": [],
+    "exclusions": [],
+    "recommended": "T01"
+  }
+}

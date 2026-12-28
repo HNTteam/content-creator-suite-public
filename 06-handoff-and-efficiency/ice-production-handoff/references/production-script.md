@@ -1,0 +1,25 @@
+# Production Script Engine — V1.0.2
+Chỉ load ở G3/Handoff với video. Script phải đủ cho editor hiểu ý đồ dựng, không phải chỉ lời thoại + gợi ý chung chung. Bản duyệt G3 bao gồm **cả lời thoại và chỉ dẫn dựng**. Không sinh asset, không bắt buộc render storyboard trước khi duyệt nội dung. Không tách thành cổng duyệt thứ tư.
+
+## 1. Chọn mức chi tiết theo format
+- Mỗi segment là một shot hoặc beat hình ảnh có thể dựng được, giữ một speaker hoặc NONE trong một segment. Nếu đổi người nói, bối cảnh, góc máy đáng kể hoặc hành động chính, tách segment; nhiều segment có thể chung `scene_id`. Ưu tiên 2–8s/beat khi hợp nhịp, không chia cứng; cảnh dài có thể giữ nguyên nếu có chủ ý. Giữ tổng seconds đúng G2; timecode cộng dồn tự động, không tự khai báo thời gian chồng lấn. Thời lượng integer giây là dự kiến, editor chỉnh frame sau khi thu thật. Nếu có nhạc/tiếng nền kéo qua shot, ghi continuity, không nhân đôi thời lượng.
+- Solo: vai chính, hành động và biểu cảm, có thể cắt sang B-roll không nhân vật. Dialogue/multi: mỗi vai có ID và giọng riêng; ghi cả người nghe nếu xuất hiện, phản ứng, eyeline/không gian. Narrator/documentary: giọng off-screen, footage/B-roll/đồ họa, không dựng nhân vật thừa. Silent: speaker NONE, text rỗng, kể bằng hình/chữ; không tạo lời thoại. Written F15: dùng script-written.json, không tạo scene.
+- Nếu dùng Cung và Cầu, chỉ khi người dùng chọn; áp dụng hồ sơ nhân vật, bối cảnh và giọng mà người dùng cung cấp và đã duyệt. Không ép cả hai xuất hiện; concept hoặc voice demo chưa duyệt ghi rõ pending. Neutral: không tự chèn logo, nhân vật hay trang phục cố định. Không bắt buộc animation, có thể footage thật, motion graphics, host, hybrid.
+
+## 2. Contract JSON
+`templates/script.json` là video; `script-written.json` là F15. Điền từ bản G2 đã duyệt, không giữ placeholder. Mọi video mới cần `production` ở cấp script:
+- `schema_version`: ice-production-1; `aspect_ratio`, `resolution` khớp nhau, mặc định 9:16 / 1080x1920 trừ khi brief khác.
+- `visual_style`, `audio_direction`, `subtitle_style`, `continuity`: nhịp, chất liệu, nhận diện, ánh sáng/âm thanh, bố cục phụ đề safe-zone, quy tắc nối cảnh.
+- `cast`: danh sách ID duy nhất. `role`, `presence` (on_screen/voice_only/both), `appearance`, `wardrobe`, `voice`, `reference`. Với narrator không lộ diện ghi “không áp dụng” ngoại hình/trang phục; với nhân vật không thoại ghi “không thoại”. Reference ghi tên/version của mẫu thực có hoặc cần tạo/duyệt, không bịa ID tài sản. ID phải khớp speaker trong segment. Cast rỗng khi không cần người hay giọng.
+- `locations`: danh sách bối cảnh có ID, `name`, `setting` (không gian, layout/đồ vật), `time` (thời điểm/ánh sáng ngày hoặc không áp dụng), `lighting`, `props`, `reference`. Data stage/footage/motion graphics cũng có location mô tả phù hợp; có thể dùng lại bối cảnh giữa các scene.
+
+Mỗi segment giữ `id`, `speaker`, `seconds`, `text`, `visual`, `on_screen`, `claim_ids`; bổ sung `production`:
+- `scene_id`, `location_id`: cùng scene phải cùng location; đổi địa điểm thì đổi scene ID; `purpose`: vai trò trong mạch kể.
+- `characters`: các vai xuất hiện trên hình, mỗi vai có `id`, `action`, `expression`; [] nếu không ai xuất hiện; speaker off-screen không cần nằm trong danh sách này.
+- `shot`: toàn/trung/cận/over-shoulder/POV/macro/graphic; `camera`: góc, hướng và chuyển động; `transition`: cách vào beat (cut, dissolve, match cut, hold...). `visual` nói rõ hình gì, hành động gì, bố cục, graphic/biểu đồ ra sao, không viết “hình minh họa phù hợp” chung chung.
+- `delivery`: cách đọc, cảm xúc, nhấn/ngắt, khoảng nghỉ nếu có; `music`, `sfx`: nhạc và âm môi trường/hiệu ứng; `subtitles`: nhịp chữ/hiển thị; `on_screen` là chữ đồ họa chính xác, không trộn note với text thoại.
+- `assets`: danh sách {type, description, reference, status}; status to_create/to_source/reference_only/provided_pending_review. Ghi footage/đạo cụ/background/graphic cần tìm hoặc tạo, nguồn/phiên bản nếu có. [] nếu không cần riêng. Không gắn asset approval khi chưa có bằng chứng. Đồ thị/số trên hình cũng phải khớp claim ledger, minh họa phải rõ là minh họa.
+- `continuity`: vị trí, trang phục, đạo cụ, ánh sáng, eyeline, hướng chuyển động, nhạc hoặc motif nối cảnh. Ghi “không áp dụng” có lý do nếu cảnh không cần.
+
+## 3. Trình duyệt và bàn giao
+Sau QA, submit script rồi chạy `review <id>` để render Markdown bản G3. Cho user xem toàn bộ lời thoại theo từng timecode kèm note dựng, danh sách cast/location, QA/nguồn/giới hạn; có thể lưu Markdown review thành file nếu dài nhưng không bỏ sót shot. Dừng. Sửa note dựng cũng cần revision G3 mới vì đã khóa chung với thoại. Đổi angle, cast mode, hook, thời lượng đã duyệt hoặc claim cốt lõi quay G2. Sau duyệt, export bản production-script.md + shot-list.csv + video-edit-brief.json + voice-cues.json; không viết lại lời thoại. CSV là timeline dự kiến, JSON là dữ liệu đầy đủ; voiceover.txt chỉ là lời thoại sạch. Chưa có đo timing thật, tạo asset hoặc dựng video trong ICE. Editor phải kiểm master, quyền, tính khả thi và timing thực trước sản xuất.

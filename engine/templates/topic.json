@@ -1,0 +1,34 @@
+{
+  "as_of": "2026-12-17",
+  "coverage": "TEMPLATE ONLY — thay bằng phạm vi thực sự truy cập",
+  "topics": [
+    {
+      "id": "T01",
+      "title": "<câu hỏi>",
+      "pillar": "C01",
+      "why_now": "<tín hiệu hoặc evergreen>",
+      "angle": "<góc khai thác>",
+      "kind": "evergreen",
+      "confidence": "medium",
+      "signals": [
+        {
+          "url": "https://example.invalid/replace",
+          "observed": "2026-12-17",
+          "published": "unknown",
+          "signal": "<bằng chứng thật>",
+          "region": "Việt Nam"
+        }
+      ],
+      "scores": {
+        "curiosity": 5,
+        "value": 5,
+        "verification": 4,
+        "visual": 4,
+        "brand": 5,
+        "feasibility": 4
+      },
+      "opportunity": 0
+    }
+  ],
+  "input_mode": "trend_scan"
+}

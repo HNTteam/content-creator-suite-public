@@ -1,0 +1,193 @@
+{
+  "version": "1.1.0",
+  "description": "Single source of truth for upstream GitHub repositories in Content Creator Suite (14 auto-synced Agent Skill repos + 1 research methodology reference repo; \"exclude\" lists paths never copied into the suite). Enables offline-safe local snapshots AND automatic GitHub sync on deploy/run.",
+  "skillsUpstream": [
+    {
+      "id": "marketingskills",
+      "name": "Marketing Skills (Content Strategy & Copywriting)",
+      "repo": "https://github.com/coreyhaines31/marketingskills",
+      "gitUrl": "https://github.com/coreyhaines31/marketingskills.git",
+      "branch": "main",
+      "targetGroup": "01-research-and-strategy",
+      "syncRules": [
+        { "sourceSubdir": "skills/content-strategy", "mode": "single", "destName": "mkt-content-strategy" },
+        { "sourceSubdir": "skills/copywriting", "mode": "single", "destName": "mkt-copywriting" },
+        { "sourceSubdir": "skills/copy-editing", "mode": "single", "destName": "mkt-copy-editing" },
+        { "sourceSubdir": "skills/social", "mode": "single", "destName": "mkt-social" }
+      ]
+    },
+    {
+      "id": "social-media-research",
+      "name": "Social Media Skills (Niche Research, Matrix, Analytics)",
+      "repo": "https://github.com/charlie947/social-media-skills",
+      "gitUrl": "https://github.com/charlie947/social-media-skills.git",
+      "branch": "main",
+      "targetGroup": "01-research-and-strategy",
+      "syncRules": [
+        { "sourceSubdir": "skills/niche-research", "mode": "single", "destName": "social-niche-research" },
+        { "sourceSubdir": "skills/content-matrix", "mode": "single", "destName": "social-content-matrix" },
+        { "sourceSubdir": "skills/analytics-dashboard", "mode": "single", "destName": "social-analytics-dashboard" }
+      ]
+    },
+    {
+      "id": "social-media-creative",
+      "name": "Social Media Skills (Hooks, Voice, Reels, Posts)",
+      "repo": "https://github.com/charlie947/social-media-skills",
+      "gitUrl": "https://github.com/charlie947/social-media-skills.git",
+      "branch": "main",
+      "targetGroup": "02-hooks-and-creative",
+      "syncRules": [
+        { "sourceSubdir": "skills/hook-generator", "mode": "single", "destName": "social-hook-generator" },
+        { "sourceSubdir": "skills/voice-builder", "mode": "single", "destName": "social-voice-builder" },
+        { "sourceSubdir": "skills/reels-scripting", "mode": "single", "destName": "social-reels-scripting" },
+        { "sourceSubdir": "skills/post-writer", "mode": "single", "destName": "social-post-writer" },
+        { "sourceSubdir": "skills/post-scorer", "mode": "single", "destName": "social-post-scorer" }
+      ]
+    },
+    {
+      "id": "jwynia-story-craft",
+      "name": "Jwynia Agent Skills (Dialogue, Humor & Voice Diagnostics)",
+      "repo": "https://github.com/jwynia/agent-skills",
+      "gitUrl": "https://github.com/jwynia/agent-skills.git",
+      "branch": "main",
+      "targetGroup": "02-hooks-and-creative",
+      "syncRules": [
+        { "sourceSubdir": "skills/creative/fiction/character/dialogue", "mode": "single", "destName": "story-dialogue" },
+        { "sourceSubdir": "skills/creative/humor/joke-engineering", "mode": "single", "destName": "story-joke-engineering" },
+        { "sourceSubdir": "skills/general/writing/analysis/voice-analysis", "mode": "single", "destName": "story-voice-analysis" }
+      ]
+    },
+    {
+      "id": "blader-humanizer",
+      "name": "Blader Humanizer (De-AI Generic Prose)",
+      "repo": "https://github.com/blader/humanizer",
+      "gitUrl": "https://github.com/blader/humanizer.git",
+      "branch": "main",
+      "targetGroup": "03-vietnamese-writing-humanize",
+      "syncRules": [
+        { "sourceSubdir": "skills/humanizer", "mode": "single", "destName": "humanizer" }
+      ]
+    },
+    {
+      "id": "finolabs-vietnamizer",
+      "name": "Finolabs Vietnamizer (Native Vietnamese Voice)",
+      "repo": "https://github.com/finolabs/vietnamizer",
+      "gitUrl": "https://github.com/finolabs/vietnamizer.git",
+      "branch": "main",
+      "targetGroup": "03-vietnamese-writing-humanize",
+      "syncRules": [
+        { "sourceSubdir": ".", "mode": "root", "destName": "vietnamizer" }
+      ]
+    },
+    {
+      "id": "vophuthinh-natural-writing",
+      "name": "Natural Writing (Concrete Native Phrasing)",
+      "repo": "https://github.com/vophuthinh/natural-writing",
+      "gitUrl": "https://github.com/vophuthinh/natural-writing.git",
+      "branch": "main",
+      "targetGroup": "03-vietnamese-writing-humanize",
+      "syncRules": [
+        { "sourceSubdir": ".", "mode": "root", "destName": "natural-writing" }
+      ]
+    },
+    {
+      "id": "monasprox-humanizer",
+      "name": "Monasprox Humanizer (Contextual Vietnamese Dialogue)",
+      "repo": "https://github.com/monasprox/humanizer",
+      "gitUrl": "https://github.com/monasprox/humanizer.git",
+      "branch": "main",
+      "targetGroup": "03-vietnamese-writing-humanize",
+      "syncRules": [
+        { "sourceSubdir": ".", "mode": "root", "destName": "monasprox-humanizer" }
+      ]
+    },
+    {
+      "id": "cuongducle-viet-humanize",
+      "name": "Viet Humanize (Vietnamese Naturalness & Lint)",
+      "repo": "https://github.com/cuongducle/viet-humanize",
+      "gitUrl": "https://github.com/cuongducle/viet-humanize.git",
+      "branch": "main",
+      "targetGroup": "03-vietnamese-writing-humanize",
+      "exclude": ["corpus", "research"],
+      "syncRules": [
+        { "sourceSubdir": ".", "mode": "root", "destName": "viet-humanize" }
+      ]
+    },
+    {
+      "id": "longhang2004-vietnamese-humanizer",
+      "name": "Vietnamese Humanizer Suite (4 Specialized Skills)",
+      "repo": "https://github.com/longhang2004/vietnamese-humanizer",
+      "gitUrl": "https://github.com/longhang2004/vietnamese-humanizer.git",
+      "branch": "main",
+      "targetGroup": "03-vietnamese-writing-humanize",
+      "syncRules": [
+        { "sourceSubdir": "skills", "mode": "children", "prefix": "vi-" }
+      ]
+    },
+    {
+      "id": "thanhan-vietnamese-writer",
+      "name": "Vietnamese Writer Skill (Native Writing Guide)",
+      "repo": "https://github.com/thanhan-a17/vietnamese-writer-skill",
+      "gitUrl": "https://github.com/thanhan-a17/vietnamese-writer-skill.git",
+      "branch": "main",
+      "targetGroup": "03-vietnamese-writing-humanize",
+      "syncRules": [
+        { "sourceSubdir": ".", "mode": "root", "destName": "vietnamese-writer-skill" }
+      ]
+    },
+    {
+      "id": "seastorm-vietnamese-human-writing",
+      "name": "Vietnamese Human Writing (Editorial Pass)",
+      "repo": "https://github.com/Seastorm136/vietnamese-human-writing-skill",
+      "gitUrl": "https://github.com/Seastorm136/vietnamese-human-writing-skill.git",
+      "branch": "main",
+      "targetGroup": "03-vietnamese-writing-humanize",
+      "syncRules": [
+        { "sourceSubdir": "skills/vietnamese-human-writing", "mode": "single", "destName": "vietnamese-human-writing" }
+      ]
+    },
+    {
+      "id": "spoken-script",
+      "name": "Spoken Script (Writing for Speech & Timing)",
+      "repo": "https://github.com/ThomasPraun/spoken-script",
+      "gitUrl": "https://github.com/ThomasPraun/spoken-script.git",
+      "branch": "main",
+      "targetGroup": "04-spoken-and-production-script",
+      "syncRules": [
+        { "sourceSubdir": ".", "mode": "root", "destName": "spoken-script" }
+      ]
+    },
+    {
+      "id": "video-production-skills",
+      "name": "Video Production Skills (Narration & Scriptwriter)",
+      "repo": "https://github.com/SterlingChin/video-production-skills",
+      "gitUrl": "https://github.com/SterlingChin/video-production-skills.git",
+      "branch": "main",
+      "targetGroup": "04-spoken-and-production-script",
+      "syncRules": [
+        { "sourceSubdir": "skills/video-production", "mode": "single", "destName": "video-production" },
+        { "sourceSubdir": "skills/video-scriptwriter", "mode": "single", "destName": "video-scriptwriter" }
+      ]
+    },
+    {
+      "id": "caveman-internal",
+      "name": "Caveman Compress (Internal Notes Only — Never Scripts)",
+      "repo": "https://github.com/juliusbrussee/caveman",
+      "gitUrl": "https://github.com/juliusbrussee/caveman.git",
+      "branch": "main",
+      "targetGroup": "06-handoff-and-efficiency",
+      "syncRules": [
+        { "sourceSubdir": "skills/caveman-compress", "mode": "single", "destName": "caveman-compress" }
+      ]
+    }
+  ],
+  "referenceUpstream": [
+    {
+      "id": "ai-research-skills",
+      "name": "AI Research Skills (Evidence Organization Reference — ML skills not bulk-installed)",
+      "repo": "https://github.com/orchestra-research/AI-research-SKILLs",
+      "stage": "01-research-and-strategy",
+      "appliedIn": "01-research-and-strategy/ice-deep-research"
+    }
+  ]
+}

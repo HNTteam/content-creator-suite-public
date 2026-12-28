@@ -1,0 +1,11 @@
+{
+  "name": "Vietnamizer",
+  "tagline": "Giúp AI viết tiếng Việt\n“con người” nhất có thể.",
+  "mark": "../assets/icon-dark.svg",
+  "input": "Đội đã làm việc chăm chỉ\nđể đạt được mục tiêu quý.",
+  "output": "Cả đội đã làm việc chăm chỉ\nđể đạt được mục tiêu quý.\n\nV20 · thiếu một tiếng\nVietnamizer 0.16.1",
+  "footer": [
+    "Skill cho **Claude Code**, **Codex** và **Antigravity**",
+    "MIT, github.com/finolabs/vietnamizer"
+  ]
+}

@@ -1,0 +1,25 @@
+ice-workspace/
+workspace.local.json
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+node_modules/
+
+# Bản sao lưu cũ và phần bộ cài tự sinh lại
+_backup/
+
+# Định hướng kênh và hồ sơ riêng: chỉ nằm trên máy của chủ kênh
+/private/
+/.claude/
+/.agents/
+/.cursor/
+
+# Khoá bí mật
+.env
+.env.*
+*.pem
+*.key
+
+# Sao lưu khi chạy cap-nhat.cmd
+_cap-nhat-sao-luu/

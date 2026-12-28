@@ -1,0 +1,207 @@
+{
+  "suite": "Hệ thống Content Creator Suite (đầu ra cuối: Script + Voice Over đúng vibe cho bộ Edit; 7 bộ phận, 41 skill, 6 hướng nội dung, 3 cổng duyệt G1/G2/G3, vòng tự học)",
+  "version": "1.10.0",
+  "iceEngineVersion": "1.7.1",
+  "emotionGuide": "00-orchestrator/ice-guided-workflow/references/emotion.md",
+  "emotionTags": "engine/emotion-tags.json",
+  "naturalGuide": "00-orchestrator/ice-guided-workflow/references/natural.md",
+  "cloneGuide": "00-orchestrator/ice-guided-workflow/references/clone-video.md",
+  "storycraftGuide": "00-orchestrator/ice-guided-workflow/references/storycraft.md",
+  "humorGuide": "00-orchestrator/ice-guided-workflow/references/humor.md",
+  "skillGroups": [
+    "00-orchestrator",
+    "01-research-and-strategy",
+    "02-hooks-and-creative",
+    "03-vietnamese-writing-humanize",
+    "04-spoken-and-production-script",
+    "05-qa-and-editorial-memory",
+    "06-handoff-and-efficiency"
+  ],
+  "defaultWorkspacePaths": {
+    "iceWorkspace": "./ice-workspace",
+    "videoSuite": "../video-skills-suite",
+    "delivery": "../Phòng Content"
+  },
+  "gates": [
+    {
+      "id": "G1",
+      "stage": "topic",
+      "label": "Cổng 1: Chốt Chủ đề / Phạm vi & Vibe (VB01–VB12; CORE -> EXTENDED -> EXPLORER hoặc Brief riêng)"
+    },
+    {
+      "id": "G2",
+      "stage": "direction",
+      "label": "Cổng 2: Chốt Hướng kể, Hook nguyên văn, Format (F01–F15) & Voice (V01–V10)"
+    },
+    {
+      "id": "G3",
+      "stage": "script",
+      "label": "Cổng 3: Duyệt Script + Voice Over theo timecode (lời đọc, chữ lớn, ý đồ hình, cách đọc) + QA 12 Hard Gates (Rubric >= 90)"
+    }
+  ],
+  "tracks": {
+    "ice-full-episode": {
+      "label": "Hướng 1: Trọn gói 1 tập (Săn tin 48h -> Chủ đề + Vibe -> Nghiên cứu -> Hook -> Script + VO -> Bàn giao bộ Edit)",
+      "bestFor": [
+        "Tìm content mới hôm nay/tuần này hoặc khám phá chủ đề hẹp",
+        "Đi đủ G1 -> G2 -> G3, xuất gói script-vo và handoff sang video-skills-suite"
+      ],
+      "skills": [
+        "00-orchestrator/content-pipeline-router",
+        "00-orchestrator/ice-guided-workflow",
+        "01-research-and-strategy/ice-trend-radar",
+        "01-research-and-strategy/ice-auto-research-radar",
+        "01-research-and-strategy/ice-deep-research",
+        "01-research-and-strategy/mkt-content-strategy",
+        "01-research-and-strategy/social-niche-research",
+        "02-hooks-and-creative/ice-creative-direction",
+        "02-hooks-and-creative/social-hook-generator",
+        "02-hooks-and-creative/story-dialogue",
+        "02-hooks-and-creative/story-joke-engineering",
+        "03-vietnamese-writing-humanize/ice-human-writing",
+        "03-vietnamese-writing-humanize/vietnamizer",
+        "03-vietnamese-writing-humanize/viet-humanize",
+        "03-vietnamese-writing-humanize/vi-translationese-cleaner-vi",
+        "04-spoken-and-production-script/ice-production-script",
+        "04-spoken-and-production-script/spoken-script",
+        "04-spoken-and-production-script/video-scriptwriter",
+        "05-qa-and-editorial-memory/ice-editorial-qa",
+        "05-qa-and-editorial-memory/ice-editorial-memory",
+        "06-handoff-and-efficiency/ice-production-handoff"
+      ]
+    },
+    "ice-user-brief": {
+      "label": "Hướng 2: Từ brief / chủ đề / link riêng (G1-B -> Nghiên cứu kiểm chứng -> Hook -> Script + VO -> Bàn giao)",
+      "bestFor": [
+        "Người dùng đã có sẵn chủ đề, câu hỏi, link hoặc tài liệu riêng",
+        "Không quét trend mặc định nhưng vẫn giữ đủ chuẩn kiểm chứng Evidence-First và 3 cổng duyệt"
+      ],
+      "skills": [
+        "00-orchestrator/content-pipeline-router",
+        "00-orchestrator/ice-guided-workflow",
+        "01-research-and-strategy/ice-trend-radar",
+        "01-research-and-strategy/ice-auto-research-radar",
+        "01-research-and-strategy/ice-deep-research",
+        "02-hooks-and-creative/ice-creative-direction",
+        "03-vietnamese-writing-humanize/ice-human-writing",
+        "03-vietnamese-writing-humanize/vietnamizer",
+        "03-vietnamese-writing-humanize/natural-writing",
+        "04-spoken-and-production-script/ice-production-script",
+        "04-spoken-and-production-script/spoken-script",
+        "05-qa-and-editorial-memory/ice-editorial-qa",
+        "05-qa-and-editorial-memory/ice-editorial-memory",
+        "06-handoff-and-efficiency/ice-production-handoff"
+      ]
+    },
+    "vo-polish": {
+      "label": "Hướng 3: Có bản nháp -> viết lại thành Script + VO đúng vibe (khử mùi AI, khử văn dịch, Fact Lock)",
+      "bestFor": [
+        "Đã có bản nháp, kịch bản hoặc bài viết nghe khô, giống văn dịch hoặc mùi AI",
+        "Cần ra lời đọc đúng vibe, giữ nguyên số liệu, sẵn sàng thu/TTS"
+      ],
+      "skills": [
+        "00-orchestrator/content-pipeline-router",
+        "00-orchestrator/ice-guided-workflow",
+        "03-vietnamese-writing-humanize/ice-human-writing",
+        "03-vietnamese-writing-humanize/humanizer",
+        "03-vietnamese-writing-humanize/vietnamizer",
+        "03-vietnamese-writing-humanize/natural-writing",
+        "03-vietnamese-writing-humanize/monasprox-humanizer",
+        "03-vietnamese-writing-humanize/viet-humanize",
+        "03-vietnamese-writing-humanize/vi-humanizer-vi",
+        "03-vietnamese-writing-humanize/vi-translationese-cleaner-vi",
+        "03-vietnamese-writing-humanize/vi-style-guide-vi",
+        "03-vietnamese-writing-humanize/vi-grammar-checker-vi",
+        "03-vietnamese-writing-humanize/vietnamese-writer-skill",
+        "03-vietnamese-writing-humanize/vietnamese-human-writing",
+        "05-qa-and-editorial-memory/ice-editorial-qa",
+        "04-spoken-and-production-script/ice-production-script",
+        "04-spoken-and-production-script/spoken-script",
+        "05-qa-and-editorial-memory/ice-editorial-memory",
+        "06-handoff-and-efficiency/ice-production-handoff"
+      ]
+    },
+    "script-vo-handoff": {
+      "label": "Hướng 4: Thoại đã chốt -> chuẩn hóa gói Script + VO (ice-handoff-3) -> handoff vào 00-intake/script/",
+      "bestFor": [
+        "Đã có lời đọc chốt, cần thêm chữ lớn, ý đồ hình, cách đọc, khối giọng và đóng gói",
+        "Bàn giao thẳng sang dự án trong video-skills-suite"
+      ],
+      "skills": [
+        "00-orchestrator/content-pipeline-router",
+        "00-orchestrator/ice-guided-workflow",
+        "04-spoken-and-production-script/ice-production-script",
+        "04-spoken-and-production-script/spoken-script",
+        "04-spoken-and-production-script/video-scriptwriter",
+        "05-qa-and-editorial-memory/ice-editorial-qa",
+        "05-qa-and-editorial-memory/ice-editorial-memory",
+        "06-handoff-and-efficiency/ice-production-handoff"
+      ]
+    },
+    "social-hooks-posts": {
+      "label": "Hướng 5: Nhanh hook, ma trận content, caption / bài social (không qua bộ Edit)",
+      "bestFor": [
+        "Cần gấp 2–4 hook viral, ma trận ý tưởng theo tuần hoặc bài viết biên tập Facebook/Threads/LinkedIn",
+        "Kết hợp DNA Cung & Cầu với bộ Marketing & Social Media Skills"
+      ],
+      "skills": [
+        "00-orchestrator/content-pipeline-router",
+        "01-research-and-strategy/ice-auto-research-radar",
+        "01-research-and-strategy/mkt-content-strategy",
+        "01-research-and-strategy/mkt-copywriting",
+        "01-research-and-strategy/mkt-social",
+        "01-research-and-strategy/social-content-matrix",
+        "02-hooks-and-creative/ice-creative-direction",
+        "02-hooks-and-creative/social-hook-generator",
+        "02-hooks-and-creative/social-voice-builder",
+        "02-hooks-and-creative/social-post-writer",
+        "02-hooks-and-creative/social-post-scorer",
+        "03-vietnamese-writing-humanize/ice-human-writing",
+        "03-vietnamese-writing-humanize/vietnamizer"
+      ]
+    },
+    "clone-video-mau": {
+      "label": "Hướng 6: Clone script từ video mẫu (Tách lời -> Giải phẫu công thức -> G1 -> G2 -> Script + VO mới -> Kiểm trùng -> Bàn giao)",
+      "bestFor": [
+        "Có link hoặc file video mẫu, muốn script chạy theo công thức đó với nội dung và câu chữ của mình",
+        "Làm lại script từ video của chính mình"
+      ],
+      "guide": "00-orchestrator/ice-guided-workflow/references/clone-video.md",
+      "skills": [
+        "00-orchestrator/content-pipeline-router",
+        "00-orchestrator/ice-guided-workflow",
+        "01-research-and-strategy/ice-trend-radar",
+        "01-research-and-strategy/ice-auto-research-radar",
+        "01-research-and-strategy/ice-deep-research",
+        "02-hooks-and-creative/ice-creative-direction",
+        "03-vietnamese-writing-humanize/ice-human-writing",
+        "03-vietnamese-writing-humanize/vietnamizer",
+        "03-vietnamese-writing-humanize/natural-writing",
+        "04-spoken-and-production-script/ice-production-script",
+        "04-spoken-and-production-script/spoken-script",
+        "05-qa-and-editorial-memory/ice-editorial-qa",
+        "05-qa-and-editorial-memory/ice-editorial-memory",
+        "06-handoff-and-efficiency/ice-production-handoff",
+        "02-hooks-and-creative/story-voice-analysis"
+      ]
+    }
+  },
+  "finalOutput": {
+    "deliverable": "script-vo",
+    "schema": "ice-handoff-3",
+    "files": [
+      "script.md",
+      "voiceover.txt",
+      "voice-script.txt",
+      "scenes.json",
+      "voice-cues.json",
+      "video-edit-brief.json"
+    ],
+    "handoffTarget": "<bộ Edit>/projects/<du-an>/00-intake/script/",
+    "handoffCommand": "npm run ice -- handoff <ID> --project <du-an>",
+    "detailedProductionOnlyOnRequest": true
+  },
+  "defaultVibe": "VB01",
+  "vibeGuide": "00-orchestrator/ice-guided-workflow/references/vibes.md",
+  "clarityGuide": "00-orchestrator/ice-guided-workflow/references/clarity.md"
+}

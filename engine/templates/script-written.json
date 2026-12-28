@@ -1,0 +1,63 @@
+{
+  "angle_id": "H01",
+  "title": "<tiêu đề>",
+  "format": "F15",
+  "cast_mode": "none",
+  "hook": "<hook đã nghiên cứu>",
+  "review_notes": "<thời lượng ước tính, nguồn/giới hạn>",
+  "segments": [
+    {
+      "id": "SC01",
+      "speaker": "TEXT",
+      "seconds": 0,
+      "text": "<hook đã nghiên cứu> <lời thoại>",
+      "visual": "",
+      "on_screen": "",
+      "claim_ids": [
+        "K01"
+      ]
+    }
+  ],
+  "qa": {
+    "clarity": false,
+    "humor": false,
+    "hook": false,
+    "facts": false,
+    "meaning": false,
+    "native_voice": false,
+    "flow": false,
+    "brand": false,
+    "originality": false,
+    "rights": false,
+    "freshness": false,
+    "feasibility": false,
+    "score": 0,
+    "notes": "<kết quả review thật>"
+  },
+  "expert_review": null,
+  "platform_copy": {
+    "tiktok": "<copy hoặc không áp dụng kèm lý do>",
+    "facebook": "<copy hoặc không áp dụng kèm lý do>",
+    "youtube": "<copy hoặc không áp dụng kèm lý do>",
+    "thumbnail": "<copy hoặc không áp dụng kèm lý do>"
+  },
+  "clarity": {
+    "question": "<câu hỏi người xem thật sự thắc mắc, lời đời thường>",
+    "answer": "<câu trả lời một câu người xem nói lại được>",
+    "steps": [
+      "<bước hiểu 1>",
+      "<bước hiểu 2>",
+      "<bước hiểu 3>"
+    ],
+    "key_numbers": [
+      "<số then chốt 1 (tối đa 3, trần 5)>"
+    ],
+    "terms": [
+      "<thuật ngữ: giải thích đời thường>"
+    ]
+  },
+  "humor": {
+    "level": 0,
+    "jokes": []
+  }
+}

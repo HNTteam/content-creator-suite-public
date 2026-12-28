@@ -1,0 +1,144 @@
+{
+  "angle_id": "H01",
+  "deliverable": "script-vo",
+  "vibe": "VB01",
+  "scope_check": {
+    "passed": false,
+    "rationale": "<đối chiếu request, scope, exclusions và lựa chọn đã duyệt>"
+  },
+  "title": "<tiêu đề>",
+  "format": "F04",
+  "cast_mode": "narrator",
+  "hook": "<hook đã duyệt G2, nguyên văn>",
+  "review_notes": "<thời lượng ước tính, nguồn/giới hạn, feedback đã áp dụng>",
+  "vo": {
+    "voice": "V01",
+    "tone": "<chất giọng theo vibes.md>",
+    "pace": "<VD: 4,0 âm tiết/giây, nghỉ 0,5s sau punch>",
+    "tts_voice": "<mã giọng cố định của bộ Edit hoặc để trống>",
+    "pronunciation": [
+      "<từ: cách đọc>"
+    ]
+  },
+  "clarity": {
+    "question": "<câu hỏi người xem thật sự thắc mắc, lời đời thường>",
+    "answer": "<câu trả lời một câu người xem nói lại được>",
+    "steps": [
+      "<bước hiểu 1>",
+      "<bước hiểu 2>",
+      "<bước hiểu 3>"
+    ],
+    "key_numbers": [
+      "<số then chốt 1 (tối đa 3, trần 5)>"
+    ],
+    "terms": [
+      "<thuật ngữ: giải thích đời thường>"
+    ]
+  },
+  "humor": {
+    "level": 2,
+    "jokes": [
+      {
+        "segment": "SC02",
+        "type": "nghich-ly",
+        "line": "<trích nguyên văn câu đùa trong lời đọc>",
+        "serves": "<câu đùa giúp nhớ ý nào>"
+      }
+    ]
+  },
+  "segments": [
+    {
+      "id": "SC01",
+      "speaker": "NARRATOR",
+      "seconds": 5,
+      "beat": "Hook",
+      "text": "<hook đã duyệt G2, nguyên văn> <lời đọc tiếp>",
+      "voice_text": "[surprised] <hook đã duyệt G2, nguyên văn> <lời đọc tiếp>",
+      "on_screen": "<chữ lớn ≤ 10 chữ>",
+      "visual": "<ý đồ hình một câu>",
+      "delivery": "<tông, chỗ nhấn, chỗ nghỉ>",
+      "claim_ids": [
+        "K01"
+      ]
+    },
+    {
+      "id": "SC02",
+      "speaker": "NARRATOR",
+      "seconds": 15,
+      "beat": "Giải trí có giá trị",
+      "text": "<lời đọc, viết đúng như miệng đọc>",
+      "voice_text": "[thẻ cảm xúc] <lời đọc, viết đúng như miệng đọc>",
+      "on_screen": "<chữ lớn ≤ 10 chữ>",
+      "visual": "<ý đồ hình một câu>",
+      "delivery": "<tông, chỗ nhấn, chỗ nghỉ>",
+      "claim_ids": [
+        "K01"
+      ]
+    },
+    {
+      "id": "SC03",
+      "speaker": "NARRATOR",
+      "seconds": 25,
+      "beat": "Giải mã kiến thức",
+      "text": "<lời đọc, viết đúng như miệng đọc>",
+      "voice_text": "[thẻ cảm xúc] <lời đọc, viết đúng như miệng đọc>",
+      "on_screen": "<chữ lớn ≤ 10 chữ>",
+      "visual": "<ý đồ hình một câu>",
+      "delivery": "<tông, chỗ nhấn, chỗ nghỉ>",
+      "claim_ids": [
+        "K01"
+      ]
+    },
+    {
+      "id": "SC04",
+      "speaker": "NARRATOR",
+      "seconds": 15,
+      "beat": "Kết nối chủ đề của kênh",
+      "text": "<lời đọc, viết đúng như miệng đọc>",
+      "voice_text": "[thẻ cảm xúc] <lời đọc, viết đúng như miệng đọc>",
+      "on_screen": "<chữ lớn ≤ 10 chữ>",
+      "visual": "<ý đồ hình một câu>",
+      "delivery": "<tông, chỗ nhấn, chỗ nghỉ>",
+      "claim_ids": [
+        "K01"
+      ]
+    },
+    {
+      "id": "SC05",
+      "speaker": "NARRATOR",
+      "seconds": 10,
+      "beat": "Đọng lại góc nhìn",
+      "text": "<lời đọc, viết đúng như miệng đọc>",
+      "voice_text": "[thẻ cảm xúc] <lời đọc, viết đúng như miệng đọc>",
+      "on_screen": "<chữ lớn ≤ 10 chữ>",
+      "visual": "<ý đồ hình một câu>",
+      "delivery": "<tông, chỗ nhấn, chỗ nghỉ>",
+      "claim_ids": [
+        "K01"
+      ]
+    }
+  ],
+  "qa": {
+    "clarity": false,
+    "humor": false,
+    "hook": false,
+    "facts": false,
+    "meaning": false,
+    "native_voice": false,
+    "flow": false,
+    "brand": false,
+    "originality": false,
+    "rights": false,
+    "freshness": false,
+    "feasibility": false,
+    "score": 0,
+    "notes": "<kết quả review thật>"
+  },
+  "expert_review": null,
+  "platform_copy": {
+    "tiktok": "<copy hoặc không áp dụng kèm lý do>",
+    "facebook": "<copy hoặc không áp dụng kèm lý do>",
+    "youtube": "<copy hoặc không áp dụng kèm lý do>",
+    "thumbnail": "<copy hoặc không áp dụng kèm lý do>"
+  }
+}

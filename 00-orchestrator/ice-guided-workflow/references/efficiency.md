@@ -1,0 +1,7 @@
+> V1.0.4: áp dụng `guided.md` trước nếu có mâu thuẫn; scope và vibe đã duyệt là ràng buộc xuyên gate.
+
+# Token budget (đề xuất, chưa benchmark model)
+FAST: 3–5 đề tài, 3–5 truy vấn khám phá, 3–5 nguồn đọc sâu/tập. STANDARD mặc định: 5–8 đề tài, 6–10 truy vấn, 4–8 nguồn đọc sâu/tập. DEEP: 8–12 đề tài, 10–16 truy vấn, 6–12 nguồn/tập. Mỗi query có mục đích mới; có thể vượt khi nguồn mâu thuẫn/rủi ro, ghi lý do. Không giảm chuẩn fact check để tiết kiệm. Chỉ lọc title/snippet cho trend; full source cho claim. Stop nếu đủ evidence hoặc không còn nguồn hữu ích, không tìm cho đủ quota.
+Chỉ nạp stage refs, summary lịch sử 12 tập, 1–3 golden samples đúng format. Cache ledger theo topic, timestamp/expiry và URL; `cache-put`/`cache-get` của CLI lưu JSON local, không upload. Expiry gợi ý 24h trend, phiên/ngày giá, 7 ngày tin diễn biến, 30 ngày bài nền, check phiên bản báo cáo; không xem cache là verified mãi. Nếu hit đọc tóm tắt trước. Không gửi full history/4 repos mỗi lần. Nội bộ dùng ID/JSON; user review ngôn ngữ đầy đủ. Một bản draft, một edit hợp nhất, tối đa thêm một nếu cần; sửa delta. Đo actual input/output token nếu runtime báo; nếu không ghi N/A, chỉ đo số query, files nạp, revisions, cache hit. Không cam kết % tiết kiệm.
+
+Direct brief (G1-B): bỏ quota/truy vấn khám phá trend; chỉ tìm nguồn sơ bộ nếu cần làm rõ khả năng kiểm chứng, sau xác nhận G1 mới nghiên cứu trọng tâm. Không tạo thêm đề tài ngoài brief trừ khi được yêu cầu.

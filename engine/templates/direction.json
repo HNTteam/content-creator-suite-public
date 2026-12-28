@@ -1,0 +1,61 @@
+{
+  "topic_id": "T01",
+  "question": "<câu hỏi>",
+  "limits": "<giới hạn>",
+  "expert_required": false,
+  "sources": [
+    {
+      "id": "S01",
+      "title": "<nguồn>",
+      "url": "https://example.invalid/replace",
+      "published": "unknown",
+      "accessed": "2026-12-17",
+      "locator": "<vị trí>",
+      "evidence": "<tóm tắt> "
+    }
+  ],
+  "claims": [
+    {
+      "id": "K01",
+      "statement": "<luận điểm>",
+      "kind": "fact",
+      "status": "uncertain",
+      "source_ids": [
+        "S01"
+      ],
+      "context": "<điều kiện>"
+    }
+  ],
+  "angles": [
+    {
+      "id": "H01",
+      "hook": "<hook đã nghiên cứu>",
+      "premise": "<tiền đề>",
+      "takeaway": "<giá trị>",
+      "format": "F01",
+      "cast_mode": "solo",
+      "voice": "V01",
+      "style": "curiosity",
+      "visual": "<định hướng hình>",
+      "seconds": 60,
+      "claim_ids": [
+        "K01"
+      ],
+      "beats": [
+        "<mở>",
+        "<khám phá>",
+        "<kết>"
+      ],
+      "clarity": {
+        "question": "<câu hỏi người xem>",
+        "answer": "<câu trả lời một câu>",
+        "steps": [
+          "<bước 1>",
+          "<bước 2>",
+          "<bước 3>"
+        ],
+        "ease": "cao"
+      }
+    }
+  ]
+}
