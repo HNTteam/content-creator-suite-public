@@ -1,3 +1,9 @@
+# 1.11.1 — 2026-12-28
+Khớp với bộ Edit 4.9.0:
+- `--with-edit` gặp bộ Edit tải dở hoặc chưa cài xong thì cài tiếp, không coi là đã có.
+- Thư mục cha có dấu cách hay tiếng Việt đều được; chỉ cần đường dẫn ngắn.
+- Thêm cách bắt đầu từ bộ Edit (`setup.cmd --with-content`), cách cập nhật và chuyển dự án dựng sang máy mới.
+
 # 1.11.0 — 2026-12-28
 Đưa link cho AI Agent là tự cài, tự cập nhật.
 - **`AGENT-SETUP.md`, `setup.cmd`, `setup.sh`:** một lệnh cho cả cài mới và cập nhật, dòng cuối luôn là `KẾT QUẢ: …`. `--with-edit` tải và cài kèm bộ Edit.

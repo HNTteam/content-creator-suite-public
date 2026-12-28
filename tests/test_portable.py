@@ -127,13 +127,16 @@ class PortableTests(unittest.TestCase):
     @unittest.skipUnless(shutil.which('git'), 'cần Git')
     def test_with_edit_downloads_the_edit_suite_once(self):
         repo = self.edit_suite(self.base / 'kho' / 'nguon')
-        (repo / 'install.mjs').write_text("import fs from 'node:fs'; fs.appendFileSync('da-cai.txt', process.argv.slice(2).join(' ') + ';');", encoding='utf-8')
+        (repo / 'install.mjs').write_text("import fs from 'node:fs'; fs.appendFileSync('da-cai.txt', process.argv.slice(2).join(' ') + ';'); if (fs.existsSync('cho-xong')) fs.writeFileSync('workspace.local.json', '{}');", encoding='utf-8')
         for a in (['init', '-q'], ['add', '-A'], ['-c', 'user.name=t', '-c', 'user.email=t@users.noreply.github.com', 'commit', '-qm', 'x']):
             subprocess.run(['git', *a], cwd=repo, check=True, capture_output=True)
         git_dir = self.base / 'edit.git'; os.replace(repo / '.git', git_dir); shutil.rmtree(repo.parent)
         for _ in range(2): self.install('--with-edit', '--edit-repo', git_dir)
         edit = self.base / 'video-skills-suite'
-        self.assertEqual((edit / 'da-cai.txt').read_text(), '--yes;'); self.assertEqual(Path(self.located()), edit)
+        self.assertEqual((edit / 'da-cai.txt').read_text(), '--yes;--yes;') # chưa cài xong thì lần sau cài tiếp
+        (edit / 'cho-xong').write_text('')
+        for _ in range(2): self.install('--with-edit')
+        self.assertEqual((edit / 'da-cai.txt').read_text(), '--yes;' * 3); self.assertEqual(Path(self.located()), edit)
 
     def test_with_edit_failure_keeps_content_usable(self):
         r = self.install('--with-edit', '--edit-repo', self.base / 'khong-co.git')

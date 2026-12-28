@@ -1,4 +1,4 @@
-# Master Prompt — Content Creator (bản 1.11.0)
+# Master Prompt — Content Creator (bản 1.11.1)
 
 > **Đầu ra cuối:** script + voice over đúng vibe, tự nhiên, dễ hiểu, có thẻ cảm xúc, đóng gói `ice-handoff-3` và đưa vào `00-intake/script/` của dự án trong bộ Edit (`video-skills-suite`).
 >

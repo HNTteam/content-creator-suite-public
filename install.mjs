@@ -80,22 +80,24 @@ if (!relink && !hasFlag('--skip-system')) {
 
 let editWarning = '';
 if (hasFlag('--with-edit') && !relink) {
-  if (editSuite) console.log(`[Bộ Edit] Đã có tại ${editSuite}, giữ nguyên. Cập nhật: npm run update\n`);
+  // Có thư mục nhưng chưa từng cài xong (tải dở, bị ngắt): chạy bộ cài của nó thay vì coi như đã có
+  if (editSuite && fs.existsSync(path.join(editSuite, 'workspace.local.json'))) console.log(`[Bộ Edit] Đã có tại ${editSuite}, giữ nguyên. Cập nhật: npm run update\n`);
   else editSuite = installEditSuite();
 }
 
 /** Tải bộ Edit vào thư mục cạnh bộ Content rồi chạy bộ cài của nó. Lỗi ở đây chỉ là cảnh báo. */
 function installEditSuite() {
-  const dir = path.resolve(suiteRoot, '..', 'video-skills-suite');
+  const dir = editSuite || path.resolve(suiteRoot, '..', 'video-skills-suite');
   const url = getArg('--edit-repo', `${baseConfig.repos.edit}.git`);
   const warn = (why, again = 'node install.mjs --with-edit') => {
     editWarning = `Cảnh báo: chưa cài xong bộ Edit (${why}). Bộ Content vẫn dùng được. Làm lại: ${again}`;
     console.warn(`${editWarning}\n`);
     return findEditSuite();
   };
-  if (fs.existsSync(dir) && fs.readdirSync(dir).length) return warn(`thư mục ${dir} đã có dữ liệu khác`);
-  console.log(`[Bộ Edit] Đang tải ${url} -> ${dir}`);
-  if (spawnSync('git', ['clone', '-c', 'core.longpaths=true', url, dir], { stdio: 'inherit' }).status !== 0) return warn('không tải được từ GitHub');
+  if (editSuite) console.log(`[Bộ Edit] Có tại ${dir} nhưng chưa cài xong, đang cài...`);
+  else if (fs.existsSync(dir) && fs.readdirSync(dir).length) return warn(`thư mục ${dir} đã có dữ liệu khác`);
+  else console.log(`[Bộ Edit] Đang tải ${url} -> ${dir}`);
+  if (!editSuite && spawnSync('git', ['clone', '-c', 'core.longpaths=true', url, dir], { stdio: 'inherit' }).status !== 0) return warn('không tải được từ GitHub');
   if (spawnSync(process.execPath, [path.join(dir, 'install.mjs'), '--yes'], { cwd: dir, stdio: 'inherit' }).status !== 0) return warn('bộ cài của nó báo lỗi ở trên', `node "${path.join(dir, 'install.mjs')}" --yes`);
   console.log('');
   return findEditSuite();

@@ -18,7 +18,7 @@ Tìm theo thứ tự, gặp thì dừng: thư mục người dùng chỉ định
 
 ## 2. Tải về
 
-Chọn thư mục cha: nơi người dùng chỉ định; không nói gì thì `D:\Editor`, máy không có ổ D thì `C:\Editor`, macOS/Linux thì `~/Editor`. Đường dẫn ngắn, thư mục cha không có dấu cách (bộ dựng video cần vậy). Nếu trong đó đã có thư mục `Content Creator` chứa thứ khác, hỏi người dùng.
+Chọn thư mục cha: nơi người dùng chỉ định; không nói gì thì `D:\Editor`, máy không có ổ D thì `C:\Editor`, macOS/Linux thì `~/Editor`. Dấu cách và tiếng Việt đều được, nhưng nên ngắn: trên Windows, đường dẫn tới thư mục `video-skills-suite` nên dưới khoảng 100 ký tự. Nếu trong đó đã có thư mục `Content Creator` chứa thứ khác, hỏi người dùng.
 
 Thiếu Git thì cài trước rồi mở cửa sổ lệnh mới: Windows `winget install --id Git.Git -e`; macOS `xcode-select --install`; Ubuntu/Debian `sudo apt-get install -y git`.
 
