@@ -27,7 +27,7 @@ Hook được phép vui, miễn là câu hỏi của người xem hiện ra tron
 - `quan-sat` — chi tiết đời thường ai cũng gặp. "Và cái ghế bạn đang ngồi."
 - `tinh-bo` — nói chuyện nhỏ bằng giọng nghiêm túc. "Tăng lương xong, thứ đầu tiên mình nâng cấp là hóa đơn."
 - `an-du` — so sánh giúp hiểu nhanh hơn. So sánh phải đúng cơ chế, không chỉ để vui.
-- `callback` — nhắc lại chi tiết đã gài. "Còn bảy trăm đồng kia? Thôi, quán cứ giữ tiền thối."
+- `callback` — nhắc lại chi tiết đã gài. "Còn khoản lẻ hồi nãy? Coi như mình tip cho quán."
 
 ## 4. Ranh giới
 | Giữ | Thành lố / nhảm |
@@ -50,7 +50,7 @@ Hook được phép vui, miễn là câu hỏi của người xem hiện ra tron
 Ý: giá hạt giảm nhưng mỗi ly chỉ bớt chưa tới bảy trăm đồng.
 - **Khô:** "Mức giảm giá nguyên liệu phân bổ trên mỗi đơn vị sản phẩm là không đáng kể."
 - **Lố:** "Bảy trăm đồng nha bà con! Ví tôi khóc thét, xỉu ngang xỉu dọc luôn á trời!"
-- **Vui nhưng khó hiểu:** "Phần của bạn trong đó: chưa tới bảy trăm đồng." (chưa ai biết "phần" là gì)
+- **Vui nhưng khó hiểu:** "Bạn được chia chưa đầy bảy trăm." (chưa ai biết "phần" là gì)
 - **Đạt:** "Chia phần giảm đó vào một ly, bạn được chưa tới bảy trăm đồng. Chưa đủ mua cái ly nhựa đựng nó."
 
 ## 7. Khai báo khi nộp G3 (khối `humor`)

@@ -1,6 +1,7 @@
 ice-workspace/
 workspace.local.json
 .sync-state.json
+.sync-log.txt
 __pycache__/
 *.pyc
 .DS_Store
@@ -22,5 +23,5 @@ _backup/
 *.pem
 *.key
 
-# Sao lưu khi chạy cap-nhat.cmd
+# File người dùng tự sửa, cất lại khi chạy npm run update
 _cap-nhat-sao-luu/

@@ -1,9 +1,9 @@
-# Master Prompt — Content Creator (bản 1.10.2)
+# Master Prompt — Content Creator (bản 1.11.0)
 
 > **Đầu ra cuối:** script + voice over đúng vibe, tự nhiên, dễ hiểu, có thẻ cảm xúc, đóng gói `ice-handoff-3` và đưa vào `00-intake/script/` của dự án trong bộ Edit (`video-skills-suite`).
 >
 > **Cách dùng**
-> 1. Mở phiên ngay trong thư mục Content Creator (đặt ở đâu cũng được). **Lần đầu dùng:** cài theo `CAI-DAT-TU-GITHUB.md` (kho: <https://github.com/HNTteam/content-creator-suite-public>).
+> 1. Mở phiên ngay trong thư mục Content Creator (đặt ở đâu cũng được). **Lần đầu dùng:** đưa Agent câu "Cài (hoặc cập nhật) bộ skill này giúp mình: <https://github.com/HNTteam/content-creator-suite-public>"; các bước nằm trong `AGENT-SETUP.md`.
 > 2. Làm trọn một tập: dán **Mục A**. Chỉ cần điền dòng "Nhu cầu", dòng nào để trống sẽ được hỏi bằng nút.
 > 3. Làm một việc lẻ: dán một prompt ở **Mục B**.
 > 4. Tra vibe, hướng nội dung, thẻ cảm xúc: **Mục C**.
@@ -159,9 +159,9 @@ Tóm tắt góp ý lặp lại, bài học lời/giọng từ phòng Edit và `v
 Luật tôi đồng ý thì chạy `lesson ... confirm` và báo skill nào đã được cập nhật.
 ```
 
-### 9. Cập nhật skill và kiểm tra hệ thống
+### 9. Cập nhật bộ skill và kiểm tra hệ thống
 ```text
-Trong bộ Content Creator, chạy `npm run skills:check`, có bản mới thì hỏi tôi bằng nút trước khi `npm run skills:sync`; sau đó `npm run doctor` và `npm test`, báo kết quả ngắn gọn.
+Cập nhật bộ skill: chạy `npm run update` trong bộ Content Creator (tự cập nhật cả bộ Edit nếu có; không dùng `git pull`, không tải bản thứ hai). Sau đó chạy `npm run doctor`. Báo ngắn gọn: phiên bản mới, skill cộng đồng nào vừa đổi (nguồn, commit), file nào của tôi được cất vào `_cap-nhat-sao-luu/`, và mọi dòng DỪNG, FAIL hoặc MISS. Gặp DỪNG thì làm theo các bước in ra, không tự xóa hay reset gì.
 ```
 
 ---
@@ -201,8 +201,8 @@ Trong bộ Content Creator, chạy `npm run skills:check`, có bản mới thì 
 Ví dụ hai vai trong một đoạn:
 
 ```text
-CAU: [surprised] Ơ, vừa nãy cái ô này hai mươi nghìn mà?
-CUNG: [pause] [deadpan] Ừ, vừa nãy chưa mưa.
+CAU: [surprised] Sao hôm nay chị lấy ít rau thế?
+CUNG: [pause] [deadpan] Hôm nay tủ lạnh nhà chị nghỉ phép.
 ```
 
 **Gói bàn giao** (`ice-handoff-3`)

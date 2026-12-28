@@ -49,7 +49,7 @@ const excluded = readJson('sources.registry.json').skillsUpstream.flatMap((s) =>
   s.syncRules.filter((r) => r.destName).map((r) => `${s.targetGroup}/${r.destName}/${x}/`)));
 const BANNED = [
   [/^(private|ice-workspace|_backup|_cap-nhat-sao-luu|\.claude|\.agents|\.cursor)\//i, 'thư mục riêng'],
-  [/(^|\/)workspace\.local\.json$/i, 'cấu hình máy'],
+  [/(^|\/)(workspace\.local\.json|\.sync-state\.json|\.sync-log\.txt)$/i, 'cấu hình máy'],
   [/\.(mp4|mov|mkv|avi|webm|m4v|mp3|wav|m4a|flac|ogg|aac|opus)$/i, 'video/âm thanh'],
   [/(^|\/)\.env($|\.)|\.(pem|key|p12|pfx)$|(^|\/)id_(rsa|ed25519)/i, 'khóa bí mật'],
 ];

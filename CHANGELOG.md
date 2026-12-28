@@ -1,3 +1,12 @@
+# 1.11.0 — 2026-12-28
+Đưa link cho AI Agent là tự cài, tự cập nhật.
+- **`AGENT-SETUP.md`, `setup.cmd`, `setup.sh`:** một lệnh cho cả cài mới và cập nhật, dòng cuối luôn là `KẾT QUẢ: …`. `--with-edit` tải và cài kèm bộ Edit.
+- **`npm run update` / `cap-nhat.cmd`:** kéo bản mới, giữ `private/`, `ice-workspace/`, luật tự học; file tự sửa được cất vào `_cap-nhat-sao-luu/`.
+- **Skill cộng đồng tự cập nhật trở lại** từ link GitHub của tác giả, in và ghi lại nguồn cùng commit vừa đổi. Tắt: `--no-auto-sync`.
+- **`examples/`:** một tập mẫu hoàn chỉnh qua đủ ba cổng. Hướng dẫn chuyển dự án sang máy mới.
+- Vị trí bộ skill ghi ở `~/.editor-suites.json`. Cài vào workspace khác chỉ sửa đúng khối của bộ Content trong `AGENTS.md`, `CLAUDE.md`.
+- Test chạy song song.
+
 # 1.10.2 — 2026-12-28
 Chỉ sửa hướng dẫn cài (`CAI-DAT-TU-GITHUB.md`):
 - Bộ Edit cài bằng `install.cmd --yes`, không kèm `--offline`, để tải đủ các skill ghim không nằm trong kho.

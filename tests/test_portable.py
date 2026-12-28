@@ -3,7 +3,10 @@ import json, os, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-KEEP_OUT = shutil.ignore_patterns('private', 'ice-workspace', 'workspace.local.json', '.sync-state.json', '_backup', '__pycache__', '.claude', '.agents', '.cursor', 'node_modules', '.git')
+# Không bao giờ ghi vào ~/.editor-suites.json thật khi chạy test
+POINTER = Path(tempfile.mkdtemp()) / 'suites.json'
+os.environ['EDITOR_SUITES_FILE'] = str(POINTER)
+KEEP_OUT = shutil.ignore_patterns('private', 'ice-workspace', 'workspace.local.json', '.sync-state.json', '.sync-log.txt', '_cap-nhat-sao-luu', '_backup', '__pycache__', '.claude', '.agents', '.cursor', 'node_modules', '.git')
 
 
 def is_link(p):
@@ -18,6 +21,7 @@ class PortableTests(unittest.TestCase):
         self.base = Path(self.tmp.name).resolve() / 'Thư mục mới'
         self.suite = self.base / 'Bộ Content'
         shutil.copytree(ROOT, self.suite, ignore=KEEP_OUT)
+        POINTER.unlink(missing_ok=True)
 
     def tearDown(self):
         # Gỡ liên kết trước, để không bao giờ xóa xuyên qua junction
@@ -109,23 +113,57 @@ class PortableTests(unittest.TestCase):
         self.install('--platform', 'claude')
         self.assertEqual({n: (self.suite / n).read_bytes() for n in names}, want)
 
-    def test_auto_sync_is_opt_in(self):
+    def test_auto_sync_on_by_default_and_can_be_turned_off(self):
         mark = self.suite / 'da-dong-bo.txt'
         (self.suite / 'scripts' / 'sync-upstream.mjs').write_text(f"import fs from 'node:fs'; fs.appendFileSync({json.dumps(str(mark))}, 'x');", encoding='utf-8')
         ice = lambda *a: self.node(self.suite / 'scripts' / 'ice-runner.mjs', *a, 'history')
         self.node(self.suite / 'install.mjs', '--skip-system'); ice()
-        self.assertFalse(mark.exists()); self.assertIs(self.local()['autoSync'], False)
-        self.install('--auto-sync'); self.install('--relink'); self.assertIs(self.local()['autoSync'], True)
-        ice('--offline'); self.assertFalse(mark.exists())
-        ice(); self.assertEqual(mark.read_text(), 'x')
-        self.install('--no-auto-sync'); ice(); self.assertEqual(mark.read_text(), 'x')
+        self.assertEqual(mark.read_text(), 'xx'); self.assertIs(self.local()['autoSync'], True)
+        ice('--offline'); self.install(); self.assertEqual(mark.read_text(), 'xx')
+        self.install('--no-auto-sync'); self.install('--relink'); self.node(self.suite / 'install.mjs', '--skip-system'); ice()
+        self.assertEqual(mark.read_text(), 'xx'); self.assertIs(self.local()['autoSync'], False)
+        self.install('--auto-sync'); ice(); self.assertEqual(mark.read_text(), 'xxx')
+
+    @unittest.skipUnless(shutil.which('git'), 'cần Git')
+    def test_with_edit_downloads_the_edit_suite_once(self):
+        repo = self.edit_suite(self.base / 'kho' / 'nguon')
+        (repo / 'install.mjs').write_text("import fs from 'node:fs'; fs.appendFileSync('da-cai.txt', process.argv.slice(2).join(' ') + ';');", encoding='utf-8')
+        for a in (['init', '-q'], ['add', '-A'], ['-c', 'user.name=t', '-c', 'user.email=t@users.noreply.github.com', 'commit', '-qm', 'x']):
+            subprocess.run(['git', *a], cwd=repo, check=True, capture_output=True)
+        git_dir = self.base / 'edit.git'; os.replace(repo / '.git', git_dir); shutil.rmtree(repo.parent)
+        for _ in range(2): self.install('--with-edit', '--edit-repo', git_dir)
+        edit = self.base / 'video-skills-suite'
+        self.assertEqual((edit / 'da-cai.txt').read_text(), '--yes;'); self.assertEqual(Path(self.located()), edit)
+
+    def test_with_edit_failure_keeps_content_usable(self):
+        r = self.install('--with-edit', '--edit-repo', self.base / 'khong-co.git')
+        self.assertIn('chưa cài xong bộ Edit', r.stderr); self.assert_links_ok()
 
     def test_other_workspace_keeps_its_own_agents_file(self):
         ws = self.base / 'du-an'
         ws.mkdir()
         (ws / 'CLAUDE.md').write_text('luật riêng', encoding='utf-8')
-        self.install('--workspace', ws)
-        self.assertEqual((ws / 'CLAUDE.md.truoc-content-creator').read_text(encoding='utf-8'), 'luật riêng')
+        edit = '<!-- video-skills-suite:start -->\nluật dựng\n<!-- video-skills-suite:end -->\n'
+        (ws / 'AGENTS.md').write_text(edit, encoding='utf-8')
+        for _ in range(2): self.install('--workspace', ws)
+        for name, mine in (('CLAUDE.md', 'luật riêng'), ('AGENTS.md', edit)):
+            t = (ws / name).read_text(encoding='utf-8')
+            self.assertTrue(t.startswith(mine)); self.assertEqual(t.count('content-creator-suite:start'), 1)
+
+    def test_pointer_file_keeps_the_other_suite(self):
+        edit = self.edit_suite(self.base.parent / 'cho-khac' / 'sau' / 'xa' / 'edit')
+        POINTER.write_text(json.dumps({'edit': str(edit)}), encoding='utf-8'); self.install()
+        self.assertEqual(json.loads(POINTER.read_text(encoding='utf-8')), {'edit': str(edit), 'content': str(self.suite)})
+        self.assertEqual(Path(self.located()), edit)
+        POINTER.write_text('{hong', encoding='utf-8'); self.install(); self.assertEqual(POINTER.read_text(encoding='utf-8'), '{hong')
+
+    def test_setup_reports_one_result_line(self):
+        setup = lambda s, *a: self.node(s / 'scripts' / 'setup.mjs', '--offline', '--skip-system', *a, ok=False)
+        last = lambda r: r.stdout.strip().splitlines()[-1]
+        r = setup(self.suite); self.assertEqual((r.returncode, last(r)), (0, 'KẾT QUẢ: CÀI MỚI OK')); self.assertIn('zip', r.stdout)
+        two = self.base / 'ban-hai'; shutil.copytree(ROOT, two, ignore=KEEP_OUT)
+        r = setup(two); self.assertEqual(r.returncode, 1); self.assertIn(str(self.suite), last(r)); self.assertFalse((two / 'workspace.local.json').exists())
+        r = setup(two, '--new-copy'); self.assertEqual(last(r), 'KẾT QUẢ: CÀI MỚI OK')
 
 
 if __name__ == '__main__':

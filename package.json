@@ -1,12 +1,13 @@
 {
   "name": "hct-content-creator-suite",
-  "version": "1.10.2",
+  "version": "1.11.0",
   "private": true,
   "type": "module",
   "description": "Content Creator Suite (đầu ra Script + Voice Over đúng vibe cho bộ Edit, 7 Bộ phận, 41 Skill, 3 Cổng Duyệt G1/G2/G3, vòng tự học, 15 nguồn GitHub tự cập nhật)",
   "scripts": {
     "setup": "node install.mjs",
     "setup:offline": "node install.mjs --offline",
+    "update": "node scripts/update.mjs",
     "doctor": "node scripts/doctor.mjs",
     "ice": "node scripts/ice-runner.mjs",
     "ice:offline": "node scripts/ice-runner.mjs --offline",

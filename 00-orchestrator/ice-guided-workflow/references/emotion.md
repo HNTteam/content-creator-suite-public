@@ -9,8 +9,8 @@ Mục tiêu: giọng đọc diễn được cảm xúc của câu chuyện, khô
 - `voice_text`: đúng từng chữ của `text`, chỉ thêm thẻ. Engine chặn nếu lệch một chữ hoặc có thẻ lạ.
 
 ```json
-"text": "Ủa, hồi nãy cây dù này hai mươi nghìn mà? Ừ, hồi nãy chưa mưa.",
-"voice_text": "CAU: [surprised] Ủa, hồi nãy cây dù này hai mươi nghìn mà?\nCUNG: [pause] [deadpan] Ừ, hồi nãy chưa mưa."
+"text": "Sao hôm nay chị lấy ít rau thế? Hôm nay tủ lạnh nhà chị nghỉ phép.",
+"voice_text": "CAU: [surprised] Sao hôm nay chị lấy ít rau thế?\nCUNG: [pause] [deadpan] Hôm nay tủ lạnh nhà chị nghỉ phép."
 ```
 
 ## 2. Cú pháp

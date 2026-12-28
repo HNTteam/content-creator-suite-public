@@ -1,0 +1,145 @@
+{
+  "angle_id": "H01",
+  "deliverable": "script-vo",
+  "vibe": "VB01",
+  "scope_check": {
+    "passed": true,
+    "rationale": "Đúng yêu cầu: chuyện đời thường, không số liệu thị trường, một câu hỏi duy nhất."
+  },
+  "title": "Vì sao quán đông lại càng đông?",
+  "format": "F04",
+  "cast_mode": "narrator",
+  "hook": "Quán vắng có ghế ngồi ngay, sao bạn lại đứng xếp hàng ở quán đông?",
+  "review_notes": "Tập mẫu khoảng 64 giây. Mọi chi tiết là giả định, không cần nguồn.",
+  "vo": {
+    "voice": "V01",
+    "tone": "Tò mò, thân, dí dỏm vừa đủ",
+    "pace": "4,0 âm tiết/giây, nghỉ ngắn trước câu đùa",
+    "tts_voice": "",
+    "pronunciation": []
+  },
+  "clarity": {
+    "question": "Vì sao thấy quán đông thì mình lại muốn vào, dù chưa biết ngon hay không?",
+    "answer": "Vì khi chưa biết gì, mình coi đám đông như một lời mách.",
+    "steps": [
+      "Mình không biết quán nào ngon",
+      "Hàng người thành manh mối duy nhất",
+      "Mình đứng vào thì manh mối trông càng thật",
+      "Manh mối chỉ đáng tin khi có người đã ăn thử"
+    ],
+    "key_numbers": [],
+    "terms": []
+  },
+  "humor": {
+    "level": 2,
+    "jokes": [
+      {
+        "segment": "SC02",
+        "type": "quan-sat",
+        "line": "ông chủ đang ngồi đuổi ruồi",
+        "serves": "Nhớ rằng mình chỉ thấy đông hay vắng, không thấy ngon hay dở"
+      },
+      {
+        "segment": "SC03",
+        "type": "nghich-ly",
+        "line": "chỉ thấy người đứng trước mình trông rất tự tin",
+        "serves": "Nhớ rằng đám đông có thể cùng không biết"
+      }
+    ]
+  },
+  "segments": [
+    {
+      "id": "SC01",
+      "speaker": "NARRATOR",
+      "seconds": 6,
+      "beat": "Hook",
+      "text": "Quán vắng có ghế ngồi ngay, sao bạn lại đứng xếp hàng ở quán đông? Bụng thì réo mà chân vẫn đứng im.",
+      "voice_text": "[curious] Quán vắng có ghế ngồi ngay, sao bạn lại đứng xếp hàng ở quán đông? [playful] Bụng thì réo mà chân vẫn đứng im.",
+      "on_screen": "Vắng thì chê, đông thì chờ",
+      "visual": "Người đứng giữa hai quán bún, mắt nhìn quán vắng, chân bước sang quán đông",
+      "delivery": "Hỏi thật, câu sau nhẹ như tự cười mình",
+      "claim_ids": [
+        "K01"
+      ]
+    },
+    {
+      "id": "SC02",
+      "speaker": "NARRATOR",
+      "seconds": 15,
+      "beat": "Giải trí có giá trị",
+      "text": "Thử tưởng tượng trưa nay bạn tới một con phố lạ, có hai quán bún nằm sát vách. Bạn chưa ăn quán nào, cũng chẳng biết nồi nước dùng bên nào ngon hơn. Thứ duy nhất bạn nhìn thấy là bên này kín bàn, còn bên kia ông chủ đang ngồi đuổi ruồi.",
+      "voice_text": "[explain] Thử tưởng tượng trưa nay bạn tới một con phố lạ, có hai quán bún nằm sát vách. Bạn chưa ăn quán nào, cũng chẳng biết nồi nước dùng bên nào ngon hơn. [deadpan] Thứ duy nhất bạn nhìn thấy là bên này kín bàn, còn bên kia [slightly pause] ông chủ đang ngồi đuổi ruồi.",
+      "on_screen": "Bạn chỉ có một manh mối",
+      "visual": "Hai quán sát vách, máy lướt từ bàn kín khách sang ông chủ phe phẩy quạt",
+      "delivery": "Kể như đang ngồi cạnh, tỉnh bơ ở câu cuối",
+      "claim_ids": [
+        "K01"
+      ]
+    },
+    {
+      "id": "SC03",
+      "speaker": "NARRATOR",
+      "seconds": 21,
+      "beat": "Giải mã kiến thức",
+      "text": "Lúc ấy hàng người trước mặt giống như một lời mách. Bạn nghĩ chừng này người chịu đứng nắng thì chắc họ biết điều gì đó mà mình chưa biết. Thế là bạn đứng vào cuối hàng. Người đến sau thấy hàng dài thêm một người, lại càng tin và đứng luôn sau lưng bạn. Có khi cả hàng chẳng ai biết quán có ngon không, chỉ thấy người đứng trước mình trông rất tự tin.",
+      "voice_text": "[thoughtful] Lúc ấy hàng người trước mặt giống như một lời mách. Bạn nghĩ chừng này người chịu đứng nắng thì chắc họ biết điều gì đó mà mình chưa biết. Thế là bạn đứng vào cuối hàng. Người đến sau thấy hàng dài thêm một người, lại càng tin và đứng luôn sau lưng bạn. [mischievously] Có khi cả hàng chẳng ai biết quán có ngon không, [slightly pause] chỉ thấy người đứng trước mình trông rất tự tin.",
+      "on_screen": "Hàng dài tự kéo hàng dài",
+      "visual": "Nhìn từ trên cao, hàng người nối thêm từng người một",
+      "delivery": "Chậm rãi, để người nghe thấy hàng dài dần ra",
+      "claim_ids": [
+        "K01"
+      ]
+    },
+    {
+      "id": "SC04",
+      "speaker": "NARRATOR",
+      "seconds": 13,
+      "beat": "Kết nối chủ đề của kênh",
+      "text": "Mua đồ trên mạng cũng y như vậy. Thấy món hàng nhiều người mua là mình yên tâm bấm theo, dù chưa đọc xem họ khen cái gì. Đám đông cho mình một manh mối, nhưng manh mối ấy chỉ đáng tin khi trong đó có người đã ăn thử thật.",
+      "voice_text": "[explain] Mua đồ trên mạng cũng y như vậy. Thấy món hàng nhiều người mua là mình yên tâm bấm theo, dù chưa đọc xem họ khen cái gì. [thoughtful] Đám đông cho mình một manh mối, nhưng manh mối ấy chỉ đáng tin khi trong đó có người đã ăn thử thật.",
+      "on_screen": "Ai đã thử thật?",
+      "visual": "Màn hình điện thoại hiện giỏ hàng, phía sau vẫn là hàng người ở quán bún",
+      "delivery": "Gần gũi, nhấn vào \"ăn thử thật\"",
+      "claim_ids": [
+        "K01"
+      ]
+    },
+    {
+      "id": "SC05",
+      "speaker": "NARRATOR",
+      "seconds": 9,
+      "beat": "Đọng lại góc nhìn",
+      "text": "Nên lần tới đứng giữa hai quán bún, bạn cứ nhìn hàng người rồi hỏi thêm một câu. Họ quay lại vì đã ăn rồi, hay cũng đang đứng đoán như mình?",
+      "voice_text": "[softly] Nên lần tới đứng giữa hai quán bún, bạn cứ nhìn hàng người rồi hỏi thêm một câu. [curious] Họ quay lại vì đã ăn rồi, [slightly pause] hay cũng đang đứng đoán như mình?",
+      "on_screen": "Đã ăn, hay đang đoán?",
+      "visual": "Quay lại hai quán bún, người đầu tiên bước ra khỏi hàng để hỏi",
+      "delivery": "Nhẹ, bỏ lửng ở câu hỏi cuối",
+      "claim_ids": [
+        "K01"
+      ]
+    }
+  ],
+  "qa": {
+    "clarity": true,
+    "humor": true,
+    "hook": true,
+    "facts": true,
+    "meaning": true,
+    "native_voice": true,
+    "flow": true,
+    "brand": true,
+    "originality": true,
+    "rights": true,
+    "freshness": true,
+    "feasibility": true,
+    "score": 92,
+    "notes": "Tập mẫu: đọc thành tiếng trôi, câu cuối quay lại hai quán bún, tình huống giả định nên không có số liệu cần nguồn."
+  },
+  "expert_review": null,
+  "platform_copy": {
+    "tiktok": "Quán đông chưa chắc ngon, mà mình vẫn đứng chờ. Bạn thì sao?",
+    "facebook": "Hai quán bún, một đông một vắng. Bạn chọn quán nào, và vì sao?",
+    "youtube": "Vì sao quán đông lại càng đông?",
+    "thumbnail": "ĐÔNG LÀ NGON?"
+  }
+}

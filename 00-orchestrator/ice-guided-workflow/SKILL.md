@@ -30,7 +30,7 @@ Giữ kỷ luật quy trình **3 cổng duyệt (G1 → G2 → G3)**, khóa ph�
 ## Tài liệu Tham chiếu Nội bộ (Đọc khi cần chi tiết)
 **Bản riêng đứng trước bản mẫu:** trước khi đọc một file tham chiếu, kiểm tra `private/<cùng đường dẫn>`. Có thì đọc file đó thay cho file trong kho. File trong kho chỉ là bản mẫu chung.
 
-- `references/clarity.md`: Khung phát triển ý và dễ hiểu (bắt buộc mọi vibe), ca học E001.
+- `references/clarity.md`: Khung phát triển ý và dễ hiểu (bắt buộc mọi vibe), kèm ca học.
 - `references/natural.md`: Quy chuẩn văn tự nhiên, dễ hiểu (đọc trước khi viết lời; clarity và humor là công cụ kiểm).
 - `references/clone-video.md`: Hướng clone script từ video mẫu (tách lời, giải phẫu, ba kiểu clone, kiểm trùng).
 - `references/storycraft.md`: Kỹ thuật kể chuyện cho script ngắn (mục A cho G2, mục B cho G3).

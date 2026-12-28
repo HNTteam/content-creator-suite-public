@@ -6,9 +6,11 @@
  *   1. biến môi trường VIDEO_SKILLS_SUITE
  *   2. vị trí đã lưu trong workspace.local.json
  *   3. defaultWorkspacePaths.videoSuite trong pipeline.config.json (mặc định: nằm cạnh bộ Content)
- *   4. quét các thư mục quanh bộ Content (tối đa 3 cấp cha, mỗi cấp nhìn xuống 2 tầng)
+ *   4. file con trỏ ~/.editor-suites.json (hai bộ ghi vị trí của mình vào đó khi cài)
+ *   5. quét các thư mục quanh bộ Content (tối đa 3 cấp cha, mỗi cấp nhìn xuống 2 tầng)
  */
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -23,6 +25,25 @@ export function readJson(file, fallback = {}) {
     return JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
   } catch {
     return fallback;
+  }
+}
+
+/** ~/.editor-suites.json: {"edit": "...", "content": "..."}, để AI tìm được bản đã cài thay vì tải bản thứ hai. */
+export const pointerPath = process.env.EDITOR_SUITES_FILE || path.join(os.homedir(), '.editor-suites.json');
+export const readPointers = () => readJson(pointerPath);
+
+/** Chỉ ghi khóa "content", giữ nguyên khóa của bộ Edit. */
+export function writePointer() {
+  const raw = fs.existsSync(pointerPath) ? readJson(pointerPath, null) : {};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) { console.warn(`  WARN ${pointerPath} không đọc được, giữ nguyên.`); return; }
+  if (raw.content === suiteRoot) return;
+  const tmp = `${pointerPath}.${process.pid}.tmp`;
+  try {
+    fs.writeFileSync(tmp, `${JSON.stringify({ ...raw, content: suiteRoot }, null, 2)}\n`, 'utf8');
+    fs.renameSync(tmp, pointerPath);
+  } catch (e) {
+    fs.rmSync(tmp, { force: true });
+    console.warn(`  WARN chưa ghi được ${pointerPath}: ${e.message}`);
   }
 }
 
@@ -59,6 +80,7 @@ export function findEditSuite() {
     process.env.VIDEO_SKILLS_SUITE,
     readJson(localConfigPath).videoSuite,
     readJson(path.join(suiteRoot, 'pipeline.config.json')).defaultWorkspacePaths?.videoSuite,
+    readPointers().edit,
   ];
   for (const candidate of known) {
     if (!candidate) continue;

@@ -1,0 +1,51 @@
+{
+  "as_of": "2026-12-28",
+  "coverage": "TẬP MẪU: tình huống giả định, viết riêng để minh họa cách làm, không phải kết quả săn tin",
+  "topics": [
+    {
+      "id": "T01",
+      "title": "Vì sao quán đông lại càng đông?",
+      "pillar": "C01",
+      "why_now": "Tập mẫu, chuyện lúc nào cũng gặp",
+      "angle": "Hàng người là một manh mối, và manh mối có thể sai",
+      "kind": "evergreen",
+      "confidence": "medium",
+      "signals": [],
+      "scores": {
+        "curiosity": 5,
+        "value": 5,
+        "verification": 4,
+        "visual": 5,
+        "brand": 5,
+        "feasibility": 5
+      },
+      "opportunity": 60,
+      "tier": "CORE",
+      "vibe": "VB01",
+      "scope_link": "Một quyết định hằng ngày dẫn tới một cơ chế dễ nhớ",
+      "scope_check": {
+        "passed": true,
+        "rationale": "Đúng yêu cầu: chuyện đời thường, không số liệu thị trường, một câu hỏi duy nhất."
+      }
+    }
+  ],
+  "input_mode": "scoped_discovery",
+  "user_brief": {
+    "request": "Làm một tập mẫu ngắn, chuyện đời thường, ai cũng hiểu.",
+    "constraints": [
+      "Không dùng số liệu cần nguồn"
+    ],
+    "references": []
+  },
+  "guided": {
+    "request": "Làm một tập mẫu ngắn, chuyện đời thường, ai cũng hiểu.",
+    "scope": "Một cơ chế tâm lý khi chọn quán ăn",
+    "constraints": [
+      "Không dùng số liệu cần nguồn"
+    ],
+    "exclusions": [
+      "Lời khuyên đầu tư"
+    ],
+    "recommended": "T01"
+  }
+}

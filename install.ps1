@@ -32,16 +32,19 @@ if ($major -lt 18) {
     if ((Test-Path (Join-Path $nodeDir 'node.exe')) -and ($env:Path -notlike "*$nodeDir*")) { $env:Path = "$nodeDir;$env:Path" }
   } else {
     Write-Host "[bootstrap] Không có winget. Hãy cài Node LTS tại https://nodejs.org rồi chạy lại install.cmd"
+    Write-Host "KẾT QUẢ: CẦN XỬ LÝ: chưa có Node.js, làm theo dòng [bootstrap] ở trên."
     exit 1
   }
   $major = Get-NodeMajor
   if ($major -lt 18) {
     Write-Host "[bootstrap] Cài Node xong nhưng terminal chưa nhận PATH. Mở terminal mới rồi chạy lại install.cmd"
+    Write-Host "KẾT QUẢ: CẦN XỬ LÝ: chưa có Node.js, làm theo dòng [bootstrap] ở trên."
     exit 1
   }
 }
 Write-Host "[bootstrap] Node v$major OK — chạy install.mjs..."
 # Kiểu tham số cũ (-Offline, -Platform, -Workspace) vẫn dùng được: đổi sang --offline, --platform, --workspace
 $NodeArgs = @($ForwardArgs | Where-Object { $_ } | ForEach-Object { if ($_ -match '^-[A-Za-z]+$') { "-$($_.ToLower())" } else { $_ } })
-node (Join-Path $ScriptDir "install.mjs") @NodeArgs
+$Entry = if ($env:SUITE_ENTRY -eq "setup") { "scripts\setup.mjs" } else { "install.mjs" }
+node (Join-Path $ScriptDir $Entry) @NodeArgs
 exit $LASTEXITCODE

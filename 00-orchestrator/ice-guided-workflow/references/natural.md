@@ -46,7 +46,7 @@ Dùng để cảm nhịp kể. Không chép câu, không lấy số liệu từ 
 >
 > Cho nên giá hạt có lên xuống theo mùa thì ly cà phê ở quán cũng ít khi nhúc nhích. Người thấm nhất là người trồng, vì họ bán từng ký hạt chứ đâu có bán từng ly.
 >
-> Thành ra mình đi uống cà phê, mà chủ yếu là đang trả tiền cho cái quán. Còn bảy trăm đồng kia, thôi, quán cứ giữ.
+> Thành ra mình đi uống cà phê, mà chủ yếu là đang trả tiền cho cái quán. Khoản lẻ được bớt ấy, coi như mình tip cho họ.
 
 ## 6. Kiểm trước G3 (`qa.native_voice`)
 Đọc to cả bài một lượt, không nhìn hình, không dừng giữa các đoạn:

@@ -22,9 +22,10 @@ if [ "$(node_major)" -lt 18 ]; then
     $SUDO dnf install -y nodejs
   else
     echo "[bootstrap] Không tìm thấy brew/apt/dnf. Cài Node LTS tại https://nodejs.org rồi chạy lại."
+    echo "KẾT QUẢ: CẦN XỬ LÝ: chưa có Node.js, làm theo dòng [bootstrap] ở trên."
     exit 1
   fi
 fi
 
 echo "[bootstrap] Node $(node -v) OK — chạy install.mjs..."
-node "$SCRIPT_DIR/install.mjs" "$@"
+if [ "${SUITE_ENTRY:-}" = "setup" ]; then node "$SCRIPT_DIR/scripts/setup.mjs" "$@"; else node "$SCRIPT_DIR/install.mjs" "$@"; fi

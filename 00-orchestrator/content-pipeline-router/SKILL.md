@@ -40,7 +40,7 @@ Mọi hướng làm việc kết thúc ở **một gói script + voice over** (`
 6. **Học liên tục:** `05-qa-and-editorial-memory/ice-editorial-memory` mỗi khi có góp ý và sau mỗi tập (feedback → learn-suggest → lesson confirm → lessons-sync).
 
 ## 4. Tự nâng cấp
-- Skill cộng đồng: `npm run skills:check` / `skills:sync` (14 nguồn GitHub trong `sources.registry.json`, chỉ tự kéo khi `workspace.local.json` có `"autoSync": true`).
+- Skill cộng đồng: `npm run skills:check` / `skills:sync` (14 nguồn GitHub trong `sources.registry.json`, `npm run ice` tự kiểm tra mỗi 60 phút; `--offline` để bỏ qua).
 - Skill nội bộ: luật đã xác nhận được `lessons-sync` tự ghi vào khối "Bài học bắt buộc" của skill phụ trách, nên lần sau mọi phiên đều đọc được.
 
 <!-- lessons:start -->

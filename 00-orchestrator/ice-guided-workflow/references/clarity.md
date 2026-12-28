@@ -30,8 +30,8 @@ Ghi kết quả vào `qa.notes`; nếu một câu sai → `qa.clarity = false`, 
 ## 4. Mặc định khuyến nghị
 Khi trình G1/G2, phương án `(Recommended)` là phương án **dễ hiểu nhất** trong các phương án đạt chuẩn, không phải phương án lạ hoặc hài nhất. Ghi rõ độ dễ hiểu (`cao`/`trung bình`/`thấp`) cho từng phương án.
 
-## 5. Ca học: E001 "Đi đòi bảy trăm đồng" (VB06)
-- Hook mở bằng kết luận ("Phần của bạn trong đó: chưa tới bảy trăm đồng") trước khi người xem biết "phần" là gì; câu hỏi chính "sao ly không rẻ đi" không bao giờ được nói ra.
+## 5. Ca học: một bản nháp về giá cà phê (VB06)
+- Hook mở bằng kết luận ("Bạn được chia chưa đầy bảy trăm") trước khi người xem biết "phần" là gì; câu hỏi chính "sao ly không rẻ đi" không bao giờ được nói ra.
 - 65 giây có khoảng 12 con số trong lời đọc (lint: 12,9 số/phút); có số chỉ xuất hiện ở cuối (hai mươi hai nghìn).
 - Có thuật ngữ chưa giải thích ("cà phê nhân", "quy ngược ra hạt") và một nhánh phụ (nghiên cứu Mỹ 2007).
 - Nhịp 4,3 âm tiết/giây và hài dày chồng lên phần giải thích.

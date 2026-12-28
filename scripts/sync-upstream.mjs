@@ -15,6 +15,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { applyBinPaths } from './lib/paths.mjs';
@@ -38,7 +39,19 @@ const checkStatePath = path.join(suiteRoot, '.sync-state.json');
 function lastCheckedAt() {
   try { return JSON.parse(fs.readFileSync(checkStatePath, 'utf8')).lastCheckedAt || null; } catch { return null; }
 }
-const markChecked = () => fs.writeFileSync(checkStatePath, `${JSON.stringify({ lastCheckedAt: new Date().toISOString() })}\n`, 'utf8');
+// "files": mã băm các file do lệnh này chép về, để npm run update phân biệt với file người dùng tự sửa
+const syncedFiles = fs.existsSync(checkStatePath) ? readJson(checkStatePath).files || {} : {};
+const markChecked = () => fs.writeFileSync(checkStatePath, `${JSON.stringify({ lastCheckedAt: new Date().toISOString(), files: syncedFiles })}\n`, 'utf8');
+const logPath = path.join(suiteRoot, '.sync-log.txt');
+function rememberFiles(dir) {
+  const rel = (p) => path.relative(suiteRoot, p).replace(/\\/g, '/');
+  for (const f of Object.keys(syncedFiles)) if (f.startsWith(`${rel(dir)}/`)) delete syncedFiles[f];
+  for (const e of fs.readdirSync(dir, { recursive: true, withFileTypes: true })) {
+    if (!e.isFile()) continue;
+    const p = path.join(e.parentPath ?? e.path, e.name);
+    syncedFiles[rel(p)] = crypto.createHash('sha1').update(fs.readFileSync(p)).digest('hex');
+  }
+}
 
 const [command = 'check', ...rest] = process.argv.slice(2);
 const hasFlag = (f) => rest.includes(f);
@@ -140,7 +153,8 @@ function syncSkillRepo(item, tmpBase) {
   const targetDir = path.join(suiteRoot, item.targetGroup);
   fs.mkdirSync(targetDir, { recursive: true });
 
-  let copiedCount = 0;
+  const copied = [];
+  const before = lock.skillsUpstream[item.id]?.commit?.slice(0, 7) || 'chưa có';
   for (const rule of item.syncRules) {
     const srcPath = rule.mode === 'root' || rule.sourceSubdir === '.'
       ? cloneDir
@@ -152,9 +166,14 @@ function syncSkillRepo(item, tmpBase) {
 
     if (rule.mode === 'single' || rule.mode === 'root') {
       const destPath = path.join(targetDir, rule.destName);
+      if (!fs.existsSync(path.join(srcPath, 'SKILL.md'))) {
+        console.warn(`  WARN ${item.id}: "${rule.sourceSubdir}" không có SKILL.md — giữ bản local`);
+        continue;
+      }
       copySkill(srcPath, destPath, cloneDir, item.exclude || []);
       normalizeSkillName(destPath, rule.destName);
-      copiedCount++;
+      rememberFiles(destPath);
+      copied.push(rule.destName);
     } else if (rule.mode === 'children') {
       for (const child of fs.readdirSync(srcPath, { withFileTypes: true })) {
         if (!child.isDirectory()) continue;
@@ -164,7 +183,8 @@ function syncSkillRepo(item, tmpBase) {
         const destPath = path.join(targetDir, destName);
         copySkill(childSrc, destPath, cloneDir, item.exclude || []);
         normalizeSkillName(destPath, destName);
-        copiedCount++;
+        rememberFiles(destPath);
+        copied.push(destName);
       }
     }
   }
@@ -177,7 +197,18 @@ function syncSkillRepo(item, tmpBase) {
     syncedAt: new Date().toISOString(),
   };
 
-  console.log(`  OK   ${item.id.padEnd(34)} synced ${copiedCount} skill(s) -> ${item.targetGroup} (${sha.slice(0, 7)})`);
+  console.log(`  OK   ${item.id.padEnd(34)} synced ${copied.length} skill(s) -> ${item.targetGroup} (${sha.slice(0, 7)})`);
+  const change = `${item.repo} | ${before} -> ${sha.slice(0, 7)} | ${copied.join(', ')}`;
+  fs.appendFileSync(logPath, `${new Date().toISOString()} | ${change}\n`, 'utf8');
+  return change;
+}
+
+/** Báo khi chính bộ Content có bản mới trên GitHub (chỉ xem, không đổi gì). */
+function noticeSuiteUpdate() {
+  if (!fs.existsSync(path.join(suiteRoot, '.git'))) return;
+  const g = (...a) => spawnSync('git', ['-C', suiteRoot, ...a], { encoding: 'utf8', timeout: 10000, env: { ...process.env, GIT_TERMINAL_PROMPT: '0', GCM_INTERACTIVE: 'never' } });
+  const sha = (g('ls-remote', 'origin', 'refs/heads/main').stdout || '').split(/\s/)[0];
+  if (sha && g('merge-base', '--is-ancestor', sha, 'HEAD').status !== 0) console.log('\n[Cập nhật] Bộ Content có bản mới trên GitHub. Chạy: npm run update');
 }
 
 if (command === 'sources') {
@@ -254,6 +285,8 @@ if (command === 'sync' || command === 'auto') {
   console.log(isAuto ? '=== TỰ ĐỘNG KIỂM TRA & CẬP NHẬT SKILL TỪ GITHUB ===\n' : '=== ĐỒNG BỘ SKILL TỪ GITHUB UPSTREAM ===\n');
   const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), 'content-skills-sync-'));
   let syncedAny = false;
+  const changes = [];
+  let failed = 0;
 
   try {
     for (const item of targets) {
@@ -268,8 +301,13 @@ if (command === 'sync' || command === 'auto') {
         continue;
       }
       console.log(`  NEW! ${item.id.padEnd(34)} (${localSha.slice(0, 7) || 'none'} -> ${remote.sha.slice(0, 7)})`);
-      syncSkillRepo(item, tmpBase);
-      syncedAny = true;
+      try {
+        changes.push(syncSkillRepo(item, tmpBase));
+        syncedAny = true;
+      } catch (e) {
+        failed += 1;
+        console.log(`  SKIP ${item.id.padEnd(34)} ${e.message} — giữ bản local.`);
+      }
     }
 
     markChecked();
@@ -277,6 +315,9 @@ if (command === 'sync' || command === 'auto') {
   } finally {
     fs.rmSync(tmpBase, { recursive: true, force: true });
   }
+
+  if (isAuto) noticeSuiteUpdate();
+  if (failed && onlyId) process.exit(1);
 
   const localCfgPath = path.join(suiteRoot, 'workspace.local.json');
   if (syncedAny && fs.existsSync(localCfgPath)) {
@@ -289,7 +330,8 @@ if (command === 'sync' || command === 'auto') {
     });
   }
 
-  console.log(syncedAny ? '\nĐã tự động cập nhật xong các bản skill mới từ GitHub.' : '\nToàn bộ skill đã ở phiên bản mới nhất.');
+  if (changes.length) console.log(`\nSkill cộng đồng vừa đổi (nguồn | commit cũ -> mới | skill):\n${changes.map((c) => `  - ${c}`).join('\n')}\nLịch sử: .sync-log.txt. Tắt tự cập nhật: node install.mjs --no-auto-sync`);
+  else console.log(failed ? `\n${failed} nguồn chưa cập nhật được, vẫn dùng bản local.` : '\nKhông có skill nào cần cập nhật.');
   process.exit(0);
 }
 

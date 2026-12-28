@@ -1,0 +1,89 @@
+{
+  "topic_id": "T01",
+  "scope_check": {
+    "passed": true,
+    "rationale": "Đúng yêu cầu: chuyện đời thường, không số liệu thị trường, một câu hỏi duy nhất."
+  },
+  "question": "Vì sao thấy quán đông thì mình lại muốn vào, dù chưa biết ngon hay không?",
+  "limits": "Tình huống giả định để minh họa. Không khẳng định mọi quán đông đều dở hay ngon.",
+  "expert_required": false,
+  "sources": [],
+  "claims": [
+    {
+      "id": "K01",
+      "statement": "Hai quán bún cạnh nhau, một đông một vắng, khách mới tới chọn quán đông.",
+      "kind": "illustration",
+      "status": "illustrative",
+      "source_ids": [],
+      "context": "Ví dụ tự đặt ra cho tập mẫu"
+    }
+  ],
+  "angles": [
+    {
+      "id": "H01",
+      "vibe": "VB01",
+      "hook": "Quán vắng có ghế ngồi ngay, sao bạn lại đứng xếp hàng ở quán đông?",
+      "premise": "Đi từ một buổi trưa đói bụng tới cách đám đông tự lớn lên",
+      "takeaway": "Nhìn đám đông thì hỏi thêm: trong đó ai đã thử rồi?",
+      "format": "F04",
+      "cast_mode": "narrator",
+      "voice": "V01",
+      "style": "tò mò, dí dỏm nhẹ",
+      "visual": "Hai quán bún sát vách, một hàng người dài dần",
+      "seconds": 64,
+      "claim_ids": [
+        "K01"
+      ],
+      "beats": [
+        "Nghịch lý ở hai quán bún",
+        "Mình chỉ có một manh mối",
+        "Hàng người tự dài ra",
+        "Mua hàng trên mạng cũng vậy",
+        "Quay lại quán bún với một câu hỏi"
+      ],
+      "clarity": {
+        "question": "Vì sao thấy quán đông thì mình lại muốn vào, dù chưa biết ngon hay không?",
+        "answer": "Vì khi chưa biết gì, mình coi đám đông như một lời mách.",
+        "steps": [
+          "Mình không biết quán nào ngon",
+          "Hàng người thành manh mối duy nhất",
+          "Mình đứng vào thì manh mối trông càng thật",
+          "Manh mối chỉ đáng tin khi có người đã ăn thử"
+        ],
+        "ease": "cao"
+      }
+    },
+    {
+      "id": "H02",
+      "vibe": "VB01",
+      "hook": "Người đứng đầu hàng có khi cũng chẳng biết quán có ngon không.",
+      "premise": "Kể ngược từ người đầu tiên đứng vào hàng",
+      "takeaway": "Một lựa chọn tình cờ có thể kéo theo cả đám đông",
+      "format": "F04",
+      "cast_mode": "narrator",
+      "voice": "V06",
+      "style": "thám tử, lần từng bước",
+      "visual": "Tua ngược hàng người về một người duy nhất",
+      "seconds": 60,
+      "claim_ids": [
+        "K01"
+      ],
+      "beats": [
+        "Hàng dài",
+        "Tua ngược",
+        "Người đầu tiên",
+        "Bài học"
+      ],
+      "clarity": {
+        "question": "Hàng người bắt đầu từ đâu?",
+        "answer": "Có khi chỉ từ một người chọn đại.",
+        "steps": [
+          "Tua ngược hàng người",
+          "Gặp người đầu tiên",
+          "Người đó cũng không biết"
+        ],
+        "ease": "trung bình"
+      }
+    }
+  ]
+}

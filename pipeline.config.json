@@ -1,6 +1,6 @@
 {
   "suite": "Hệ thống Content Creator Suite (đầu ra cuối: Script + Voice Over đúng vibe cho bộ Edit; 7 bộ phận, 41 skill, 6 hướng nội dung, 3 cổng duyệt G1/G2/G3, vòng tự học)",
-  "version": "1.10.2",
+  "version": "1.11.0",
   "iceEngineVersion": "1.7.1",
   "emotionGuide": "00-orchestrator/ice-guided-workflow/references/emotion.md",
   "emotionTags": "engine/emotion-tags.json",
@@ -17,6 +17,10 @@
     "05-qa-and-editorial-memory",
     "06-handoff-and-efficiency"
   ],
+  "repos": {
+    "content": "https://github.com/HNTteam/content-creator-suite-public",
+    "edit": "https://github.com/HNTteam/video-skills-suite-public"
+  },
   "defaultWorkspacePaths": {
     "iceWorkspace": "./ice-workspace",
     "videoSuite": "../video-skills-suite",

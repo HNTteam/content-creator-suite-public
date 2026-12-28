@@ -17,7 +17,8 @@
    - Sau G3 mới mở khóa `export` gói `ice-handoff-3` (`APPROVED_SCRIPT_ONLY`) và `handoff <ID> --project <du-an>` sang bộ Edit.
    - **Vibe khóa giọng:** chọn VB01–VB12 ở G1; viết VO theo `00-orchestrator/ice-guided-workflow/references/vibes.md`.
 5. **Bản riêng đứng trước bản mẫu:** trước khi đọc một file tham chiếu, kiểm tra `private/<cùng đường dẫn>`; có thì đọc file đó thay cho file trong kho. `private/` không lên GitHub.
-6. **Skill cộng đồng:** bản mới về cùng `git pull` của bộ Content. Muốn kéo thẳng từ 14 nguồn GitHub thì chạy `npm run skills:sync`. Máy nào muốn tự kéo khi cài và khi chạy `npm run ice` (cooldown 60 phút) thì cài với `--auto-sync`, hoặc đặt `"autoSync": true` trong `workspace.local.json`; mặc định tắt vì các file này nằm trong git và sẽ chặn `git pull`.
+6. **Skill cộng đồng tự cập nhật:** khi cài và khi chạy `npm run ice` (cooldown 60 phút), hệ thống kiểm tra các link GitHub trong `sources.registry.json`, kéo bản mới, in nguồn và commit vừa đổi, ghi vào `.sync-log.txt`; mất mạng thì dùng bản đang có. Tắt: `node install.mjs --no-auto-sync`.
+7. **Cập nhật chính bộ skill:** `npm run update` (không dùng `git pull`). Giữ `private/`, `ice-workspace/` và luật tự học của máy. Cài hoặc cập nhật bằng một link: `AGENT-SETUP.md`.
 
 ---
 
@@ -77,6 +78,7 @@
 | Cài đặt offline (không kiểm tra GitHub) | `npm run setup:offline` |
 | Kiểm tra sức khỏe toàn hệ thống | `npm run doctor` |
 | Xem danh sách 15 nguồn GitHub | `npm run skills:sources` |
+| Cập nhật cả bộ skill (kèm bộ Edit nếu có) | `npm run update` |
 | Kiểm tra commit mới trên GitHub (chỉ đọc) | `npm run skills:check` |
 | Kéo bản skill mới nhất từ GitHub | `npm run skills:sync` |
 | Quét RSS 48h local (Google News + 5 YouTube) | `npm run research:scan` |
