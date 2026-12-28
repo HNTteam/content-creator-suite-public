@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 /**
- * HCT-ICE CLI Runner with Automatic GitHub Skill Sync
+ * HCT-ICE CLI Runner
  *
- * Automatically checks GitHub upstream skills (with 60-minute cooldown, offline-safe)
- * before delegating to engine/ice.py. Pass --offline to skip the update check.
+ * Delegates to engine/ice.py. Community skills are pulled from GitHub first only when
+ * workspace.local.json has "autoSync": true (60-minute cooldown, offline-safe; --offline skips it):
+ * those files are tracked, so pulling them by default would block git pull.
  */
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { applyBinPaths, ensureWired, findEditSuite, findPython, suiteRoot } from './lib/paths.mjs';
+import { applyBinPaths, ensureWired, findEditSuite, findPython, readJson, suiteRoot } from './lib/paths.mjs';
 
 const rawArgs = process.argv.slice(2);
 
@@ -17,7 +18,8 @@ applyBinPaths();
 const offline = rawArgs.includes('--offline') || rawArgs.includes('--no-sync');
 const iceArgs = rawArgs.filter((a) => a !== '--offline' && a !== '--no-sync');
 
-if (!offline) {
+const autoSync = readJson(path.join(suiteRoot, 'workspace.local.json')).autoSync === true;
+if (autoSync && !offline) {
   spawnSync(process.execPath, [path.join(suiteRoot, 'scripts', 'sync-upstream.mjs'), 'auto', '--cooldown-min', '60'], {
     stdio: 'inherit',
   });

@@ -1,3 +1,8 @@
+# 1.10.1 — 2026-12-28
+- Cài đặt và kiểm tra cập nhật không còn làm đổi file nằm trong git, nên không chặn `git pull --ff-only`: `AGENTS.md`, `CLAUDE.md` giống nhau trên mọi máy; giờ kiểm tra skill gần nhất chuyển sang `.sync-state.json` (git bỏ qua).
+- Skill cộng đồng không còn tự kéo về khi cài hay khi chạy `npm run ice`; bản mới về cùng `git pull`. Muốn tự kéo: cài với `--auto-sync` hoặc đặt `"autoSync": true` trong `workspace.local.json`.
+- `lessons-sync` giữ các bài học đi kèm bộ skill trên máy mới; bài học bị `revoke` vẫn được gỡ.
+
 # 1.10.0 — 2026-12-28
 Bản chuẩn bị cho kho công khai.
 - **Bản riêng `private/`:** định hướng kênh nằm ngoài kho; file trong kho thành bản mẫu chung. AI đọc `private/<cùng đường dẫn>` trước. `doctor` báo có hay không có bản riêng.

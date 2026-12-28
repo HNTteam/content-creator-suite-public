@@ -30,7 +30,15 @@ const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8').replace(/^\uFEFF/,
 const registry = readJson(registryPath);
 const lock = fs.existsSync(lockPath)
   ? readJson(lockPath)
-  : { schemaVersion: 1, lastCheckedAt: null, skillsUpstream: {} };
+  : { schemaVersion: 1, skillsUpstream: {} };
+delete lock.lastCheckedAt;
+
+// Giờ kiểm tra gần nhất là chuyện của từng máy: để ở file git bỏ qua, không đụng upstream.lock.json khi không có gì mới
+const checkStatePath = path.join(suiteRoot, '.sync-state.json');
+function lastCheckedAt() {
+  try { return JSON.parse(fs.readFileSync(checkStatePath, 'utf8')).lastCheckedAt || null; } catch { return null; }
+}
+const markChecked = () => fs.writeFileSync(checkStatePath, `${JSON.stringify({ lastCheckedAt: new Date().toISOString() })}\n`, 'utf8');
 
 const [command = 'check', ...rest] = process.argv.slice(2);
 const hasFlag = (f) => rest.includes(f);
@@ -207,8 +215,7 @@ if (command === 'check') {
     }
   }
 
-  lock.lastCheckedAt = new Date().toISOString();
-  fs.writeFileSync(lockPath, JSON.stringify(lock, null, 2) + '\n', 'utf8');
+  markChecked();
 
   if (updatesAvailable > 0) {
     console.log(`\nCó ${updatesAvailable} nguồn skill trên GitHub có bản mới. Chạy: npm run skills:sync`);
@@ -226,8 +233,9 @@ if (command === 'sync' || command === 'auto') {
   const onlyId = getArg('--only');
   const cooldownMin = Number(getArg('--cooldown-min', isAuto ? '60' : '0'));
 
-  if (isAuto && !force && cooldownMin > 0 && lock.lastCheckedAt) {
-    const elapsedMin = (Date.now() - new Date(lock.lastCheckedAt).getTime()) / 60000;
+  const checkedAt = lastCheckedAt();
+  if (isAuto && !force && cooldownMin > 0 && checkedAt) {
+    const elapsedMin = (Date.now() - new Date(checkedAt).getTime()) / 60000;
     if (elapsedMin >= 0 && elapsedMin < cooldownMin) {
       console.log(`[Auto-Sync] Đã kiểm tra GitHub ${Math.round(elapsedMin)} phút trước (cooldown ${cooldownMin}p) — dùng bản local.`);
       process.exit(0);
@@ -264,8 +272,8 @@ if (command === 'sync' || command === 'auto') {
       syncedAny = true;
     }
 
-    lock.lastCheckedAt = new Date().toISOString();
-    fs.writeFileSync(lockPath, JSON.stringify(lock, null, 2) + '\n', 'utf8');
+    markChecked();
+    if (syncedAny) fs.writeFileSync(lockPath, JSON.stringify(lock, null, 2) + '\n', 'utf8');
   } finally {
     fs.rmSync(tmpBase, { recursive: true, force: true });
   }

@@ -92,6 +92,10 @@ class SyncTests(Base):
     def test_own_license_note_survives_sync(self):
         self.licensed = False; rule = {'sourceSubdir': 'skills/a', 'mode': 'single', 'destName': 's'}; d = self.sync(rule); put(d, 'LICENSE-NOTICE.md', 'khai trong SKILL.md'); self.sync(rule)
         self.assertEqual((d / 'LICENSE-NOTICE.md').read_text(encoding='utf-8'), 'khai trong SKILL.md')
+    def test_cooldown_check_leaves_lock_untouched(self):
+        self.licensed = True; self.sync({'sourceSubdir': '.', 'mode': 'root', 'destName': 's'}); suite = self.base / 'suite'; lock = (suite / 'upstream.lock.json').read_bytes(); (suite / '.sync-state.json').unlink()
+        for cmd in ('auto', 'check'): self.assertEqual(run(suite, 'node', 'scripts/sync-upstream.mjs', cmd).returncode, 0)
+        self.assertEqual((suite / 'upstream.lock.json').read_bytes(), lock); self.assertNotIn(b'lastCheckedAt', lock); self.assertIn('cooldown', run(suite, 'node', 'scripts/sync-upstream.mjs', 'auto').stdout)
     def test_registry_excludes_copied_articles(self):
         reg = json.loads((ROOT / 'sources.registry.json').read_text(encoding='utf-8-sig')); item = next(x for x in reg['skillsUpstream'] if x['id'] == 'cuongducle-viet-humanize')
         self.assertEqual(item['exclude'], ['corpus', 'research'])

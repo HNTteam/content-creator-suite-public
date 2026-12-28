@@ -6,7 +6,7 @@ description: Quy chuẩn điều phối Smart Guided Workflow (HCT-ICE V1.1), DN
 # Smart Guided Workflow & State Machine (`ice-guided-workflow`)
 
 ## Vai trò
-Giữ kỷ luật quy trình **3 cổng duyệt (G1 → G2 → G3)**, khóa phạm vi (`scope_check`), bảo vệ **Content DNA Cung và Cầu (VB01 mặc định)** và điều khiển state machine Python tại `engine/ice.py` (gọi qua `npm run ice -- ...` để tự động đồng bộ skill trước khi chạy).
+Giữ kỷ luật quy trình **3 cổng duyệt (G1 → G2 → G3)**, khóa phạm vi (`scope_check`), bảo vệ **Content DNA Cung và Cầu (VB01 mặc định)** và điều khiển state machine Python tại `engine/ice.py` (gọi qua `npm run ice -- ...`).
 
 ## Quy tắc Cốt lõi (Ưu tiên cao nhất)
 1. **Một yêu cầu tự nhiên → tự làm đến cổng duyệt kế tiếp:** Không hỏi người dùng chọn chế độ `FAST/STANDARD/DEEP` hay chọn lối vào. Tự phân loại:

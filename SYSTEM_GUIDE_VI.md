@@ -17,7 +17,7 @@
    - Sau G3 mới mở khóa `export` gói `ice-handoff-3` (`APPROVED_SCRIPT_ONLY`) và `handoff <ID> --project <du-an>` sang bộ Edit.
    - **Vibe khóa giọng:** chọn VB01–VB12 ở G1; viết VO theo `00-orchestrator/ice-guided-workflow/references/vibes.md`.
 5. **Bản riêng đứng trước bản mẫu:** trước khi đọc một file tham chiếu, kiểm tra `private/<cùng đường dẫn>`; có thì đọc file đó thay cho file trong kho. `private/` không lên GitHub.
-6. **Tự động cập nhật Skill từ GitHub:** Mỗi khi chạy `node install.mjs` hoặc `npm run ice`, hệ thống tự kiểm tra 14 nguồn GitHub (`sources.registry.json`) với cooldown 60 phút, tự kéo bản mới và nối lại cho các nền tảng AI (tự dùng snapshot local ổn định khi offline; truyền `--offline` để bỏ qua).
+6. **Skill cộng đồng:** bản mới về cùng `git pull` của bộ Content. Muốn kéo thẳng từ 14 nguồn GitHub thì chạy `npm run skills:sync`. Máy nào muốn tự kéo khi cài và khi chạy `npm run ice` (cooldown 60 phút) thì cài với `--auto-sync`, hoặc đặt `"autoSync": true` trong `workspace.local.json`; mặc định tắt vì các file này nằm trong git và sẽ chặn `git pull`.
 
 ---
 
@@ -80,7 +80,7 @@
 | Kiểm tra commit mới trên GitHub (chỉ đọc) | `npm run skills:check` |
 | Kéo bản skill mới nhất từ GitHub | `npm run skills:sync` |
 | Quét RSS 48h local (Google News + 5 YouTube) | `npm run research:scan` |
-| Chạy HCT-ICE CLI (tự động auto-sync 60p) | `npm run ice -- new E001 --profile cung-va-cau` |
+| Chạy HCT-ICE CLI | `npm run ice -- new E001 --profile cung-va-cau` |
 | Xuất gói script + VO sau G3 | `npm run ice -- export E001` |
 | Bàn giao vào dự án Edit | `npm run ice -- handoff E001 --project <du-an>` |
 | Gợi ý luật từ góp ý lặp lại | `npm run learn:suggest` |

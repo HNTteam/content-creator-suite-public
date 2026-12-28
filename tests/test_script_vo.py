@@ -1,4 +1,4 @@
-import copy, json, tempfile, unittest
+import copy, json, re, tempfile, unittest
 from pathlib import Path
 from test_ice import ice, fixtures
 
@@ -72,6 +72,19 @@ class SelfLearning(unittest.TestCase):
         self.assertIn('Không kết bằng',(self.root/'LESSONS.md').read_text(encoding='utf-8'))
         st=ice.state(p); ice.record_lesson(self.root,p,st,'tone','revoke','script','Bỏ',[]); ice.lessons_sync(self.root,skills,'neutral'); t=f.read_text(encoding='utf-8')
         self.assertNotIn('Không kết bằng',t); self.assertEqual(t.count('lessons:start'),1)
+    def test_lessons_sync_keeps_shipped(self):
+        rels=ice.LESSON_SKILLS['script']; skills=self.root/'skills'; src=Path(ice.__file__).resolve().parents[1]
+        for rel in rels: (skills/rel).parent.mkdir(parents=True); (skills/rel).write_bytes((src/rel).read_bytes())
+        keys=lambda rel: re.findall(r'_\(key ([^;]+);',(skills/rel).read_text(encoding='utf-8'))
+        shipped=keys(rels[0]); self.assertEqual(len(shipped),4)
+        r=ice.lessons_sync(self.root,skills,'neutral'); self.assertEqual(r['skills_updated'],[]) # workspace trống: không đổi gì
+        p,st,e=self.fb('A','Bớt giáo điều'); st=ice.state(p); ice.record_lesson(self.root,p,st,'tone','confirm','script','Luật một',[e]); ice.lessons_sync(self.root,skills,'neutral')
+        for rel in rels: self.assertEqual(keys(rel),shipped+['tone'])
+        st=ice.state(p); ice.record_lesson(self.root,p,st,'tone','confirm','script','Luật hai',[e]); ice.lessons_sync(self.root,skills,'neutral'); ice.lessons_sync(self.root,skills,'neutral')
+        t=(skills/rels[0]).read_text(encoding='utf-8'); self.assertEqual(keys(rels[0]),shipped+['tone']); self.assertIn('Luật hai',t); self.assertNotIn('Luật một',t)
+        st=ice.state(p); ice.record_lesson(self.root,p,st,shipped[0],'revoke','script','Không hợp kênh',[])
+        st=ice.state(p); ice.record_lesson(self.root,p,st,'tone','revoke','script','Bỏ',[]); ice.lessons_sync(self.root,skills,'neutral')
+        for rel in rels: self.assertEqual(keys(rel),shipped[1:])
     def test_edit_room(self):
         f=self.root/'vss/studio-library/learned/lessons.json'; f.parent.mkdir(parents=True)
         f.write_text(json.dumps({'lessons':[{'id':'x','skill':'auto-sound-design','text':'Nhạc nền to quá','hits':3},{'id':'y','skill':'vieneu-tts-voice','text':'Giọng đọc nhanh quá ở hook','hits':2}]}),encoding='utf-8')

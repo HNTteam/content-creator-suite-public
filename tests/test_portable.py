@@ -3,7 +3,7 @@ import json, os, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-KEEP_OUT = shutil.ignore_patterns('private', 'ice-workspace', 'workspace.local.json', '_backup', '__pycache__', '.claude', '.agents', '.cursor', 'node_modules', '.git')
+KEEP_OUT = shutil.ignore_patterns('private', 'ice-workspace', 'workspace.local.json', '.sync-state.json', '_backup', '__pycache__', '.claude', '.agents', '.cursor', 'node_modules', '.git')
 
 
 def is_link(p):
@@ -97,6 +97,28 @@ class PortableTests(unittest.TestCase):
         self.assertTrue((moved / '00-orchestrator' / 'ice-guided-workflow' / 'SKILL.md').is_file())
         again = self.node(moved / 'scripts' / 'ice-runner.mjs', '--offline', 'status', 'E001')
         self.assertNotIn('tự nối lại', again.stderr)
+
+    def test_install_does_not_change_tracked_files(self):
+        # Mỗi máy một kiểu (có / không có bộ Edit, ít nền tảng hơn): file nằm trong git phải y nguyên
+        names = ['AGENTS.md', 'CLAUDE.md', 'upstream.lock.json']
+        want = {n: (ROOT / n).read_bytes() for n in names}
+        self.install()
+        self.assertEqual({n: (self.suite / n).read_bytes() for n in names}, want)
+        self.edit_suite(self.base / 'edit-cua-toi')
+        shutil.copytree(self.suite / '05-qa-and-editorial-memory' / 'ice-editorial-qa', self.suite / '05-qa-and-editorial-memory' / 'skill-rieng')
+        self.install('--platform', 'claude')
+        self.assertEqual({n: (self.suite / n).read_bytes() for n in names}, want)
+
+    def test_auto_sync_is_opt_in(self):
+        mark = self.suite / 'da-dong-bo.txt'
+        (self.suite / 'scripts' / 'sync-upstream.mjs').write_text(f"import fs from 'node:fs'; fs.appendFileSync({json.dumps(str(mark))}, 'x');", encoding='utf-8')
+        ice = lambda *a: self.node(self.suite / 'scripts' / 'ice-runner.mjs', *a, 'history')
+        self.node(self.suite / 'install.mjs', '--skip-system'); ice()
+        self.assertFalse(mark.exists()); self.assertIs(self.local()['autoSync'], False)
+        self.install('--auto-sync'); self.install('--relink'); self.assertIs(self.local()['autoSync'], True)
+        ice('--offline'); self.assertFalse(mark.exists())
+        ice(); self.assertEqual(mark.read_text(), 'x')
+        self.install('--no-auto-sync'); ice(); self.assertEqual(mark.read_text(), 'x')
 
     def test_other_workspace_keeps_its_own_agents_file(self):
         ws = self.base / 'du-an'

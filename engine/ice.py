@@ -609,7 +609,8 @@ def learn_suggest(root,profile,vibe=None,min_hits=2):
         out.append({'suggested_key':'L'+hashlib.sha1(' '.join(sorted(g[0]['n'])).encode()).hexdigest()[:6],'scope':stage,'hits':len(g),'projects':sorted({r['project'] for r in g}),'example':g[-1]['note'],'evidence':ids,'command':f"lesson {g[-1]['project']} <KEY> confirm --scope {stage} --note \"<quy tắc>\" --evidence {' '.join(ids)}"})
     return {'profile':profile,'vibe':vibe,'candidates':sorted(out,key=lambda x:-x['hits']),'note':'Chỉ là đề xuất. Hỏi người dùng xác nhận từng quy tắc trước khi chạy lesson confirm.'}
 def lessons_sync(root,skills_root,profile='cung-va-cau'):
-    """Write confirmed lessons into ice-workspace/LESSONS.md and the marker block of each responsible SKILL.md."""
+    """Write confirmed lessons into ice-workspace/LESSONS.md and the marker block of each responsible SKILL.md.
+    Lessons shipped in a SKILL.md whose key this workspace has never recorded are kept; own keys (revoked included) follow the workspace."""
     latest={}
     for p in sorted((root/'projects').glob('*')):
         try: st=state(p)
@@ -622,11 +623,16 @@ def lessons_sync(root,skills_root,profile='cung-va-cau'):
     write(root/'LESSONS.md','# Bài học biên tập đã xác nhận ('+profile+')\n\nTự sinh bởi `ice.py lessons-sync`. Sửa bằng `lesson ... confirm|revoke`, không sửa tay.\n\n'+('\n'.join(map(line,rules)) or '_Chưa có bài học nào._')+'\n')
     touched=[]
     for scope,files in LESSON_SKILLS.items():
-        block='<!-- lessons:start -->\n## Bài học bắt buộc (tự sinh từ `lesson confirm`, không sửa tay)\n'+('\n'.join(line(e) for e in rules if e['scope']==scope) or '_Chưa có._')+'\n<!-- lessons:end -->'
+        own=[line(e) for e in rules if e['scope']==scope]
         for rel in files:
             f=Path(skills_root)/rel
             if not f.exists(): continue
-            t=f.read_text(encoding='utf-8'); new=re.sub(r'<!-- lessons:start -->.*?<!-- lessons:end -->',lambda _:block,t,flags=re.S) if '<!-- lessons:start -->' in t else t.rstrip()+'\n\n'+block+'\n'
+            t=f.read_text(encoding='utf-8'); old=re.search(r'<!-- lessons:start -->(.*?)<!-- lessons:end -->',t,re.S); shipped={}
+            for row in (old.group(1).splitlines() if old else []):
+                k=re.search(r'_\(key ([^;)]+); bằng chứng [^)]*\)_\s*$',row)
+                if k and k.group(1) not in latest: shipped.setdefault(k.group(1),row)
+            block='<!-- lessons:start -->\n## Bài học bắt buộc (tự sinh từ `lesson confirm`, không sửa tay)\n'+('\n'.join([*shipped.values(),*own]) or '_Chưa có._')+'\n<!-- lessons:end -->'
+            new=re.sub(r'<!-- lessons:start -->.*?<!-- lessons:end -->',lambda _:block,t,flags=re.S) if '<!-- lessons:start -->' in t else t.rstrip()+'\n\n'+block+'\n'
             if new!=t: write(f,new); touched.append(rel)
     return {'rules':len(rules),'lessons_md':str(root/'LESSONS.md'),'skills_updated':touched}
 

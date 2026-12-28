@@ -1,5 +1,6 @@
 ice-workspace/
 workspace.local.json
+.sync-state.json
 __pycache__/
 *.pyc
 .DS_Store

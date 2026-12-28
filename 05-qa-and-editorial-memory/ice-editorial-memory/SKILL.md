@@ -23,7 +23,7 @@ description: Vòng tự học và tự nâng cấp của bộ Content (V1.1). Gh
    npm run ice -- lesson <ID> <KEY> confirm --scope <stage|all> --note "<luật>" --evidence <ID:INDEX> ... [--format Fxx]
    npm run ice -- lesson <ID> <KEY> revoke --scope <stage|all> --note "<lý do>"
    ```
-   Lệnh tự chạy `lessons-sync`: ghi `ice-workspace/LESSONS.md` và khối **"Bài học bắt buộc"** (giữa `<!-- lessons:start -->` và `<!-- lessons:end -->`) vào SKILL.md phụ trách: topic → `ice-trend-radar`; direction → `ice-creative-direction`; script → `ice-human-writing` + `ice-production-script`; all → `content-pipeline-router`. Chạy tay: `npm run ice -- lessons-sync`.
+   Lệnh tự chạy `lessons-sync`: ghi `ice-workspace/LESSONS.md` và khối **"Bài học bắt buộc"** (giữa `<!-- lessons:start -->` và `<!-- lessons:end -->`) vào SKILL.md phụ trách: topic → `ice-trend-radar`; direction → `ice-creative-direction`; script → `ice-human-writing` + `ice-production-script`; all → `content-pipeline-router`. Luật đi kèm bộ skill mà máy này chưa biết được giữ nguyên; muốn bỏ thì `revoke` đúng `KEY` ghi ở cuối luật. Chạy tay: `npm run ice -- lessons-sync`.
 
 ## Tự nâng cấp
 - Mỗi 5 tập đã bàn giao: chạy `learn-suggest`, xem `vibe_stats` để chỉnh mốc nhịp trong `vibes.md` nếu người dùng đồng ý, và chạy `npm run skills:check` để xem skill cộng đồng có bản mới.

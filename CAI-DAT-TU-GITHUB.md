@@ -31,7 +31,7 @@ Chỉ viết kịch bản thì cài riêng bộ Content cũng được. Bàn gia
    & "D:\Editor\Content Creator\install.cmd" --offline
    ```
 
-   `--offline` chỉ bỏ qua việc kéo bản mới của các skill cộng đồng. Máy mới **vẫn cần mạng** để tải Node, Python, ffmpeg, các gói npm/pip, và tải model ở lần dùng đầu tiên.
+   `--offline` chỉ bỏ qua việc kéo bản mới của các skill cộng đồng (bộ Content mặc định không tự kéo). Máy mới **vẫn cần mạng** để tải Node, Python, ffmpeg, các gói npm/pip, và tải model ở lần dùng đầu tiên.
 
 4. Mở Claude Code tại `D:\Editor\Content Creator` để viết kịch bản, hoặc tại `D:\Editor` để dựng video. Bắt đầu bằng Mục A của `MASTER_PROMPT_VI.md`.
 
@@ -66,7 +66,7 @@ Lệnh này cập nhật cả hai bộ rồi chạy lại bộ cài. Điều c�
 - Bộ Content: luật tự học riêng của máy (khối "Bài học bắt buộc" trong `SKILL.md`) được gộp lại sau khi cập nhật.
 - Dự án, `ice-workspace/` và `private/` được giữ nguyên.
 
-Chỉ có bộ Content: chạy `git pull --ff-only` trong thư mục đó, rồi `install.cmd --offline`.
+Chỉ có bộ Content: chạy `git pull --ff-only` trong thư mục đó, rồi `install.cmd --offline`. Git báo file bị trùng thay đổi thì máy này đã chạy `npm run skills:sync`, có luật tự học riêng, hoặc cài từ bản 1.10.0. Chạy `git stash`, rồi pull lại; bản cũ vẫn nằm trong `git stash list`.
 
 ## Dành cho chủ kho: đăng bản mới
 
