@@ -27,17 +27,19 @@ Chỉ viết kịch bản thì cài riêng bộ Content cũng được. Bàn gia
 3. Cài bộ Edit trước, bộ Content sau:
 
    ```powershell
-   & "D:\Editor\video-skills-suite\install.cmd" --yes --offline
+   & "D:\Editor\video-skills-suite\install.cmd" --yes
    & "D:\Editor\Content Creator\install.cmd" --offline
    ```
 
-   `--offline` chỉ bỏ qua việc kéo bản mới của các skill cộng đồng (bộ Content mặc định không tự kéo). Máy mới **vẫn cần mạng** để tải Node, Python, ffmpeg, các gói npm/pip, và tải model ở lần dùng đầu tiên.
+   Bộ Edit cài **không** kèm `--offline`: vài skill không được phép chia sẻ lại trong kho (`remotion-*`, `motion*`, `hypit`), nên bộ cài tải chúng từ kho gốc, đúng phiên bản đã ghim chứ không lấy bản mới nhất. Lỡ cài với `--offline` thì chạy `node scripts/fetch-pinned-skills.mjs` trong thư mục bộ Edit, rồi cài lại.
+
+   Bộ Content đã có đủ skill trong kho; `--offline` chỉ bỏ qua việc kéo bản mới của skill cộng đồng. Máy mới **vẫn cần mạng** để tải Node, Python, ffmpeg, các gói npm/pip, và tải model ở lần dùng đầu tiên.
 
 4. Mở Claude Code tại `D:\Editor\Content Creator` để viết kịch bản, hoặc tại `D:\Editor` để dựng video. Bắt đầu bằng Mục A của `MASTER_PROMPT_VI.md`.
 
 Bộ Content tự tìm bộ Edit nằm cạnh nó. Để chỗ khác thì thêm `--video-suite "<đường dẫn bộ Edit>"` vào lệnh cài bộ Content.
 
-macOS/Linux: tải như trên vào `~/Editor`, rồi chạy `bash install.sh --yes --offline` (bộ Edit) và `bash install.sh --offline` (bộ Content).
+macOS/Linux: tải như trên vào `~/Editor`, rồi chạy `bash install.sh --yes` (bộ Edit) và `bash install.sh --offline` (bộ Content).
 
 ## Dùng định hướng kênh của riêng bạn (`private/`)
 
@@ -63,6 +65,7 @@ Lệnh này cập nhật cả hai bộ rồi chạy lại bộ cài. Điều c�
 - File skill bạn đã tự sửa được cất vào `git stash` và **không tự trả lại**. Xem bằng `git stash list` trong thư mục của bộ đó.
 - File của bạn trùng tên với file mới được chuyển vào `_cap-nhat-sao-luu/`.
 - Máy có commit riêng: lệnh in `DỪNG` và không đổi gì.
+- Máy đã cài từ kho riêng cũ: vẫn cập nhật từ kho đó. Nếu lệnh gặp kho khác lịch sử, nó dừng, không đổi gì và in các bước chuyển sang kho công khai (đổi tên thư mục cũ, tải kho mới, chép dữ liệu riêng sang, chạy lại bộ cài).
 - Bộ Content: luật tự học riêng của máy (khối "Bài học bắt buộc" trong `SKILL.md`) được gộp lại sau khi cập nhật.
 - Dự án, `ice-workspace/` và `private/` được giữ nguyên.
 

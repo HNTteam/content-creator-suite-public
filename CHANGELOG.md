@@ -1,3 +1,8 @@
+# 1.10.2 — 2026-12-28
+Chỉ sửa hướng dẫn cài (`CAI-DAT-TU-GITHUB.md`):
+- Bộ Edit cài bằng `install.cmd --yes`, không kèm `--offline`, để tải đủ các skill ghim không nằm trong kho.
+- Thêm cách xử lý cho máy đã cài từ kho riêng cũ.
+
 # 1.10.1 — 2026-12-28
 - Cài đặt và kiểm tra cập nhật không còn làm đổi file nằm trong git, nên không chặn `git pull --ff-only`: `AGENTS.md`, `CLAUDE.md` giống nhau trên mọi máy; giờ kiểm tra skill gần nhất chuyển sang `.sync-state.json` (git bỏ qua).
 - Skill cộng đồng không còn tự kéo về khi cài hay khi chạy `npm run ice`; bản mới về cùng `git pull`. Muốn tự kéo: cài với `--auto-sync` hoặc đặt `"autoSync": true` trong `workspace.local.json`.
