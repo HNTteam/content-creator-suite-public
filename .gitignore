@@ -25,3 +25,4 @@ _backup/
 
 # File người dùng tự sửa, cất lại khi chạy npm run update
 _cap-nhat-sao-luu/
+.sync-running/

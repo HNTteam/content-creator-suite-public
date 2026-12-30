@@ -19,6 +19,7 @@
  *   --skip-system           Do not install missing Python / Git / yt-dlp
  *   --relink                Only rewire paths and links (no network, no system install, no doctor)
  */
+import {installPartner} from './scripts/lib/safe-github.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -70,7 +71,7 @@ let editSuite = findEditSuite();
 applyBinPaths();
 let python = findPython();
 let binPaths = (previous.binPaths || []).filter((p) => fs.existsSync(p));
-if (!relink && !hasFlag('--skip-system')) {
+if (!relink && !hasFlag('--skip-system') && !hasFlag('--offline')) {
   console.log('[Hệ thống] Kiểm tra và tự cài phần còn thiếu...');
   const deps = ensureSystemDeps();
   python = deps.python;
@@ -79,7 +80,7 @@ if (!relink && !hasFlag('--skip-system')) {
 }
 
 let editWarning = '';
-if (hasFlag('--with-edit') && !relink) {
+if (hasFlag('--with-edit') && !relink && !hasFlag('--offline')) {
   // Có thư mục nhưng chưa từng cài xong (tải dở, bị ngắt): chạy bộ cài của nó thay vì coi như đã có
   if (editSuite && fs.existsSync(path.join(editSuite, 'workspace.local.json'))) console.log(`[Bộ Edit] Đã có tại ${editSuite}, giữ nguyên. Cập nhật: npm run update\n`);
   else editSuite = installEditSuite();
@@ -97,7 +98,7 @@ function installEditSuite() {
   if (editSuite) console.log(`[Bộ Edit] Có tại ${dir} nhưng chưa cài xong, đang cài...`);
   else if (fs.existsSync(dir) && fs.readdirSync(dir).length) return warn(`thư mục ${dir} đã có dữ liệu khác`);
   else console.log(`[Bộ Edit] Đang tải ${url} -> ${dir}`);
-  if (!editSuite && spawnSync('git', ['clone', '-c', 'core.longpaths=true', url, dir], { stdio: 'inherit' }).status !== 0) return warn('không tải được từ GitHub');
+  if (!editSuite) {try {installPartner(url,'video-skills',dir)} catch(e){return warn(e.message)}}
   if (spawnSync(process.execPath, [path.join(dir, 'install.mjs'), '--yes'], { cwd: dir, stdio: 'inherit' }).status !== 0) return warn('bộ cài của nó báo lỗi ở trên', `node "${path.join(dir, 'install.mjs')}" --yes`);
   console.log('');
   return findEditSuite();
@@ -105,11 +106,11 @@ function installEditSuite() {
 
 if (!noSync) {
   console.log('[0/4] Tự động kiểm tra & cập nhật bản skill mới nhất từ GitHub (--offline: bỏ qua lần này; --no-auto-sync: tắt hẳn)...\n');
-  const syncRes = spawnSync(process.execPath, [path.join(suiteRoot, 'scripts', 'sync-upstream.mjs'), 'sync'], {
+  const syncRes = spawnSync(process.execPath, [path.join(suiteRoot, 'scripts', 'sync-upstream.mjs'), hasFlag('--sync')?'sync':'auto','--installing'], {
     stdio: 'inherit',
   });
   if (syncRes.status !== 0) {
-    console.warn('Cảnh báo: Không kết nối được GitHub — tự động dùng bản ổn định local.\n');
+    console.warn('Cảnh báo: Có nguồn chưa cập nhật, xem thông báo ở trên. Giữ bản đang dùng.\n');
   }
 }
 

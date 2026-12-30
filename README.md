@@ -1,5 +1,8 @@
 # Content Creator Suite
 
+[Nguồn GitHub của từng skill và cơ chế cập nhật an toàn](./NGUON-GITHUB.md)
+
+
 > **Dành cho AI Agent (đọc phần này trước):** người dùng đưa link kho này nghĩa là muốn cài hoặc cập nhật nó trên máy họ. Mở [AGENT-SETUP.md](./AGENT-SETUP.md) và làm theo từng bước.
 
 **Cài bằng một câu:** chép câu này đưa cho AI Agent của bạn (Claude Code, Codex, Cursor, Antigravity):
@@ -73,7 +76,7 @@ Hướng dẫn chi tiết: [SYSTEM_GUIDE_VI.md](./SYSTEM_GUIDE_VI.md).
 | [SterlingChin/video-production-skills](https://github.com/SterlingChin/video-production-skills) | `video-production`, `video-scriptwriter` | 04 | MIT |
 | [juliusbrussee/caveman](https://github.com/juliusbrussee/caveman) | `caveman-compress` | 06 | Apache-2.0 |
 
-Các skill này tự cập nhật lên bản mới nhất từ link trên khi cài và khi chạy `npm run ice` (tối đa mỗi giờ kiểm tra một lần, mất mạng thì dùng bản đang có). Mỗi lần đổi, lệnh in nguồn, commit cũ và mới, đồng thời ghi vào `.sync-log.txt`. Đây là nội dung của bên thứ ba, chưa được chúng tôi rà lại từng bản. Tắt tự cập nhật: `node install.mjs --no-auto-sync`.
+Mặc định kiểm tra nguồn khi cài và khi chạy công việc, tối đa một lần mỗi giờ. Chỉ tài liệu đạt kiểm tra được tự thay. Tắt bằng --no-auto-sync khi cài hoặc dùng --offline cho một lần chạy.
 
 ## Giấy phép
 

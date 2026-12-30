@@ -124,23 +124,37 @@ class PortableTests(unittest.TestCase):
         self.assertEqual(mark.read_text(), 'xx'); self.assertIs(self.local()['autoSync'], False)
         self.install('--auto-sync'); ice(); self.assertEqual(mark.read_text(), 'xxx')
 
-    @unittest.skipUnless(shutil.which('git'), 'cần Git')
+    def install_with_edit(self, *args):
+        # Không dùng --offline: cờ đó cố ý bỏ qua việc tải bộ Edit. --no-auto-sync để test không ra mạng.
+        return self.node(self.suite / 'install.mjs', '--skip-system', '--no-auto-sync', '--with-edit', *args)
+
+    def fake_partner(self):
+        """Thay riêng bước tải mạng bằng kho giả; phần kiểm nguồn GitHub do scripts/tests/security.test.mjs lo."""
+        src = self.edit_suite(self.base / 'kho' / 'sau' / 'xa' / 'nguon') # xa để không bị nhận là bộ Edit có sẵn
+        (src / 'install.mjs').write_text("import fs from 'node:fs'; fs.appendFileSync('da-cai.txt', process.argv.slice(2).join(' ') + ';'); if (fs.existsSync('cho-xong')) fs.writeFileSync('workspace.local.json', '{}');", encoding='utf-8')
+        lib = self.suite / 'scripts' / 'lib' / 'safe-github.mjs'; code = lib.read_text(encoding='utf-8')
+        head = 'export function installPartner(url,kind,dest) {'
+        self.assertEqual(code.count(head), 1)
+        log = self.base / 'da-tai.txt'
+        lib.write_text(code.replace(head, f"{head}\n  assertSuite(url,kind);\n  fs.appendFileSync({json.dumps(str(log))}, kind+' '+url+';');\n  fs.cpSync({json.dumps(str(src))}, dest, {{recursive:true}});\n  return;"), encoding='utf-8')
+        return log
+
     def test_with_edit_downloads_the_edit_suite_once(self):
-        repo = self.edit_suite(self.base / 'kho' / 'nguon')
-        (repo / 'install.mjs').write_text("import fs from 'node:fs'; fs.appendFileSync('da-cai.txt', process.argv.slice(2).join(' ') + ';'); if (fs.existsSync('cho-xong')) fs.writeFileSync('workspace.local.json', '{}');", encoding='utf-8')
-        for a in (['init', '-q'], ['add', '-A'], ['-c', 'user.name=t', '-c', 'user.email=t@users.noreply.github.com', 'commit', '-qm', 'x']):
-            subprocess.run(['git', *a], cwd=repo, check=True, capture_output=True)
-        git_dir = self.base / 'edit.git'; os.replace(repo / '.git', git_dir); shutil.rmtree(repo.parent)
-        for _ in range(2): self.install('--with-edit', '--edit-repo', git_dir)
-        edit = self.base / 'video-skills-suite'
+        log = self.fake_partner(); edit = self.base / 'video-skills-suite'
+        for _ in range(2): self.install_with_edit()
         self.assertEqual((edit / 'da-cai.txt').read_text(), '--yes;--yes;') # chưa cài xong thì lần sau cài tiếp
         (edit / 'cho-xong').write_text('')
-        for _ in range(2): self.install('--with-edit')
+        for _ in range(2): self.install_with_edit()
         self.assertEqual((edit / 'da-cai.txt').read_text(), '--yes;' * 3); self.assertEqual(Path(self.located()), edit)
+        self.assertRegex(log.read_text(encoding='utf-8'), r'^video-skills https://github\.com/HNTteam/video-skills-suite-public\.git;$') # chỉ tải một lần
+
+    def test_with_edit_offline_downloads_nothing(self):
+        log = self.fake_partner(); self.install('--with-edit')
+        self.assertFalse(log.exists()); self.assertFalse((self.base / 'video-skills-suite').exists()); self.assert_links_ok()
 
     def test_with_edit_failure_keeps_content_usable(self):
-        r = self.install('--with-edit', '--edit-repo', self.base / 'khong-co.git')
-        self.assertIn('chưa cài xong bộ Edit', r.stderr); self.assert_links_ok()
+        r = self.install_with_edit('--edit-repo', self.base / 'khong-co.git') # nguồn lạ bị chặn trước khi ra mạng
+        self.assertIn('chưa cài xong bộ Edit', r.stderr); self.assertFalse((self.base / 'video-skills-suite').exists()); self.assert_links_ok()
 
     def test_other_workspace_keeps_its_own_agents_file(self):
         ws = self.base / 'du-an'

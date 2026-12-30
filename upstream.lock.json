@@ -11,16 +11,16 @@
     "social-media-research": {
       "repo": "https://github.com/charlie947/social-media-skills",
       "targetGroup": "01-research-and-strategy",
-      "commit": "0e2146f658ba863cf5fab6c63b106cdec17d405a",
-      "commitDate": "2026-12-24T20:28:33Z",
-      "syncedAt": "2026-12-25T03:16:08.644Z"
+      "commit": "78e9a012ac8bd2ad3efefce7c5511f4fca572d5b",
+      "commitDate": "2026-12-28T08:07:17+11:00",
+      "syncedAt": "2026-12-28T07:55:51.492Z"
     },
     "social-media-creative": {
       "repo": "https://github.com/charlie947/social-media-skills",
       "targetGroup": "02-hooks-and-creative",
-      "commit": "0e2146f658ba863cf5fab6c63b106cdec17d405a",
-      "commitDate": "2026-12-24T20:28:33Z",
-      "syncedAt": "2026-12-25T03:16:13.660Z"
+      "commit": "069809d9f43c5062218085a76e01a68ca1803536",
+      "commitDate": "2026-12-29T10:34:52Z",
+      "syncedAt": "2026-12-29T17:36:20.513Z"
     },
     "jwynia-story-craft": {
       "repo": "https://github.com/jwynia/agent-skills",

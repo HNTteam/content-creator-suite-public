@@ -33,5 +33,5 @@ description: Giai đoạn G1 (G1-A Trend Scan & G1-B Scoped Discovery / User Bri
 
 <!-- lessons:start -->
 ## Bài học bắt buộc (tự sinh từ `lesson confirm`, không sửa tay)
-_Chưa có._
+- **[VB07 · topic]** Clone video phân tích kỹ thuật thì giữ chủ đề và nhịp của mẫu, nhưng chỉ nói về hàng hóa _(key clone-ptkt-hang-hoa; bằng chứng E006:9, E007:9, E008:9, E009:10, E010:9)_
 <!-- lessons:end -->

@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "description": "Single source of truth for upstream GitHub repositories in Content Creator Suite (14 auto-synced Agent Skill repos + 1 research methodology reference repo; \"exclude\" lists paths never copied into the suite). Enables offline-safe local snapshots AND automatic GitHub sync on deploy/run.",
+  "description": "Single source of truth for upstream GitHub repositories in Content Creator Suite (15 Agent Skill groups from 14 repos + 1 research methodology reference repo; \"exclude\" lists paths never copied into the suite). Enables offline-safe local snapshots AND automatic GitHub sync on deploy/run.",
   "skillsUpstream": [
     {
       "id": "marketingskills",

@@ -9,6 +9,7 @@
  * File skill cộng đồng do máy tự kéo thì trả về bản trong kho rồi kéo lại; file bạn tự sửa được cất vào _cap-nhat-sao-luu/.
  */
 import crypto from 'node:crypto';
+import {approvedOrigin,fetchMain,scanRevision} from './lib/safe-github.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -41,15 +42,21 @@ console.log(`=== CẬP NHẬT BỘ CONTENT: ${root}`);
 if (!git('--version').ok) stop('máy chưa có Git.', ['Cài Git (Windows: winget install --id Git.Git -e), mở cửa sổ lệnh mới rồi chạy lại.']);
 if (!fs.existsSync(path.join(root, '.git'))) stop('thư mục này không phải bản tải bằng git clone.', moveSteps);
 const origin = git('remote', 'get-url', 'origin').out;
-if (/HNTteam\/content-creator-suite(\.git)?\/?$/i.test(origin)) {
-  console.log('Máy chính của chủ kho (origin là kho riêng): không kéo gì từ kho công khai. Đăng bản mới: npm run publish:public.');
-  process.exit(0);
-}
-
-const fetched = git('fetch', '--no-tags', 'origin', 'main');
-if (!fetched.ok) stop(`không tải được từ GitHub.\n  ${fetched.err}`, ['Kiểm tra mạng rồi chạy lại: npm run update']);
-const head = git('rev-parse', 'HEAD').out;
-const remote = git('rev-parse', 'FETCH_HEAD').out;
+let remote;
+try {
+  const mode=approvedOrigin(root,'content-creator',origin,args.includes('--offline'));
+  if(mode==='owner') {
+    console.log('Máy chính dùng kho riêng, giữ thay đổi trên máy.');
+    if(!args.includes('--offline')&&!args.includes('--skip-install')) {
+      const r=spawnSync(process.execPath,[path.join(root,'scripts','sync-upstream.mjs'),'auto'],{cwd:root,stdio:'inherit'});
+      if(r.status!==0)process.exit(1);
+    }
+    process.exit(0);
+  }
+  if(mode!=='local'&&args.includes('--offline')){console.log('Ngoại tuyến, giữ bản hiện tại.');process.exit(0)}
+  remote=fetchMain(root,origin,mode==='local');
+} catch(e){stop(e.message,[])}
+const head=git('rev-parse','HEAD').out;
 
 const BLOCK = /<!-- lessons:start -->[\s\S]*?<!-- lessons:end -->/;
 const keyOf = (l) => l.match(/_\(key ([^;)]+);/)?.[1];
@@ -65,6 +72,8 @@ if (head === remote) {
 } else if (!git('merge-base', '--is-ancestor', head, remote).ok) {
   stop('máy này có commit riêng chưa có trên GitHub.', [`Xem các commit đó: git -C "${root}" log --oneline FETCH_HEAD..HEAD`, 'Muốn giữ: nhờ người quản lý gộp giúp. Muốn cài bản sạch cạnh đó: làm theo CAI-DAT-TU-GITHUB.md, mục "Chuyển dự án sang máy mới".']);
 } else {
+  try {scanRevision(root,head,remote,args.includes('--reviewed-commit')?args[args.indexOf('--reviewed-commit')+1]:null)}
+  catch(e){stop(e.message,[])}
   pull();
 }
 
@@ -140,7 +149,7 @@ function pull() {
 }
 
 const env = { ...process.env, SUITE_UPDATE_RUNNING: '1' };
-let ok = spawnSync(process.execPath, [abs('install.mjs'), '--skip-system', '--keep', ...args.filter((a) => a === '--offline' || a === '--with-edit')], { cwd: root, stdio: 'inherit', env }).status === 0;
+let ok = args.includes('--skip-install') || spawnSync(process.execPath, [abs('install.mjs'), '--skip-system', '--keep', ...args.filter((a) => a === '--offline' || a === '--with-edit')], { cwd: root, stdio: 'inherit', env }).status === 0;
 
 const edit = findEditSuite();
 const editUpdater = edit && path.join(edit, 'scripts', 'update-from-github.mjs');

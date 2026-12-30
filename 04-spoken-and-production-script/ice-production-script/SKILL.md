@@ -1,6 +1,7 @@
 ---
 name: ice-production-script
-description: Giai đoạn G3 cho video (V1.1) — chuyển hướng kể đã duyệt thành script + voice over đúng vibe (deliverable script-vo): lời đọc nguyên văn theo timecode, chữ lớn trên hình, ý đồ hình, cách đọc, khối giọng đọc. Bản dựng chi tiết ice-production-1 chỉ khi người dùng yêu cầu.
+description: >-
+  Giai đoạn G3 cho video (V1.1) — chuyển hướng kể đã duyệt thành script + voice over đúng vibe (deliverable script-vo): lời đọc nguyên văn theo timecode, chữ lớn trên hình, ý đồ hình, cách đọc, khối giọng đọc. Bản dựng chi tiết ice-production-1 chỉ khi người dùng yêu cầu.
 ---
 
 # Script + Voice Over G3 (`ice-production-script`)
