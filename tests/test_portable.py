@@ -70,6 +70,22 @@ class PortableTests(unittest.TestCase):
         self.assertEqual(Path(self.located()), edit)
         self.assertEqual((self.suite / self.local()['videoSuite']).resolve(), edit)
 
+    def test_commands_follow_paths_and_keep_user_edits(self):
+        edit = self.edit_suite(self.base / 'Edit đổi tên')
+        template = edit / 'scripts/claude/edit.md'
+        template.parent.mkdir()
+        template.write_text('Edit {{suite}}', encoding='utf-8')
+        self.install('--workspace', self.base)
+        commands = self.base / '.claude/commands'
+        content = commands / 'content.md'
+        self.assertIn('--prefix "Bộ Content"', content.read_text(encoding='utf-8'))
+        self.assertIn('Edit Edit đổi tên', (commands / 'edit.md').read_text(encoding='utf-8'))
+        content.write_text('lệnh riêng', encoding='utf-8')
+        (commands / 'edit.md').unlink()
+        self.install('--workspace', self.base)
+        self.assertEqual(content.read_text(encoding='utf-8'), 'lệnh riêng')
+        self.assertTrue((commands / 'edit.md').is_file())
+
     def test_missing_edit_suite_does_not_block_install(self):
         self.install()
         self.assert_links_ok()

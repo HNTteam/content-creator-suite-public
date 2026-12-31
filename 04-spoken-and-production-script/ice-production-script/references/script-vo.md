@@ -17,7 +17,10 @@ Từng segment (một nhịp/beat, thường 3–10 giây):
 - `voice_text` (V1.9): `text` + thẻ cảm xúc kiểu ElevenLabs (`[curious]`, `[deadpan]`, `[laughs]`). Lời phải trùng `text` từng chữ. Xem `emotion.md`.
 - `on_screen`: chữ lớn trên hình, tối đa 10 chữ (bộ Edit giới hạn 6–10 chữ lớn/khung). Số trên hình giữ chữ số và phải khớp Claim Ledger.
 - `visual`: ý đồ hình một câu (hình gì, so sánh gì, biểu đồ gì). Không viết "hình minh họa phù hợp".
-- `delivery`: cách đọc (tông, nhấn, nghỉ).
+- `delivery`: cách đọc (tông, nhấn, nghỉ). Có thể thêm gợi ý nhạc ở cuối, đúng mẫu:
+  - `; nhạc: <cụm ngắn>` chỉ ở đoạn đổi không khí, 2–4 lần mỗi tập. Cụm nên có một từ bộ Edit hiểu được: mộc mạc, căng thẳng, dí dỏm, công nghệ, giải thích, ấm áp, bí ẩn, kịch tính, buồn, tươi sáng.
+  - `; ngắt nhạc trước: "<từ trong lời>"` ở câu chốt hài.
+  - VD: `Tỉnh bơ, nghỉ trước câu cuối; nhạc: dí dỏm; ngắt nhạc trước: "nghỉ phép"`. Không viết gợi ý nhạc vào `voice_text`: lệnh giọng sẽ báo thẻ lạ.
 - `claim_ids`: các `Kxx` mà đoạn dùng.
 
 ## Đầu ra sau export (`ice-handoff-3`)

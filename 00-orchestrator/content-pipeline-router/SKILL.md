@@ -5,6 +5,8 @@ description: Bộ điều phối trung tâm của Content Creator Suite (HCT-ICE
 
 # Bộ Điều Phối Trung Tâm — Content Creator Suite (`content-pipeline-router`)
 
+> Tập đang làm dở thì không cần đọc file này: `npm run -s next -- <ID>` in đúng cổng, luật và file cần đọc.
+
 ## 0. Đích đến duy nhất
 Mọi hướng làm việc kết thúc ở **một gói script + voice over** (`deliverable: "script-vo"`, schema `ice-handoff-3`) đã qua G3, đúng **vibe** (VB01–VB12) và **hướng nội dung** đã chọn, rồi đưa vào `00-intake/script/` của một dự án trong bộ Edit `video-skills-suite` (tự tìm vị trí; xem bằng `npm run edit`). Bộ Content **không** viết bản dựng camera/cast/asset; phần hình, nhạc, SFX, phụ đề, render là việc của bộ Edit. Chỉ làm bản dựng chi tiết (`production`, `ice-production-1`) khi người dùng yêu cầu rõ.
 

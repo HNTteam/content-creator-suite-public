@@ -1,3 +1,11 @@
+# Chưa phát hành — 2026-12-31
+Khớp với bộ Edit có ba cổng duyệt và nhạc theo kịch bản:
+- `delivery` có mẫu thống nhất cho gợi ý nhạc: `; nhạc: <cụm ngắn>` và `; ngắt nhạc trước: "<từ>"`. Không đưa vào `voice_text`.
+- Bàn giao không còn gọi `bgm:gen` ngay sau intake; bộ Edit chạy khi đã có bảng cảnh.
+- Bảng hướng edit dùng đúng tên hướng của bộ Edit; `cel-story-viet` là phong cách của `3d-cinematic`.
+- Master prompt có nhánh cho TVC và video một người kể ngoài kênh.
+- Lệnh `npm run -s next -- <ID>` in đúng cổng đang dở, luật và file cần đọc (đã tính `private/`), thay cho việc nạp cả bộ tài liệu. Có bản master prompt ngắn; `AGENTS.md` rút gọn.
+
 # 1.11.1 — 2026-12-28
 Khớp với bộ Edit 4.9.0:
 - `--with-edit` gặp bộ Edit tải dở hoặc chưa cài xong thì cài tiếp, không coi là đã có.

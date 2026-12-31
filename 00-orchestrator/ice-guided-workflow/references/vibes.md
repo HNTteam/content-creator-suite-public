@@ -22,7 +22,7 @@
 2. **Một giọng xuyên tập:** `vo.voice` (V01–V10) phải trùng voice của hướng kể đã duyệt; `vo.tone` và `vo.pace` ghi cụ thể theo bảng trên (VD: "Ấm, tỉnh bơ; 4,0 âm tiết/giây, nghỉ 0,5 giây sau punch").
 3. **VB01 luôn đi theo dây dẫn 4 nhịp** của `ice-auto-research-radar/references/vibe-v3-hct.md`: mở bằng tình huống → giải mã kiến thức → nối về chủ đề của kênh (lớp A/B, bỏ qua với lớp C) → đọng lại góc nhìn.
 4. **Thời lượng gợi ý:** short 45–75 giây (≈ 170–300 âm tiết với VB01). Lint báo dày chữ khi > 4,5 âm tiết/giây.
-5. **Thẻ cảm xúc (`voice_text`, V1.9)** cho từng đoạn theo bảng màu của vibe trong `emotion.md`, kèm nhãn cách đọc (`delivery`): tông, chỗ nhấn, chỗ nghỉ. Bộ Edit dùng để thu/TTS và căn hình.
+5. **Thẻ cảm xúc (`voice_text`, V1.9)** cho từng đoạn theo bảng màu của vibe trong `emotion.md`, kèm nhãn cách đọc (`delivery`): tông, chỗ nhấn, chỗ nghỉ. Bộ Edit dùng để thu/TTS và căn hình. Gợi ý nhạc cũng ghi ở cuối `delivery` theo mẫu trong `script-vo.md`, không gắn thành thẻ trong `voice_text`.
 6. **Dễ hiểu đứng trên vibe** (`clarity.md`): đoạn có số đọc chậm hơn khoảng 0,3 âm tiết/giây; vibe hài vẫn phải có beat giải thích rõ, punch đặt sau khi người xem đã hiểu.
 7. **Tự nhiên, rõ, vui, không lố:** lời đọc theo `natural.md` ở mọi vibe (nghe như người đang kể, không lộ khung); mọi câu đùa theo `humor.md` (rõ ý trước, tối đa một câu đùa mỗi đoạn, bốn câu kiểm).
 8. Vibe phụ (VB02–VB12) có bộ nhớ học riêng; không trộn feedback giữa các vibe (`learn-context --vibe VBxx`).

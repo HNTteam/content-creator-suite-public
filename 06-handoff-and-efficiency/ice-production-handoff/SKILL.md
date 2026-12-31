@@ -22,14 +22,14 @@ Gói trong `ice-workspace/projects/<ID>/exports/script-vNNN/` (bất biến):
 Bản dựng chi tiết (nếu có `production`): thêm `production-script.md`, `shot-list.csv` (schema `ice-handoff-2`).
 
 ## Bước 2 — Handoff vào bộ Edit
-1. Hỏi người dùng bằng nút: tên dự án Edit và hướng edit (đề xuất theo vibe: VB01 → `editorial-mascot`; VB02/VB11 → `youtube-hyperframes`; VB09 → `remotion-social`; có người quay → `talking-head-vi`).
+1. Hỏi người dùng bằng nút: tên dự án Edit và hướng edit (đề xuất: hai nhân vật Cung & Cầu ở mọi vibe → `cartoon-edutainment` hoặc `editorial-mascot`; TVC, giới thiệu sản phẩm một người kể → `youtube-hyperframes`; VB02/VB11 → `youtube-hyperframes`, hoặc `3d-cinematic` thêm `--style cel-story-3d-viet` nếu muốn hoạt hình 3D; VB09 → `remotion-social`; có người quay → `talking-head-vi`).
 2. Nếu dự án chưa có, đưa lệnh (người dùng hoặc phiên Edit chạy): `npm run edit -- pipe:new --name <du-an> --track <huong-edit>`.
 3. Chép gói:
    ```powershell
    npm run ice -- handoff <ID> --project <du-an> [--force]
    ```
    File vào `video-skills-suite/projects/<du-an>/00-intake/script/` với tiền tố `<ID>-`. Không ghi đè nếu không có `--force`. Vị trí bộ Edit được tự tìm; chưa thấy thì chạy `node install.mjs --video-suite "<đường dẫn>"`.
-4. Trả cho người dùng: đường dẫn, danh sách file, lệnh tiếp theo `npm run edit -- pipe:intake --project <du-an>`.
+4. Trả cho người dùng: đường dẫn, danh sách file, lệnh tiếp theo `npm run edit -- pipe:intake --project <du-an>`. Nhạc nền do bộ Edit làm sau khi có bảng cảnh, theo gợi ý `nhạc:` trong `delivery`; không chạy `bgm:gen` ngay sau intake vì lúc đó chưa có cảnh của tập.
    Đọc giọng có cảm xúc: `npm run edit -- voice check --script projects/<du-an>/00-intake/script/<ID>-voice-tagged.txt --config <voice.json>`, đạt thì đổi `check` thành `run` và thêm `--out projects/<du-an>/03-audio-voice/voice.wav`. Báo thẻ lạ thì dùng `<ID>-voice-tagged-vi.txt`.
 5. Nhắc: `APPROVED_SCRIPT_ONLY` chưa phải video đã duyệt; bộ Edit lo hình, nhạc, SFX, phụ đề, Demo v1.
 

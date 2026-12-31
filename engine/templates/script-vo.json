@@ -56,7 +56,7 @@
       "voice_text": "[surprised] <hook đã duyệt G2, nguyên văn> <lời đọc tiếp>",
       "on_screen": "<chữ lớn ≤ 10 chữ>",
       "visual": "<ý đồ hình một câu>",
-      "delivery": "<tông, chỗ nhấn, chỗ nghỉ>",
+      "delivery": "<tông, chỗ nhấn, chỗ nghỉ>; nhạc: <cụm ngắn, chỉ ghi khi đổi không khí>",
       "claim_ids": [
         "K01"
       ]
@@ -70,7 +70,7 @@
       "voice_text": "[thẻ cảm xúc] <lời đọc, viết đúng như miệng đọc>",
       "on_screen": "<chữ lớn ≤ 10 chữ>",
       "visual": "<ý đồ hình một câu>",
-      "delivery": "<tông, chỗ nhấn, chỗ nghỉ>",
+      "delivery": "<tông, chỗ nhấn, chỗ nghỉ>; nhạc: <cụm ngắn, chỉ ghi khi đổi không khí>",
       "claim_ids": [
         "K01"
       ]
@@ -84,7 +84,7 @@
       "voice_text": "[thẻ cảm xúc] <lời đọc, viết đúng như miệng đọc>",
       "on_screen": "<chữ lớn ≤ 10 chữ>",
       "visual": "<ý đồ hình một câu>",
-      "delivery": "<tông, chỗ nhấn, chỗ nghỉ>",
+      "delivery": "<tông, chỗ nhấn, chỗ nghỉ>; nhạc: <cụm ngắn, chỉ ghi khi đổi không khí>",
       "claim_ids": [
         "K01"
       ]
@@ -98,7 +98,7 @@
       "voice_text": "[thẻ cảm xúc] <lời đọc, viết đúng như miệng đọc>",
       "on_screen": "<chữ lớn ≤ 10 chữ>",
       "visual": "<ý đồ hình một câu>",
-      "delivery": "<tông, chỗ nhấn, chỗ nghỉ>",
+      "delivery": "<tông, chỗ nhấn, chỗ nghỉ>; nhạc: <cụm ngắn, chỉ ghi khi đổi không khí>",
       "claim_ids": [
         "K01"
       ]
@@ -112,7 +112,7 @@
       "voice_text": "[thẻ cảm xúc] <lời đọc, viết đúng như miệng đọc>",
       "on_screen": "<chữ lớn ≤ 10 chữ>",
       "visual": "<ý đồ hình một câu>",
-      "delivery": "<tông, chỗ nhấn, chỗ nghỉ>",
+      "delivery": "<tông, chỗ nhấn, chỗ nghỉ>; nhạc: <cụm ngắn, chỉ ghi khi đổi không khí>",
       "claim_ids": [
         "K01"
       ]

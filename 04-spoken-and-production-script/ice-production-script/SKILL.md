@@ -14,7 +14,7 @@ description: >-
    - Cấp script: `vibe` đã duyệt, `hook` nguyên văn, `vo` gồm `voice` (trùng Vxx của hướng kể), `tone`, `pace` theo bảng `00-orchestrator/ice-guided-workflow/references/vibes.md`, `tts_voice` (nếu đã có), `pronunciation`.
    - Khối `clarity` (V1.2, bắt buộc): `question`, `answer`, `steps` (2–5), `key_numbers` (≤ 5, nên ≤ 3), `terms` ("thuật ngữ: giải thích"). `qa.clarity` = true chỉ khi kiểm "xem lần đầu" đạt.
    - Khối `humor` (V1.3, bắt buộc): `level` và từng câu đùa (`segment`, `type`, `line` trích nguyên văn, `serves`), tối đa một câu mỗi đoạn. Xem `00-orchestrator/ice-guided-workflow/references/humor.md`.
-   - Mỗi đoạn: `beat`, `text` (lời đọc, viết như miệng đọc), `on_screen` (≤ 10 chữ), `visual` (ý đồ hình một câu), `voice_text` (đúng lời của `text` + thẻ cảm xúc), `delivery` (tông, nhấn, nghỉ), `claim_ids`, `seconds`.
+   - Mỗi đoạn: `beat`, `text` (lời đọc, viết như miệng đọc), `on_screen` (≤ 10 chữ), `visual` (ý đồ hình một câu), `voice_text` (đúng lời của `text` + thẻ cảm xúc), `delivery` (tông, nhấn, nghỉ; đoạn đổi không khí thì thêm `; nhạc: <cụm ngắn>`, câu chốt hài thêm `; ngắt nhạc trước: "<từ>"`, theo mẫu trong `references/script-vo.md`), `claim_ids`, `seconds`.
    - VB01: các beat đi theo dây dẫn biên tập trong `vibe-v3-hct.md` mục 1 (ưu tiên bản `private/`).
    - **Thẻ cảm xúc (V1.9, bắt buộc):** đọc `00-orchestrator/ice-guided-workflow/references/emotion.md`. Viết xong lời sạch rồi mới vẽ mạch cảm xúc và gắn thẻ; mỗi dòng mở bằng một thẻ; `text` không bao giờ có thẻ.
 2. Không viết cast bible, bối cảnh, góc máy, asset, continuity. Bộ Edit tự chọn hướng edit, style, nhạc, SFX, phụ đề.

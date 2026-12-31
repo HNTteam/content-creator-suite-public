@@ -32,9 +32,9 @@
     "blader-humanizer": {
       "repo": "https://github.com/blader/humanizer",
       "targetGroup": "03-vietnamese-writing-humanize",
-      "commit": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
-      "commitDate": "2026-12-20T08:47:45+09:00",
-      "syncedAt": "2026-12-20T15:44:15.746Z"
+      "commit": "4440bf266fc1958ed52729e830c0c9139f6dbfc3",
+      "commitDate": "2026-12-30T19:41:50+05:00",
+      "syncedAt": "2026-12-30T15:18:09.561Z"
     },
     "finolabs-vietnamizer": {
       "repo": "https://github.com/finolabs/vietnamizer",

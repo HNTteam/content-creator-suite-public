@@ -21,6 +21,7 @@
  */
 import {installPartner} from './scripts/lib/safe-github.mjs';
 import fs from 'node:fs';
+import {installCommand} from './scripts/lib/claude-command.mjs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -222,13 +223,24 @@ if (platforms.includes('antigravity') || platforms.includes('codex')) {
 }
 
 if (platforms.includes('claude')) {
+  installCommand(workspaceRoot, suiteRoot, 'content');
+  if (editSuite) {
+    installCommand(workspaceRoot, editSuite, 'edit');
+    const editConfig = readJson(path.join(editSuite, 'workspace.local.json'));
+    const shared = path.dirname(suiteRoot);
+    if (path.dirname(editSuite) === shared && path.resolve(editSuite, editConfig.workspaceRoot || '.') === shared
+        && editConfig.platforms?.includes('claude') && workspaceRoot === suiteRoot) {
+      installCommand(shared, suiteRoot, 'content');
+      installCommand(shared, editSuite, 'edit');
+    }
+  }
   const claudeSkillsDir = path.join(workspaceRoot, '.claude', 'skills');
   let mode = 'linked';
   removeBrokenLinks(claudeSkillsDir);
   for (const skill of discoveredSkills) {
     mode = linkOrCopySkill(skill.dir, path.join(claudeSkillsDir, skill.name));
   }
-  const claudeMd = `# Quy tắc Vận hành Content Creator Suite (Claude Code — Chuẩn Tiếng Việt)\n\nLuôn tuân thủ quy trình 3 cổng duyệt (G1 → G2 → G3) tại [AGENTS.md](./AGENTS.md) và sổ tay hệ thống tại [SYSTEM_GUIDE_VI.md](./${guideRel}).\nCác skill độc lập đã được nối tại \`.claude/skills/\` theo 7 bộ phận chuẩn hóa. Đầu ra cuối luôn là **script + voice over đúng vibe** (gói \`ice-handoff-3\`) bàn giao sang bộ Edit. Bản riêng đứng trước bản mẫu: trước khi đọc một file tham chiếu, kiểm tra \`private/<cùng đường dẫn>\`. Có thì đọc file đó thay cho file trong kho. File trong kho chỉ là bản mẫu chung. Khi người dùng bảo cập nhật bộ skill: chạy \`npm run update\`, không dùng \`git pull\`. Luôn giao tiếp, trình duyệt và viết nội dung bằng **Tiếng Việt tự nhiên**.\n`;
+  const claudeMd = `# Quy tắc Vận hành Content Creator Suite (Claude Code — Chuẩn Tiếng Việt)\n\nLuôn tuân thủ quy trình 3 cổng duyệt (G1 → G2 → G3) tại [AGENTS.md](./AGENTS.md). Bắt đầu bằng \`npm run -s next -- <ID>\` và chỉ đọc các file lệnh liệt kê.\nCác skill độc lập đã được nối tại \`.claude/skills/\` theo 7 bộ phận chuẩn hóa. Đầu ra cuối luôn là **script + voice over đúng vibe** (gói \`ice-handoff-3\`) bàn giao sang bộ Edit. Bản riêng đứng trước bản mẫu: trước khi đọc một file tham chiếu, kiểm tra \`private/<cùng đường dẫn>\`. Có thì đọc file đó thay cho file trong kho. File trong kho chỉ là bản mẫu chung. Khi người dùng bảo cập nhật bộ skill: chạy \`npm run update\`, không dùng \`git pull\`. Luôn giao tiếp, trình duyệt và viết nội dung bằng **Tiếng Việt tự nhiên**.\n`;
   writeGenerated(path.join(workspaceRoot, 'CLAUDE.md'), claudeMd);
   console.log(`  OK  Claude Code -> .claude/skills (${discoveredSkills.length} skills ${mode}) + CLAUDE.md`);
 }
@@ -243,7 +255,7 @@ alwaysApply: true
 
 Khi xử lý mọi yêu cầu tìm chủ đề, săn trend, nghiên cứu sâu, sáng tạo hook, viết kịch bản tiếng Việt hoặc xuất gói bàn giao video trong workspace này:
 1. Luôn giao tiếp, trình duyệt và viết nội dung bằng **Tiếng Việt tự nhiên, bản địa** (không nén kịch bản/caption theo Caveman).
-2. Đọc \`AGENTS.md\` ở thư mục gốc và sổ tay vận hành \`${guideRel}\`.
+2. Đọc \`AGENTS.md\` ở thư mục gốc rồi chạy lệnh \`next\` ghi trong đó; \`${guideRel}\` chỉ để tra cứu.
 3. Kích hoạt \`${routerRel}\` trước tiên, chọn đúng 1 trong 6 hướng trong \`${configRel}\` và chỉ nạp các skill của đúng công đoạn đang chạy.
 4. Tôn trọng tuyệt đối 3 cổng duyệt G1 → G2 → G3 và luôn dùng nút chọn click chuột (\`ask_question\`) khi chờ người dùng chốt.
 `;
@@ -257,8 +269,8 @@ const agentsMd = `# Quy tắc Vận hành Hệ thống Content Creator Suite (HC
 > File này được tự động sinh bởi \`install.mjs\` khi cài đặt; đừng sửa tay.
 > Chuyển thư mục đi đâu cũng dùng được: lệnh \`${suitePrefixCmd} run ice\` tự nối lại đường dẫn khi thấy vị trí đã đổi. Máy mới thì chạy \`install.cmd\` (Windows) hoặc \`install.sh\` một lần để tự cài phần còn thiếu.
 
-- **Sổ tay vận hành chi tiết 7 bộ phận & 3 cổng duyệt:** \`${guideRel}\`
-- **Master Prompt khởi chạy nhanh công việc:** \`${masterPromptRel}\`
+- **Bắt đầu mọi việc bằng \`${suitePrefixCmd} run -s next -- <ID>\`** (tập mới thì bỏ ID). Lệnh in đúng cổng đang dở, luật và các file cần đọc; **chỉ đọc những file đó**, mỗi file một lần trong phiên. Qua cổng thì chạy lại với \`--gon\`.
+- **Chỉ tra khi cần:** \`${masterPromptRel}\` (master prompt, prompt lẻ), \`${guideRel}\` (vai trò 7 bộ phận). Báo việc ngắn gọn; script và lời đọc luôn trình đủ.
 - **Ngôn ngữ thống nhất:** AI Agent luôn giao tiếp, phân tích, viết kịch bản và trình duyệt bằng **Tiếng Việt tự nhiên (Human-First Vietnamese)** — giữ nguyên tên kỹ thuật, ID (\`T01\`, \`H01\`, \`VB01\`), lệnh CLI và đường dẫn file.
 - **Giao diện hỏi–đáp dạng Click chuột (Bắt buộc):** Mọi điểm dừng ở 3 cổng duyệt (**G1 Chọn đề tài**, **G2 Chọn hướng kể & Hook**, **G3 Duyệt script + voice over**) bắt buộc dùng công cụ lựa chọn click chuột (\`ask_question\` / \`AskUserQuestion\`) đặt phương án khuyến nghị lên đầu.
 - **Bản riêng đứng trước bản mẫu:** trước khi đọc một file tham chiếu, kiểm tra \`private/<cùng đường dẫn>\`. Có thì đọc file đó thay cho file trong kho. File trong kho chỉ là bản mẫu chung.
@@ -268,19 +280,9 @@ const agentsMd = `# Quy tắc Vận hành Hệ thống Content Creator Suite (HC
 - **"Cài / cập nhật bộ skill":** làm theo \`AGENT-SETUP.md\` của bộ Content. Người dùng nói câu này, hoặc lệnh in \`[Cập nhật] Bộ Content có bản mới\`, thì chạy \`${suitePrefixCmd} run update\` (cập nhật cả bộ Edit nếu có), rồi báo dòng XONG / DỪNG và nhắc mở phiên mới. Không dùng \`git pull\`, không clone bản thứ hai, không xóa \`private/\` hay \`ice-workspace/\`. Cài thêm bộ Edit: \`node install.mjs --with-edit\`.
 - **Dự án mới:** \`${suitePrefixCmd} run ice -- new <ID> --profile cung-va-cau\`, luôn nằm ở \`ice-workspace/projects/<ID>\` của bộ Content. Dự án dựng: \`${suitePrefixCmd} run edit -- pipe:new --name <du-an> --track <huong>\`, nằm ở \`projects/<du-an>\` của bộ Edit. Máy chưa có tập nào thì xem tập mẫu trong \`examples/\`.
 
-## Bản đồ 7 Bộ phận Modular
-
-- \`00-orchestrator\`: Điều phối trung tâm (\`content-pipeline-router\`) & Smart Guided Workflow (\`ice-guided-workflow\`)
-- \`01-research-and-strategy\`: Trend Radar G1, Deep Research Evidence-First + Marketing & Social Research (GitHub)
-- \`02-hooks-and-creative\`: Creative Direction G2 (Hook, 15 Format, 10 Voice) + Social Hooks & Story/Dialogue/Humor (GitHub)
-- \`03-vietnamese-writing-humanize\`: Viết Human-First Tiếng Việt + 11 skill khử mùi AI / văn dịch tiếng Việt (GitHub)
-- \`04-spoken-and-production-script\`: Script + Voice Over G3 (\`script-vo\`) + Spoken Script & Video Scriptwriter (GitHub)
-- \`05-qa-and-editorial-memory\`: Kiểm duyệt 12 Hard Gates / Rubric 100 (\`ice-editorial-qa\`) & Học Biên tập Thích ứng V1.0.3 (\`ice-editorial-memory\`)
-- \`06-handoff-and-efficiency\`: Xuất gói \`ice-handoff-3\` và \`handoff\` vào bộ Edit + \`caveman-compress\` (chỉ dùng nội bộ, cấm nén kịch bản)
-
 ## Quy trình Bắt buộc (3 Cổng Duyệt G1 → G2 → G3)
 
-1. Luôn khởi động từ \`${routerRel}\` và \`00-orchestrator/ice-guided-workflow/SKILL.md\`.
+1. Khởi động bằng lệnh \`next\` ở trên. Bảng chọn hướng cho tập mới: \`${routerRel}\`; hợp đồng lệnh: \`00-orchestrator/ice-guided-workflow/SKILL.md\`.
 2. **Không nạp toàn bộ skill cùng lúc** — chỉ nạp các skill thuộc đúng công đoạn đang chạy theo \`${configRel}\`.
 3. Lưu toàn bộ trạng thái vào \`ice-workspace/\` qua \`${suitePrefixCmd} run ice -- <command>\` (không sửa file engine để lưu dữ liệu tập).
 4. Ghi nguyên văn phản hồi user bằng \`feedback\` trước khi \`reopen\`; gọi \`learn-context\` đúng \`--vibe\` trước mỗi cổng duyệt.

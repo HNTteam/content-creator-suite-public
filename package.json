@@ -9,6 +9,7 @@
     "setup:offline": "node install.mjs --offline",
     "update": "node scripts/update.mjs",
     "doctor": "node scripts/doctor.mjs",
+    "next": "node scripts/next.mjs",
     "ice": "node scripts/ice-runner.mjs",
     "ice:offline": "node scripts/ice-runner.mjs --offline",
     "learn:suggest": "node scripts/ice-runner.mjs --offline learn-suggest",
