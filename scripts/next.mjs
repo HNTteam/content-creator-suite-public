@@ -80,7 +80,7 @@ function main() {
   if (!args.includes('--gon')) out.push(parts.luat);
   const files = FILES[want].map((f) => resolveRef(f)).filter(Boolean);
   out.push(`CẦN ĐỌC Ở BƯỚC NÀY (đã tính bản riêng trong private/; file nào đã đọc trong phiên thì thôi)\n${files.map((f) => `- ${f} (${(fs.statSync(path.join(suiteRoot, f)).size / 1024).toFixed(0)} KB)`).join('\n') || '- Không có.'}`);
-  if (want === '1') out.push('Săn tin 48h đọc thêm hai skill `ice-auto-research-radar`, `ice-trend-radar`. Clone video mẫu đọc thêm `clone-video.md`.');
+  if (want === '1') out.push('Săn tin 48h đọc thêm hai skill `ice-auto-research-radar`, `ice-trend-radar`. Tra từ khóa: `topic-keywords`. Clone video mẫu đọc thêm `clone-video.md`.');
   out.push('Qua cổng thì chạy lại lệnh này với --gon để nhận bước sau. Không cần đọc cả MASTER_PROMPT_VI.md hay SYSTEM_GUIDE_VI.md.');
   console.log(out.join('\n\n'));
 }

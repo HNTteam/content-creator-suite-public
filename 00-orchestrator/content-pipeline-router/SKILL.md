@@ -35,7 +35,7 @@ Mọi hướng làm việc kết thúc ở **một gói script + voice over** (`
 
 ## 3. Lộ trình kích hoạt skill
 1. **Khởi động:** đọc `00-orchestrator/ice-guided-workflow/SKILL.md`; `npm run ice -- status <ID>` hoặc `new <ID> --profile cung-va-cau`; `learn-context --stage topic --vibe VB01`.
-2. **G1 — Chủ đề + vibe:** `01-research-and-strategy/ice-auto-research-radar` (săn tin 48h) + `ice-trend-radar` (hoặc G1-B với brief). Mỗi đề xuất ghi rõ vibe; dừng chọn bằng nút.
+2. **G1 — Chủ đề + vibe:** `01-research-and-strategy/ice-auto-research-radar` (săn tin 48h) + `ice-trend-radar` (hoặc G1-B với brief); `topic-keywords` khi cần câu hỏi thật của người xem, tiêu đề, hashtag. Mỗi đề xuất ghi rõ vibe; dừng chọn bằng nút.
 3. **G2 — Hướng kể + hook:** `ice-deep-research` (nguồn `Sxx`, Claim Ledger `Kxx`) + `02-hooks-and-creative/ice-creative-direction`. Mỗi phương án `Hxx` kèm 2 câu VO đọc thử đúng vibe. Dừng chọn bằng nút.
 4. **G3 — Script + VO:** `03-vietnamese-writing-humanize/ice-human-writing` (viết cho tai) + `04-spoken-and-production-script/ice-production-script` (contract `script-vo`) + `05-qa-and-editorial-memory/ice-editorial-qa`. `npm run ice -- review <ID>`; dừng duyệt bằng nút.
 5. **Bàn giao:** chỉ sau G3 được duyệt: `06-handoff-and-efficiency/ice-production-handoff` → `export <ID>` → `handoff <ID> --project <du-an-edit>`.

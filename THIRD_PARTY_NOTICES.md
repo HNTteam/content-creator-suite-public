@@ -23,4 +23,4 @@ Bộ này chép lại các skill cộng đồng dưới đây. Mỗi thư mục 
 
 **Viết lại từ ý tưởng của nguồn khác:** `00-orchestrator/ice-guided-workflow/references/storycraft.md` chắt lọc từ [jtydhr88/screenwriting-skills](https://github.com/jtydhr88/screenwriting-skills) (MIT, Copyright (c) 2026 Terry Jia; toàn văn ở `storycraft.LICENSE.txt` cạnh file đó).
 
-**Chỉ tham khảo phương pháp, không chép file:** [orchestra-research/AI-research-SKILLs](https://github.com/orchestra-research/AI-research-SKILLs).
+**Chỉ tham khảo phương pháp, không chép file:** [every-app/open-seo](https://github.com/every-app/open-seo) (MIT, Copyright (c) 2026 Ben Senescu) cho `topic-keywords`; [orchestra-research/AI-research-SKILLs](https://github.com/orchestra-research/AI-research-SKILLs).

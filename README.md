@@ -13,7 +13,7 @@ Cài (hoặc cập nhật) bộ skill này giúp mình: https://github.com/HNTte
 
 Bộ skill tiếng Việt cho AI Agent (Claude Code, Codex, Cursor, Antigravity): từ ý tưởng hoặc video mẫu đến **script + voice over có thẻ cảm xúc**, sẵn sàng bàn giao cho [bộ Edit](https://github.com/HNTteam/video-skills-suite-public).
 
-- 41 skill chia 7 bộ phận; mỗi lần chỉ nạp skill của công đoạn đang làm.
+- 42 skill chia 7 bộ phận; mỗi lần chỉ nạp skill của công đoạn đang làm.
 - Ba cổng duyệt: chủ đề (G1) → hướng kể và hook (G2) → script + voice over (G3). AI không tự duyệt thay bạn.
 - 12 vibe, kiểm chứng số liệu theo nguồn, kiểm trùng khi viết theo video mẫu, tự học từ góp ý.
 
@@ -47,7 +47,7 @@ Chuẩn biên tập trong kho là bản mẫu, hồ sơ mặc định tên là C
 ## Cấu trúc
 
 ```text
-00-orchestrator/ … 06-handoff-and-efficiency/   41 skill theo 7 bộ phận
+00-orchestrator/ … 06-handoff-and-efficiency/   42 skill theo 7 bộ phận
 engine/        CLI ice.py, mẫu JSON, danh sách thẻ cảm xúc
 scripts/       cài đặt, cập nhật, săn tin, đồng bộ skill
 examples/      tập mẫu hoàn chỉnh để xem một tập đạt chuẩn

@@ -39,7 +39,7 @@ Dùng `--offline` cho lần chạy không kiểm tra GitHub. Đồng bộ tự �
 | video-production-skills | [SterlingChin/video-production-skills](https://github.com/SterlingChin/video-production-skills) | [7c06790e9b](https://github.com/SterlingChin/video-production-skills/tree/7c06790e9bc1d83662b749b2fa09e62fe8c2b1ef) | Đã khớp |
 | caveman-internal | [juliusbrussee/caveman](https://github.com/juliusbrussee/caveman) | [95227c7c98](https://github.com/juliusbrussee/caveman/tree/95227c7c981aa64e97c2398cb3d704e2612fe4b7) | Đã khớp |
 
-## Danh mục 41 skill
+## Danh mục 42 skill
 
 Mục thuộc bộ chính không có nguồn cập nhật riêng trong danh sách tự động.
 
@@ -57,6 +57,7 @@ Mục thuộc bộ chính không có nguồn cập nhật riêng trong danh sác
 | [social-analytics-dashboard](./01-research-and-strategy/social-analytics-dashboard/SKILL.md) | 01-research-and-strategy | [charlie947/social-media-skills](https://github.com/charlie947/social-media-skills) |
 | [social-content-matrix](./01-research-and-strategy/social-content-matrix/SKILL.md) | 01-research-and-strategy | [charlie947/social-media-skills](https://github.com/charlie947/social-media-skills) |
 | [social-niche-research](./01-research-and-strategy/social-niche-research/SKILL.md) | 01-research-and-strategy | [charlie947/social-media-skills](https://github.com/charlie947/social-media-skills) |
+| [topic-keywords](./01-research-and-strategy/topic-keywords/SKILL.md) | 01-research-and-strategy | Bộ chính |
 | [ice-creative-direction](./02-hooks-and-creative/ice-creative-direction/SKILL.md) | 02-hooks-and-creative | Bộ chính |
 | [social-hook-generator](./02-hooks-and-creative/social-hook-generator/SKILL.md) | 02-hooks-and-creative | [charlie947/social-media-skills](https://github.com/charlie947/social-media-skills) |
 | [social-post-scorer](./02-hooks-and-creative/social-post-scorer/SKILL.md) | 02-hooks-and-creative | [charlie947/social-media-skills](https://github.com/charlie947/social-media-skills) |
@@ -91,6 +92,7 @@ Mục thuộc bộ chính không có nguồn cập nhật riêng trong danh sác
 
 Các nguồn này không tự thay mã khi đồng bộ tài liệu skill.
 
+- open-seo · [every-app/open-seo](https://github.com/every-app/open-seo) (ý tưởng cho `topic-keywords`)
 - ai-research-skills · [orchestra-research/AI-research-SKILLs](https://github.com/orchestra-research/AI-research-SKILLs)
 
 Tham khảo [Microsoft Defender](https://learn.microsoft.com/en-us/defender-endpoint/command-line-arguments-microsoft-defender-antivirus) và [npm ci](https://docs.npmjs.com/cli/v11/commands/npm-ci/).

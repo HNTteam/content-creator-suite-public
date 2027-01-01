@@ -106,6 +106,7 @@ BƯỚC 1 — G1: CHỦ ĐỀ + VIBE
   - Điều người xem cần biết trước để hiểu.
 - `ice-user-brief`, `vo-polish`, `script-vo-handoff`: một phiếu xác nhận gồm câu hỏi chính, tuyến C01–C10, lớp A/B/C, vibe, điều cần kiểm chứng.
 - `clone-video-mau`: đọc `clone-video.md`, hỏi kiểu clone bằng nút, chạy `npm run clone:sample -- [ID] --video <file hoặc link>`, trình bảng giải phẫu (nhịp nào giữ, nhịp nào đổi, chỗ nào không nên học) rồi đi tiếp như brief riêng.
+- Câu hỏi của khán giả lấy từ cách họ thật sự gõ: `npm run -s topic:keywords -- "<chủ đề>"` (skill `topic-keywords`). Lệnh không lấy được thì bỏ qua; không tự ghi số lượt tìm.
 - RIÊNG TVC / giới thiệu sản phẩm (đi theo `ice-user-brief`): mọi điều nói về sản phẩm phải có trong tài liệu nguồn, thiếu thì liệt kê và hỏi, không tự thêm. Không nói công dụng sức khỏe khi chưa có giấy phép quảng cáo. Không nhắc Cung và Cầu, không ép nối về hàng hóa. Đoạn kết là lời mời và thông tin bắt buộc trên nhãn.
 - Submit rồi DỪNG bằng nút cho tôi chọn.
 
@@ -147,6 +148,7 @@ BƯỚC 3 — G3: VIẾT SCRIPT + VOICE OVER
 - Kiểm "xem lần đầu": chỉ nghe lời, không nhìn hình, phải trả lời được đúng câu hỏi trong `clarity`. Câu đùa nào trượt bốn câu kiểm của `humor.md` thì cắt. Đọc to cả bài, câu nào ngoài đời không ai nói thì viết lại, rồi đối chiếu lại số liệu.
 - QA đủ 12/12 Hard Gates, Rubric ≥ 90, 3 câu khóa VIBE. Chấm trung thực; chưa đạt thì sửa, không nâng điểm.
 - `npm run ice -- submit [ID] script [file]` → `npm run ice -- review [ID]` → trình TOÀN VĂN: khung dễ hiểu, mạch cảm xúc, từng đoạn (timecode, lời, bản có thẻ, chữ lớn, ý đồ hình, cách đọc), lời liền mạch, QA.
+- Muốn nghe trước khi duyệt: `npm run vo:preview -- [ID]` đọc thử đoạn đầu, đưa tôi file nghe. Đây không phải giọng đã duyệt; chưa có bộ Edit thì bỏ qua.
 - DỪNG bằng nút: Duyệt G3 (Recommended) | Sửa theo góp ý | Đổi hướng kể (quay G2).
 
 BƯỚC 4 — BÀN GIAO BỘ EDIT (chỉ khi tôi bấm Duyệt G3)
@@ -160,6 +162,7 @@ BƯỚC 4 — BÀN GIAO BỘ EDIT (chỉ khi tôi bấm Duyệt G3)
 - Chưa có dự án thì `npm run edit -- pipe:new --name <du-an> --track <huong-edit> --title "<tiêu đề>"`.
 - `npm run ice -- handoff [ID] --project <du-an>`, rồi báo đường dẫn, danh sách file và lệnh tiếp theo: `npm run edit -- pipe:intake --project <du-an>`. Dừng ở đó: giọng, nhạc, hình làm bên bộ Edit theo Mục A của bên đó, qua ba cổng riêng.
 - Đưa tôi Bản ngắn của bộ Edit đã điền sẵn, trong một khung copy, mỗi mục một dòng, để tôi dán sang.
+- Gói đăng: viết `ice-workspace/projects/[ID]/goi-dang.md` theo skill `topic-keywords` gồm 3 tiêu đề, mô tả, 5–8 hashtag từ từ khóa thật. File riêng, không đổi lời đọc và gói đã xuất.
 - Nhắc bộ Edit đọc giọng từ `[ID]-voice-tagged.txt`; lệnh giọng báo thẻ lạ thì dùng `[ID]-voice-tagged-vi.txt`. Phụ đề luôn lấy lời sạch.
 
 BƯỚC 5 — TỰ HỌC (XUYÊN SUỐT)
@@ -314,7 +317,21 @@ CÁCH LÀM
 4. Luật tôi đồng ý thì chạy `lesson ... confirm` và báo skill nào đã được cập nhật.
 ```
 
-### 9. Cập nhật bộ skill và kiểm tra hệ thống
+### 9. Từ khóa và gói đăng
+```text
+Trong bộ Content Creator, dùng skill `topic-keywords`.
+
+THÔNG TIN
+- Chủ đề:
+- Mã tập (nếu cần gói đăng):
+
+CÁCH LÀM
+1. Chạy `npm run -s topic:keywords -- "<chủ đề>"`, nói rõ đây là gợi ý tìm kiếm, không có số lượt tìm.
+2. Gom thành 3–5 ý tập, mỗi ý một câu hỏi chính và các từ khóa đi cùng.
+3. Có mã tập đã duyệt G3: viết gói đăng (3 tiêu đề, mô tả, 5–8 hashtag), không đổi lời đọc.
+```
+
+### 10. Cập nhật bộ skill và kiểm tra hệ thống
 ```text
 Cập nhật bộ skill và kiểm tra hệ thống.
 

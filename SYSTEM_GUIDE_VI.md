@@ -2,7 +2,7 @@
 
 > **Đích đến:** đầu ra cuối của bộ Content chỉ là **script + voice over đúng vibe và hướng nội dung đã chọn** (gói `ice-handoff-3`), bàn giao vào `00-intake/script/` của dự án trong bộ Edit (`video-skills-suite`, tự tìm vị trí). Hình, nhạc, SFX, phụ đề, render là việc của bộ Edit.
 
-> Tài liệu chuẩn duy nhất bằng **Tiếng Việt** giúp mọi AI Agent (Antigravity, Claude Code, Codex, Cursor) vận hành bộ **Content Creator Suite** (7 bộ phận rõ ràng, 41 skill chuyên biệt, hồ sơ kênh mặc định **Cung và Cầu**, thay được bằng bản riêng trong `private/`, 15 nguồn GitHub tự động đồng bộ, 3 cổng duyệt G1/G2/G3).
+> Tài liệu chuẩn duy nhất bằng **Tiếng Việt** giúp mọi AI Agent (Antigravity, Claude Code, Codex, Cursor) vận hành bộ **Content Creator Suite** (7 bộ phận rõ ràng, 42 skill chuyên biệt, hồ sơ kênh mặc định **Cung và Cầu**, thay được bằng bản riêng trong `private/`, 15 nguồn GitHub tự động đồng bộ, 3 cổng duyệt G1/G2/G3).
 
 ---
 
@@ -22,7 +22,7 @@
 
 ---
 
-## II. Bản đồ Chi tiết 7 Bộ phận (41 Skill)
+## II. Bản đồ Chi tiết 7 Bộ phận (42 Skill)
 
 ### `00-orchestrator` — Điều phối Trung tâm (2 skill)
 - `content-pipeline-router`: Bộ não chọn 1 trong 6 hướng nội dung và gọi đúng skill theo công đoạn.

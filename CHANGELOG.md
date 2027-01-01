@@ -4,6 +4,8 @@ Khớp với bộ Edit có ba cổng duyệt và nhạc theo kịch bản:
 - Bàn giao không còn gọi `bgm:gen` ngay sau intake; bộ Edit chạy khi đã có bảng cảnh.
 - Bảng hướng edit dùng đúng tên hướng của bộ Edit; `cel-story-viet` là phong cách của `3d-cinematic`.
 - Master prompt có nhánh cho TVC và video một người kể ngoài kênh.
+- `topic:keywords`: người xem đang gõ gì trên YouTube và Google, gom theo ý định (miễn phí, không có số lượt tìm); skill `topic-keywords` dùng kết quả cho câu hỏi ở G1 và gói đăng sau G3.
+- `vo:preview`: nghe thử đoạn đầu trước khi duyệt G3, đọc bằng bộ Edit, không đổi trạng thái cổng.
 - Lệnh `npm run -s next -- <ID>` in đúng cổng đang dở, luật và file cần đọc (đã tính `private/`), thay cho việc nạp cả bộ tài liệu. Có bản master prompt ngắn; `AGENTS.md` rút gọn.
 
 # 1.11.1 — 2026-12-28

@@ -1,5 +1,5 @@
 {
-  "suite": "Hệ thống Content Creator Suite (đầu ra cuối: Script + Voice Over đúng vibe cho bộ Edit; 7 bộ phận, 41 skill, 6 hướng nội dung, 3 cổng duyệt G1/G2/G3, vòng tự học)",
+  "suite": "Hệ thống Content Creator Suite (đầu ra cuối: Script + Voice Over đúng vibe cho bộ Edit; 7 bộ phận, 42 skill, 6 hướng nội dung, 3 cổng duyệt G1/G2/G3, vòng tự học)",
   "version": "1.11.1",
   "iceEngineVersion": "1.7.1",
   "emotionGuide": "00-orchestrator/ice-guided-workflow/references/emotion.md",
@@ -55,6 +55,7 @@
         "00-orchestrator/ice-guided-workflow",
         "01-research-and-strategy/ice-trend-radar",
         "01-research-and-strategy/ice-auto-research-radar",
+        "01-research-and-strategy/topic-keywords",
         "01-research-and-strategy/ice-deep-research",
         "01-research-and-strategy/mkt-content-strategy",
         "01-research-and-strategy/social-niche-research",
@@ -85,6 +86,7 @@
         "00-orchestrator/ice-guided-workflow",
         "01-research-and-strategy/ice-trend-radar",
         "01-research-and-strategy/ice-auto-research-radar",
+        "01-research-and-strategy/topic-keywords",
         "01-research-and-strategy/ice-deep-research",
         "02-hooks-and-creative/ice-creative-direction",
         "03-vietnamese-writing-humanize/ice-human-writing",
@@ -151,6 +153,7 @@
       "skills": [
         "00-orchestrator/content-pipeline-router",
         "01-research-and-strategy/ice-auto-research-radar",
+        "01-research-and-strategy/topic-keywords",
         "01-research-and-strategy/mkt-content-strategy",
         "01-research-and-strategy/mkt-copywriting",
         "01-research-and-strategy/mkt-social",
@@ -176,6 +179,7 @@
         "00-orchestrator/ice-guided-workflow",
         "01-research-and-strategy/ice-trend-radar",
         "01-research-and-strategy/ice-auto-research-radar",
+        "01-research-and-strategy/topic-keywords",
         "01-research-and-strategy/ice-deep-research",
         "02-hooks-and-creative/ice-creative-direction",
         "03-vietnamese-writing-humanize/ice-human-writing",
