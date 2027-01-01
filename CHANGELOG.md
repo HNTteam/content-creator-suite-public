@@ -6,6 +6,10 @@ Khớp với bộ Edit có ba cổng duyệt và nhạc theo kịch bản:
 - Master prompt có nhánh cho TVC và video một người kể ngoài kênh.
 - `topic:keywords`: người xem đang gõ gì trên YouTube và Google, gom theo ý định (miễn phí, không có số lượt tìm); skill `topic-keywords` dùng kết quả cho câu hỏi ở G1 và gói đăng sau G3.
 - `vo:preview`: nghe thử đoạn đầu trước khi duyệt G3, đọc bằng bộ Edit, không đổi trạng thái cổng.
+- **Biết trước bộ Edit dựng được gì:** `edit:styles -- "<mô tả>"` hỏi danh mục phong cách của bộ Edit (không có bộ Edit thì dùng bản chụp `engine/edit-styles.json`). `ice edit-style` ghi lựa chọn; tập mới phải chọn hoặc ghi "để sau" mới duyệt được G1.
+- Phong cách đi theo tập: G2 và `lint --id` báo chỗ khó dựng (`edit_fit`, kèm cách sửa), gói xuất có `edit_style` và đúng khung hình, `handoff` dừng khi dự án Edit khác hướng.
+- Bài học từ phòng Edit lọc ý trùng và ưu tiên phong cách đang chọn.
+- `clean`: liệt kê bản nháp, file nghe thử, kết quả tra cứu quá 7 ngày; `--apply` mới chuyển vào thùng chờ.
 - Lệnh `npm run -s next -- <ID>` in đúng cổng đang dở, luật và file cần đọc (đã tính `private/`), thay cho việc nạp cả bộ tài liệu. Có bản master prompt ngắn; `AGENTS.md` rút gọn.
 
 # 1.11.1 — 2026-12-28

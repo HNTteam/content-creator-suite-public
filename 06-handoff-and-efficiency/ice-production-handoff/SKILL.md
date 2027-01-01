@@ -22,8 +22,8 @@ Gói trong `ice-workspace/projects/<ID>/exports/script-vNNN/` (bất biến):
 Bản dựng chi tiết (nếu có `production`): thêm `production-script.md`, `shot-list.csv` (schema `ice-handoff-2`).
 
 ## Bước 2 — Handoff vào bộ Edit
-1. Hỏi người dùng bằng nút: tên dự án Edit và hướng edit (đề xuất: hai nhân vật Cung & Cầu ở mọi vibe → `cartoon-edutainment` hoặc `editorial-mascot`; TVC, giới thiệu sản phẩm một người kể → `youtube-hyperframes`; VB02/VB11 → `youtube-hyperframes`, hoặc `3d-cinematic` thêm `--style cel-story-3d-viet` nếu muốn hoạt hình 3D; VB09 → `remotion-social`; có người quay → `talking-head-vi`).
-2. Nếu dự án chưa có, đưa lệnh (người dùng hoặc phiên Edit chạy): `npm run edit -- pipe:new --name <du-an> --track <huong-edit>`.
+1. Hỏi người dùng bằng nút tên dự án Edit. Phong cách đã chọn ở G1 nằm trong `edit_style` của gói (mã, hướng, khung, thứ cần có). Chưa chọn thì tra `npm run -s edit:styles -- "<mô tả>"`.
+2. Nếu dự án chưa có, đưa lệnh (người dùng hoặc phiên Edit chạy): `npm run edit -- pipe:new --name <du-an> --track <hướng> --style <mã>`. Dự án khác hướng với `edit_style` thì handoff dừng và in lệnh đúng.
 3. Chép gói:
    ```powershell
    npm run ice -- handoff <ID> --project <du-an> [--force]

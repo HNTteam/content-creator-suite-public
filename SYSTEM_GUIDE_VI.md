@@ -84,6 +84,9 @@
 | Quét RSS 48h local (Google News + 5 YouTube) | `npm run research:scan` |
 | Chạy HCT-ICE CLI | `npm run ice -- new E001 --profile cung-va-cau` |
 | Xuất gói script + VO sau G3 | `npm run ice -- export E001` |
+| Bộ Edit làm được phong cách này không | `npm run -s edit:styles -- "<mô tả>"` |
+| Ghi phong cách edit của tập | `npm run ice -- edit-style E001 --style <mã> --note "..."` |
+| Liệt kê bản nháp có thể dọn | `npm run clean` |
 | Bàn giao vào dự án Edit | `npm run ice -- handoff E001 --project <du-an>` |
 | Gợi ý luật từ góp ý lặp lại | `npm run learn:suggest` |
 | Ghi lại luật vào SKILL.md | `npm run learn:sync` |

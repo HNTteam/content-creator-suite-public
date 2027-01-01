@@ -13,7 +13,7 @@
 
 | Bước | Làm gì | Bạn duyệt |
 |---|---|---|
-| G1 | Chủ đề và vibe | Bấm nút |
+| G1 | Chủ đề, vibe và phong cách edit | Bấm nút |
 | G2 | Nghiên cứu, hướng kể, hook | Bấm nút |
 | G3 | Script + voice over có thẻ cảm xúc | Bấm nút |
 | Bàn giao | `export` → `handoff` sang bộ Edit | |
@@ -32,6 +32,7 @@ CẦN ĐIỀN
 KHÔNG BẮT BUỘC (trống thì hỏi tôi bằng nút)
 - Mã tập:
 - Vibe:
+- Phong cách edit:
 - Thời lượng và giọng:
 - Tài liệu nguồn:
 - Video mẫu:
@@ -56,6 +57,7 @@ BRIEF HOẶC BẢN NHÁP (có thì dán ngay dưới dòng này):
 | Loại tập | Tập của kênh, TVC hoặc giới thiệu sản phẩm, video cho kênh khác |
 | Hướng nội dung | `ice-full-episode`, `ice-user-brief`, `clone-video-mau`, `vo-polish`, `script-vo-handoff` (xem Mục C) |
 | Vibe | `VB01` đến `VB12`, đề xuất `VB01` (xem Mục C) |
+| Phong cách edit | Tả phim trông ra sao, VD: hoạt hình hai nhân vật, biểu đồ nến, TVC một người kể. Máy báo bộ Edit làm được chưa. Xem hết: `npm run -s edit:styles` |
 | Kênh | Trống thì dùng hồ sơ mặc định, có bản riêng trong `private/` thì dùng bản đó |
 | Thời lượng và giọng | VD: 60–75 giây, một người kể hoặc hai vai Cung và Cầu |
 | Tài liệu nguồn | Bắt buộc với TVC: công bố sản phẩm, nhãn, bảng giá, ảnh |
@@ -83,6 +85,7 @@ KHÔNG BẮT BUỘC (trống thì hỏi tôi bằng nút)
 - Loại tập:
 - Hướng nội dung:
 - Vibe:
+- Phong cách edit:
 - Kênh:
 - Thời lượng và giọng:
 - Tài liệu nguồn (bắt buộc với TVC):
@@ -95,7 +98,7 @@ BƯỚC 0 — KHỞI ĐỘNG
 1. Chạy `npm run -s next -- [ID]` (tập mới thì bỏ ID) để biết đang ở cổng nào và cần đọc file nào; lệnh đã tính sẵn bản riêng trong `private/`. Chỉ đọc các file ấy, mỗi file một lần trong phiên. File tham chiếu khác thì kiểm tra `private/<cùng đường dẫn>` trước.
 2. Còn thiếu Hướng nội dung, Vibe hoặc Thời lượng và giọng: mở MỘT bảng nút hỏi gộp, (Recommended) đặt đầu.
 3. Tập đã có thì làm tiếp từ cổng đang dở. Tập mới của kênh thì `npm run ice -- new [ID] --profile cung-va-cau`. TVC hoặc kênh khác thì đặt `--profile` tên riêng, chữ thường không dấu, để góp ý không lẫn vào kênh Cung và Cầu; mọi lệnh `learn-context` và `learn:suggest` của tập đó thêm `--profile` cùng tên.
-4. `npm run ice -- learn-context --stage topic --vibe [VBxx]`. Áp dụng ngay "confirmed_rules", khối "Bài học bắt buộc" cuối mỗi SKILL.md, mẫu golden, `vibe_stats` và `edit_room_lessons`.
+4. `npm run ice -- learn-context --stage topic --vibe [VBxx]`, tập đã chọn phong cách edit thì thêm `--id [ID]`. Áp dụng ngay "confirmed_rules", khối "Bài học bắt buộc" cuối mỗi SKILL.md, mẫu golden, `vibe_stats` và `edit_room_lessons`.
 5. Chỉ nạp skill của công đoạn đang làm, theo `pipeline.config.json`. Các file hướng dẫn viết nằm trong `00-orchestrator/ice-guided-workflow/references/` (dưới đây chỉ ghi tên file).
 
 BƯỚC 1 — G1: CHỦ ĐỀ + VIBE
@@ -108,12 +111,17 @@ BƯỚC 1 — G1: CHỦ ĐỀ + VIBE
 - `clone-video-mau`: đọc `clone-video.md`, hỏi kiểu clone bằng nút, chạy `npm run clone:sample -- [ID] --video <file hoặc link>`, trình bảng giải phẫu (nhịp nào giữ, nhịp nào đổi, chỗ nào không nên học) rồi đi tiếp như brief riêng.
 - Câu hỏi của khán giả lấy từ cách họ thật sự gõ: `npm run -s topic:keywords -- "<chủ đề>"` (skill `topic-keywords`). Lệnh không lấy được thì bỏ qua; không tự ghi số lượt tìm.
 - RIÊNG TVC / giới thiệu sản phẩm (đi theo `ice-user-brief`): mọi điều nói về sản phẩm phải có trong tài liệu nguồn, thiếu thì liệt kê và hỏi, không tự thêm. Không nói công dụng sức khỏe khi chưa có giấy phép quảng cáo. Không nhắc Cung và Cầu, không ép nối về hàng hóa. Đoạn kết là lời mời và thông tin bắt buộc trên nhãn.
-- Submit rồi DỪNG bằng nút cho tôi chọn.
+- PHONG CÁCH EDIT: tìm trong bộ Edit trước, không tự nghĩ ra. Chạy `npm run -s edit:styles -- "<mô tả hình>"` (thêm `--ratio 9:16`, `--cast 0|1|2|quay`), kể cả khi tôi đã ghi sẵn. Hỏi cùng bảng nút G1: phong cách khớp nhất (Recommended) | phong cách gần kề | Để sau. Nói rõ mức lệnh in ra:
+  - LÀM ĐƯỢC NGAY: nêu luật viết và thứ tôi phải đưa.
+  - CẦN BỔ SUNG: nêu thứ còn thiếu, tôi quyết.
+  - CHƯA CÓ: nói thẳng, đưa phong cách gần nhất, hoặc tìm skill bằng `npm run edit -- skills:hunt -- --style "<mô tả>"`. Không hứa là dựng được.
+- Submit rồi DỪNG bằng nút cho tôi chọn. Tôi chọn xong, ghi phong cách TRƯỚC khi approve: `npm run ice -- edit-style [ID] --style <mã> --ratio <khung> --note "<lời tôi>"`; để sau thì `--style chua-chon`.
 
 BƯỚC 2 — G2: NGHIÊN CỨU + HƯỚNG KỂ + HOOK
 - `learn-context --stage direction --vibe [VBxx]`. Nạp `ice-deep-research` + `ice-creative-direction`.
 - Kiểm chứng bằng nguồn sơ cấp (ICO, ICCO, USDA, EIA, IEA, USGS, CME, MXV, Fed/FCA…). Lập bảng nguồn Sxx và Claim Ledger Kxx, tách rõ fact / inference / illustration.
 - Theo mục A của `storycraft.md`: thử kể cả tập bằng một câu; tìm điều người xem đang tin và sự thật làm họ đổi ý.
+- Hướng kể phải dựng được bằng phong cách edit đã chọn: đúng số người nói, thời lượng, không cần thứ bộ Edit không làm được. Submit báo `edit_fit` thì sửa, hoặc nêu trong điểm đánh đổi.
 - Trình 2–4 hướng kể H01–H04 thật sự khác nhau. Mỗi hướng có:
   - Hook nguyên văn, format, voice V01–V10, thời lượng
   - Các beat, payoff, điểm đánh đổi
@@ -122,6 +130,7 @@ BƯỚC 2 — G2: NGHIÊN CỨU + HƯỚNG KỂ + HOOK
 - DỪNG bằng nút cho tôi chọn Hxx.
 
 BƯỚC 3 — G3: VIẾT SCRIPT + VOICE OVER
+- Phong cách edit còn để sau thì tra và chọn xong mới viết; duyệt G3 rồi muốn đổi phải `reopen`.
 - `learn-context --stage script --vibe [VBxx]`. Nạp `ice-human-writing` + `ice-production-script` + `ice-editorial-qa`. Đọc `natural.md`, `clarity.md`, `humor.md`, `emotion.md`; dùng để kiểm, không làm khuôn.
 
 3a. Viết lời sạch trước
@@ -133,7 +142,7 @@ BƯỚC 3 — G3: VIẾT SCRIPT + VOICE OVER
 
 3b. Chia đoạn, điền `engine/templates/script-vo.json`
 - `vo`: voice trùng Vxx đã chọn, tone + pace theo `vibes.md`, mã giọng cố định nếu bộ Edit đã có, cách đọc từ khó.
-- Mỗi đoạn: beat, `text` (lời sạch), chữ lớn ≤ 10 chữ, ý đồ hình một câu, cách đọc (`delivery`), claim_ids.
+- Mỗi đoạn: beat, `text` (lời sạch), chữ lớn ≤ 10 chữ, ý đồ hình một câu theo luật viết của phong cách edit, cách đọc (`delivery`), claim_ids.
 - Gợi ý nhạc ghi ở cuối `delivery`, đúng mẫu để bộ Edit chép thẳng: `; nhạc: <cụm ngắn>` ở 2–4 đoạn đổi không khí, đoạn khác bỏ trống; `; ngắt nhạc trước: "<từ trong lời>"` ở câu chốt hài. Cụm nên có một từ bộ Edit hiểu được: mộc mạc, căng thẳng, dí dỏm, công nghệ, giải thích, ấm áp, bí ẩn, kịch tính, buồn, tươi sáng. Không gắn gợi ý nhạc vào `voice_text`.
 - Khối `clarity` và `humor`. Tập clone thêm khối `clone`.
 
@@ -144,7 +153,7 @@ BƯỚC 3 — G3: VIẾT SCRIPT + VOICE OVER
 - Khoảnh khắc quan trọng dùng thẻ đọc chuẩn (mục C). Cười, thở dài tối đa khoảng 3 lần mỗi phút.
 
 3d. Kiểm rồi trình
-- `npm run ice -- lint [file]`: sửa hết cảnh báo có lý. Tập clone chạy thêm `npm run ice -- clone-check [ID] [file]`.
+- `npm run ice -- lint [file] --id [ID]`: sửa hết cảnh báo có lý. Dòng `edit_fit` là chỗ phong cách edit khó dựng, kèm cách sửa; không đổi nghĩa lời để chiều hình. Tập clone chạy thêm `npm run ice -- clone-check [ID] [file]`.
 - Kiểm "xem lần đầu": chỉ nghe lời, không nhìn hình, phải trả lời được đúng câu hỏi trong `clarity`. Câu đùa nào trượt bốn câu kiểm của `humor.md` thì cắt. Đọc to cả bài, câu nào ngoài đời không ai nói thì viết lại, rồi đối chiếu lại số liệu.
 - QA đủ 12/12 Hard Gates, Rubric ≥ 90, 3 câu khóa VIBE. Chấm trung thực; chưa đạt thì sửa, không nâng điểm.
 - `npm run ice -- submit [ID] script [file]` → `npm run ice -- review [ID]` → trình TOÀN VĂN: khung dễ hiểu, mạch cảm xúc, từng đoạn (timecode, lời, bản có thẻ, chữ lớn, ý đồ hình, cách đọc), lời liền mạch, QA.
@@ -153,13 +162,8 @@ BƯỚC 3 — G3: VIẾT SCRIPT + VOICE OVER
 
 BƯỚC 4 — BÀN GIAO BỘ EDIT (chỉ khi tôi bấm Duyệt G3)
 - `npm run ice -- approve [ID] script FINAL --note "<nguyên văn lời duyệt>"` → `npm run ice -- export [ID]`.
-- Hỏi bằng nút tên dự án Edit + hướng edit:
-  - Hai nhân vật Cung và Cầu, vibe nào cũng vậy → `cartoon-edutainment` hoặc `editorial-mascot`
-  - TVC, sản phẩm một người kể → `youtube-hyperframes`
-  - VB02/VB11 → `youtube-hyperframes`, muốn hoạt hình 3D thì `3d-cinematic` thêm `--style cel-story-3d-viet`
-  - VB09 → `remotion-social`
-  - Có người quay → `talking-head-vi`
-- Chưa có dự án thì `npm run edit -- pipe:new --name <du-an> --track <huong-edit> --title "<tiêu đề>"`.
+- Hỏi bằng nút tên dự án Edit. Phong cách đã chọn thì không hỏi lại.
+- Chưa có dự án thì `npm run edit -- pipe:new --name <du-an> --track <hướng> --style <mã> --title "<tiêu đề>"`; hướng và mã nằm trong `edit_style` của gói. Handoff báo lệch hướng thì làm theo lệnh nó in.
 - `npm run ice -- handoff [ID] --project <du-an>`, rồi báo đường dẫn, danh sách file và lệnh tiếp theo: `npm run edit -- pipe:intake --project <du-an>`. Dừng ở đó: giọng, nhạc, hình làm bên bộ Edit theo Mục A của bên đó, qua ba cổng riêng.
 - Đưa tôi Bản ngắn của bộ Edit đã điền sẵn, trong một khung copy, mỗi mục một dòng, để tôi dán sang.
 - Gói đăng: viết `ice-workspace/projects/[ID]/goi-dang.md` theo skill `topic-keywords` gồm 3 tiêu đề, mô tả, 5–8 hashtag từ từ khóa thật. File riêng, không đổi lời đọc và gói đã xuất.
@@ -169,6 +173,7 @@ BƯỚC 5 — TỰ HỌC (XUYÊN SUỐT)
 - Mỗi góp ý của tôi: `npm run ice -- feedback [ID] --stage <topic|direction|script> --note "<nguyên văn>"` TRƯỚC khi sửa hoặc reopen.
 - Sau khi duyệt G3: hỏi bằng nút có lưu làm mẫu chuẩn không → `npm run ice -- golden [ID] --note "<lý do>"`.
 - Cuối tập: `npm run learn:suggest`. Góp ý lặp ≥ 2 lần thì đề xuất một luật ngắn, hỏi bằng nút (Lưu thành luật | Chỉ áp dụng tập này | Bỏ qua). Tôi đồng ý mới chạy `lesson ... confirm`.
+- Dọn: `npm run clean` liệt kê bản nháp cũ, báo tôi dung lượng. Tôi đồng ý mới thêm `--apply` (vào thùng chờ, lấy lại được).
 
 LUẬT CỨNG
 - Không hô hào mua bán, không cam kết lợi nhuận, không bịa nguồn hay số liệu, không giả trải nghiệm cá nhân.
@@ -204,6 +209,7 @@ Trong bộ Content Creator, đọc Mục A của `MASTER_PROMPT_VI.md` và chạ
 THÔNG TIN
 - Mã tập:
 - Vibe:
+- Phong cách edit:
 - Thời lượng và giọng:
 
 CÁCH LÀM

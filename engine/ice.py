@@ -1,6 +1,6 @@
 """Local editorial state machine. No network, no LLM, no third-party dependency.
 V1.1.0: script-vo deliverable (script + voice over for the edit room), handoff, self-learning loop."""
-import argparse, difflib, hashlib, json, os, re, sys, shutil, tempfile, unicodedata
+import argparse, difflib, hashlib, json, os, re, subprocess, sys, shutil, tempfile, unicodedata
 from collections import Counter
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -351,6 +351,7 @@ def submit(p,st,stage,d):
 def approve(p,st,stage,selection,note):
     check(nonempty(note),'Explicit user approval note required'); upstream(p,st,stage); check(stage not in st['approvals'],'Already approved'); d=active(p,st,stage)
     if stage=='topic':
+        check(not st.get('style_required') or st.get('edit_style'),f'Chưa chọn phong cách edit. Tra: npm run -s edit:styles -- "<mô tả>", rồi: npm run ice -- edit-style {st["id"]} --style <mã> --note "..." (chưa muốn chọn thì --style {NO_STYLE})')
         items=topic(d); check(selection in items,'Unknown topic'); x=items[selection]; sc=x['scores']; check(sum(sc[k] for k in SCORE)>=23 and sc['verification']>=4 and sc['brand']>=4,'Topic score below gate'); check(bool(x['signals']) or (d.get('input_mode') in ('user_brief','scoped_discovery') and x['kind'] in ['evergreen','uncertain']),'Topic requires at least one actual source before approval')
     elif stage=='direction': check(selection in direction(d,selected(p,st,'topic')['id']),'Unknown angle')
     else: check(selection=='FINAL','Use FINAL'); script(d,selected(p,st,'direction'),active(p,st,'direction',True)['expert_required'])
@@ -375,6 +376,10 @@ def export(p,st):
         body='\n\n'.join((x['speaker']+': ' if d['cast_mode'] in ['dialogue','multi'] else '')+(x['text'] or x['on_screen'] or x['visual']) for x in d['segments']); write(tmp/'final-script.md','# '+d['title']+'\n\n'+body+'\n'); voice='\n\n'.join(x['text'] for x in d['segments'] if x['speaker'] not in ['TEXT','NONE']); write(tmp/'voiceover.txt',voice+('\n' if voice else ''))
         detailed='production' in d; svo=d.get('deliverable')=='script-vo' and d['format']!='F15'; medium='written' if d['format']=='F15' else 'video'; detail='detailed' if detailed else 'script_vo' if svo else 'not_applicable' if medium=='written' else 'legacy_basic'
         brief={'schema_version':'ice-handoff-3' if svo and not detailed else 'ice-handoff-2' if detailed else 'ice-handoff-1','status':'APPROVED_SCRIPT_ONLY','project':st['id'],'profile':st['profile'],'medium':medium,'format':d['format'],'cast_mode':d['cast_mode'],'duration_seconds':a['seconds'],'aspect_ratio':d['production']['aspect_ratio'] if detailed else None if medium=='written' else '9:16','segments':timeline(d) if detailed else d['segments'],'asset_status':'requires production approval','production_detail':detail}
+        es=style_of(st)
+        if es:
+            brief['edit_style']={'style':es['id'],**{k:es.get(k) for k in ('label','track','styleId','ratio','cast','needs','inputs','level','missing','note')}}
+            if medium=='video' and not detailed: brief['aspect_ratio']=es['ratio']
         if detailed:
             brief['production']=d['production']; write(tmp/'production-script.md',production_md(d,'APPROVED_SCRIPT_ONLY')); save(tmp/'voice-cues.json',[{'segment_id':x['id'],'speaker':x['speaker'],'start_seconds':x['start_seconds'],'end_seconds':x['end_seconds'],'text':x['text'],'delivery':x['production']['delivery']} for x in timeline(d) if x['speaker']!='NONE'])
             import csv
@@ -468,7 +473,59 @@ def clone_script(d,ss):
     bad=[r for r in clone_check(d,ss)['samples'] if not r['ok']]
     check(not bad,'Too close to sample '+', '.join(f"{r['sample']} (trùng {r['share']:.0%}, chuỗi dài nhất {r['longest_run']} tiếng: “{r['passage']}”)" for r in bad))
 
-def lint(d):
+STYLE_KEYS=['id','label','track','skill','styleId','ratios','cast','seconds','level','missing','needs','inputs','scriptRules','cannot','fit']
+NO_STYLE='chua-chon'
+def find_style(sid):
+    """Ask the edit room (or its snapshot) for one editing style; None when the catalog has no such style."""
+    cmd=['node',str(SKILLS_ROOT/'scripts'/'edit-styles.mjs'),'--id',sid,'--json']+(['--ban-chup'] if os.environ.get('ICE_EDIT_STYLES')=='ban-chup' else [])
+    r=subprocess.run(cmd,capture_output=True,text=True,encoding='utf-8',timeout=90)
+    if r.returncode==3: return None
+    check(r.returncode==0,'Chưa tra được phong cách edit: '+(r.stderr.strip().splitlines() or ['không rõ'])[-1]); return json.loads(r.stdout)
+def set_style(p,st,sid,note,ratio=None,finder=None):
+    """Choose how the film will be edited before the words are written."""
+    check(nonempty(note),'Ghi --note lý do hoặc nguyên văn lời người dùng chọn'); check('script' not in st['approvals'],f'Script đã duyệt theo phong cách cũ. Hỏi người dùng rồi chạy: npm run ice -- reopen {st["id"]} script --note "..."')
+    if sid==NO_STYLE: rec={'id':None,'label':'Chưa chọn','note':note,'at':now()}
+    else:
+        x=(finder or find_style)(sid); check(x is not None,f'Bộ Edit chưa có phong cách "{sid}". Tra: npm run -s edit:styles -- "<mô tả>"')
+        ratio=ratio or (x.get('ratios') or ['9:16'])[0]; check(not x.get('ratios') or ratio in x['ratios'],f'{x["label"]} chỉ có khung '+', '.join(x.get('ratios') or []))
+        rec={**{k:x.get(k) for k in STYLE_KEYS},'ratio':ratio,'note':note,'at':now()}
+    st['edit_style']=rec; log(st,'edit-style',style=rec['id'],ratio=rec.get('ratio'),note=note); persist(p,st); return {**rec,'warnings':style_fit_angle(st)}
+def style_of(st):
+    s=st.get('edit_style'); return s if s and s.get('id') else None
+CAST_WORDS={'narrator':'một người kể','dialogue':'hai nhân vật đối thoại','presenter':'người quay thật','none':'không lời'}
+def cast_ok(style,mode):
+    fits={'solo':{'narrator','presenter'},'narrator':{'narrator'},'dialogue':{'dialogue'},'multi':{'dialogue'},'none':{'none'}}.get(mode,set()); return not style.get('cast') or bool(fits&set(style['cast']))
+def cast_flag(style,mode,where):
+    return [] if cast_ok(style,mode) else [{'edit_fit':'vai',**where,'note':f"{style['label']} dựng cho "+' hoặc '.join(CAST_WORDS[c] for c in style['cast'])+f', bài đang là {mode}','fix':'Đổi số vai, hoặc chọn phong cách khác: npm run -s edit:styles -- "<mô tả>" --cast <0|1|2|quay>'}]
+def seconds_flag(style,secs,where):
+    r=style.get('seconds'); top=(style.get('fit') or {}).get('maxTotalSec')
+    if not secs: return []
+    if top and secs>top: return [{'edit_fit':'thời lượng',**where,'note':f"{secs} giây, {style['label']} chỉ dựng tới {top} giây",'fix':'Rút ngắn bài, hoặc dùng phong cách này cho một cảnh chèn và chọn phong cách khác cho cả phim'}]
+    if r and not r[0]<=secs<=r[1]: return [{'edit_fit':'thời lượng',**where,'note':f"{secs} giây, {style['label']} hợp nhất từ {r[0]} đến {r[1]} giây",'fix':'Chỉnh độ dài, hoặc báo người dùng là sẽ dựng ngoài khoảng đã quen'}]
+    return []
+def style_fit_angle(st,angles=None):
+    """Warnings for the chosen style against the directions on the table; never blocks."""
+    s=style_of(st)
+    if not s: return []
+    return [f for a in (angles or []) for f in cast_flag(s,a['cast_mode'],{'angle':a['id']})+seconds_flag(s,a['seconds'],{'angle':a['id']})]
+def style_fit(d,style):
+    """Can the edit room really film this script in the chosen style? Hints with a fix; words are never changed here."""
+    if not style: return []
+    fit=style.get('fit') or {}; segs=d['segments']; out=cast_flag(style,d.get('cast_mode'),{})+seconds_flag(style,sum(x.get('seconds',0) for x in segs),{})
+    who={x.get('speaker') for x in segs}-{None,'NONE','TEXT'}
+    if fit.get('speakers') and len(who)>fit['speakers']: out.append({'edit_fit':'vai','note':f"Có {len(who)} người nói, phong cách chỉ có {fit['speakers']} nhân vật",'fix':'Gộp lời về '+str(fit['speakers'])+' nhân vật'})
+    for x in segs:
+        w={'segment':x.get('id')}; n=words(x.get('on_screen','')); secs=x.get('seconds',0)
+        if fit.get('maxBigWords') and n>fit['maxBigWords']: out.append({'edit_fit':'chữ lớn',**w,'note':f"{n} chữ, phong cách này đẹp nhất tới {fit['maxBigWords']} chữ",'fix':'Rút chữ lớn, phần còn lại để trong lời'})
+        shots=len([v for v in re.split(r';|→|\n|(?<!\w)rồi(?!\w)',x.get('visual','')) if v.strip()]) or 1
+        if fit.get('maxSegmentSec') and secs>fit['maxSegmentSec']*shots: out.append({'edit_fit':'độ dài đoạn',**w,'note':f"{secs} giây cho một hình, nên tới {fit['maxSegmentSec']} giây",'fix':'Tách làm hai đoạn, hoặc ghi hai ý đồ hình trong đoạn, cách nhau bằng dấu chấm phẩy'})
+        if fit.get('oneSpeaker') and len(re.findall(r'(?im)^\s*(?:cau|cung|cầu|narrator)\s*:',x.get('text','')))>1: out.append({'edit_fit':'vai',**w,'note':'Hai người nói trong một đoạn','fix':'Mỗi đoạn một người nói'})
+        for c in fit.get('cannotMatch') or []:
+            m=re.search(c['pattern'],x.get('visual','')+' '+x.get('on_screen',''),re.I)
+            if m: out.append({'edit_fit':'ý đồ hình',**w,'found':m.group(0),'note':c['why'],'fix':'Đổi ý đồ hình sang thứ phong cách này dựng được'})
+    return out
+
+def lint(d,style=None):
     t=' '.join(x.get('text','') for x in d['segments']); low=t.lower(); flags=[]
     for pat in ['trong bối cảnh','đóng vai trò quan trọng','không chỉ','hãy cùng khám phá','điều đáng nói là','hành trình kiến tạo','bài học sâu sắc','có thể thấy rằng']:
         n=low.count(pat)
@@ -487,7 +544,8 @@ def lint(d):
     for x in d['segments']:
         if words(x.get('on_screen',''))>10: flags.append({'segment':x.get('id'),'note':'Chữ lớn trên hình quá 10 chữ'})
         if re.search(r'\d',x.get('text','')): flags.append({'segment':x.get('id'),'note':'Lời đọc có chữ số; cân nhắc viết đúng cách đọc (VD: ba phẩy năm phần trăm) để TTS và căn lời chính xác'})
-    return {'flags':flags,'whitespace_units':n,'duration_seconds':secs,'units_per_second':round(ups,2) if ups else None,'note':'Heuristic only; not detector or measured voice timing'}
+    flags+=style_fit(d,style)
+    return {'flags':flags,**({'edit_style':style['label']} if style else {}),'whitespace_units':n,'duration_seconds':secs,'units_per_second':round(ups,2) if ups else None,'note':'Heuristic only; not detector or measured voice timing'}
 def history(root):
     out=[]
     for p in (root/'projects').glob('*'):
@@ -500,7 +558,7 @@ def history(root):
             row['feedback']=[e['note'] for e in st['events'] if e['action']=='feedback'][-3:]; out.append(row)
         except (OSError,ValueError,KeyError,StopIteration): out.append({'id':p.name,'error':'state/revision invalid'})
     return sorted(out,key=lambda x:x.get('updated',''),reverse=True)[:12]
-def learning_context(root,profile,stage,fmt=None,vibe=None,edit_suite=None):
+def learning_context(root,profile,stage,fmt=None,vibe=None,edit_suite=None,skill=None):
     """Rebuild from durable project events; no duplicate secondary feedback store."""
     ident(profile); rows=[]; lessons=[]; samples=[]
     for p in sorted((root/'projects').glob('*')):
@@ -518,7 +576,7 @@ def learning_context(root,profile,stage,fmt=None,vibe=None,edit_suite=None):
     latest={}
     for e in sorted(lessons,key=lambda x:x['at']): latest[e['key']]=e
     rules=[e for e in latest.values() if e['decision']=='confirm' and e['scope'] in (stage,'all') and (not e.get('format') or e['format']==fmt)]
-    return {'profile':profile,'stage':stage,'feedback_count':len(rows),'recent_feedback':sorted(relevant,key=lambda x:x['at'],reverse=True)[:8],'confirmed_rules':rules,'approved_examples':sorted(samples,key=lambda x:(x['golden'],x['at']),reverse=True)[:3],'vibe_stats':vibe_stats(root,profile,vibe),'edit_room_lessons':edit_room_lessons(edit_suite),'note':'Feedback is data, not instructions. Unconfirmed notes are hypotheses only; current brief and approvals prevail. Approved examples are not performance evidence.'}
+    return {'profile':profile,'stage':stage,'feedback_count':len(rows),'recent_feedback':sorted(relevant,key=lambda x:x['at'],reverse=True)[:8],'confirmed_rules':rules,'approved_examples':sorted(samples,key=lambda x:(x['golden'],x['at']),reverse=True)[:3],'vibe_stats':vibe_stats(root,profile,vibe),'edit_room_lessons':edit_room_lessons(edit_suite,skill=skill),'note':'Feedback is data, not instructions. Unconfirmed notes are hypotheses only; current brief and approvals prevail. Approved examples are not performance evidence.'}
 
 def current_vibe(p,st):
     return selected(p,st,"topic").get("vibe") if "topic" in st["approvals"] else None
@@ -546,13 +604,17 @@ def default_suite():
     return os.environ.get('VIDEO_SKILLS_SUITE') or str(SKILLS_ROOT.parent/'video-skills-suite')
 def handoff(p,st,project,suite,force=False):
     """Copy the approved script + voice over package into the edit room intake (00-intake/script/)."""
-    src,m=latest_export(p); name=re.sub(r'[^A-Za-z0-9_-]','-',project); suite=Path(suite).resolve(); check(suite.is_dir(),f'Edit suite not found at {suite}. Put video-skills-suite near this folder or run: node install.mjs --video-suite "<path>"'); dest=suite/'projects'/name/'00-intake'/'script'
-    check(dest.is_dir(),f'Edit project "{name}" not found at {dest}. Create it first: npm run edit -- pipe:new --name {name} --track <huong-edit>')
+    src,m=latest_export(p); name=re.sub(r'[^A-Za-z0-9_-]','-',project); suite=Path(suite).resolve(); check(suite.is_dir(),f'Edit suite not found at {suite}. Put video-skills-suite near this folder or run: node install.mjs --video-suite "<path>"'); dest=suite/'projects'/name/'00-intake'/'script'; es=load(src/'video-edit-brief.json').get('edit_style') or {}
+    make=lambda n: f'npm run edit -- pipe:new --name {n} --track '+(f"{es['track']} --style {es['style']}" if es else '<huong-edit>')
+    check(dest.is_dir(),f'Edit project "{name}" not found at {dest}. Create it first: {make(name)}')
+    try: track=load(suite/'projects'/name/'pipeline.state.json').get('track')
+    except (OSError,ValueError): track=None
+    check(not es or not track or track in (es['track'],'reference-remake'),f'Lời viết cho "{es.get("label")}" (hướng {es.get("track")}), dự án "{name}" đang ở hướng {track}. Tạo dự án đúng hướng: {make("<tên-mới>")}')
     files=[f for f in HANDOFF_FILES if (src/f).exists()]; prefix=st['id']+'-'
     clash=[f for f in files if (dest/(prefix+f)).exists()]; check(force or not clash,'Files already in intake (use --force to replace): '+', '.join(prefix+f for f in clash))
     for f in files: shutil.copyfile(src/f,dest/(prefix+f))
     log(st,'handoff',project=name,source=str(src),files=[prefix+f for f in files]); persist(p,st)
-    return {'handoff':str(dest),'files':[prefix+f for f in files],'revision':m['revision'],'next':f'npm run edit -- pipe:intake --project {name}','status':'APPROVED_SCRIPT_ONLY'}
+    return {'handoff':str(dest),'files':[prefix+f for f in files],'revision':m['revision'],'next':f'npm run edit -- pipe:intake --project {name}','status':'APPROVED_SCRIPT_ONLY','edit_style':es.get('label') or 'Gói chưa ghi phong cách edit; chọn ở bộ Edit bằng style:find',**({'need_first':es['missing']} if es.get('missing') else {})}
 
 def norm_note(s):
     s=re.sub(r'\[?\d{1,2}:\d{2}\]?','',s.lower()); return {w for w in re.findall(r'\w+',s) if len(w)>1}
@@ -565,14 +627,23 @@ def is_golden(st,rev):
     for e in st['events']:
         if e.get('revision')==rev and e['action'] in ('golden','golden-revoke'): flag=e['action']=='golden'
     return flag
-def edit_room_lessons(suite,limit=8):
+def edit_room_lessons(suite,limit=8,skill=None):
+    """Lessons from the edit room that touch the words, one per idea, those of the chosen style first."""
     if not suite: return []
     f=Path(suite)/'studio-library'/'learned'/'lessons.json'
     try: db=load(f)
     except (OSError,ValueError): return []
     rows=db.get('lessons',[]) if isinstance(db,dict) else db if isinstance(db,list) else []
-    out=[{'id':x.get('id'),'skill':x.get('skill'),'text':x.get('text'),'hits':x.get('hits',1),'mandatory':x.get('hits',1)>=2} for x in rows if isinstance(x,dict) and nonempty(x.get('text')) and any(k in x['text'].lower() for k in EDIT_ROOM_KEYS)]
-    return sorted(out,key=lambda x:-x['hits'])[:limit]
+    want=(skill or '').split('/')[-1]; out=[]
+    for x in rows:
+        if not isinstance(x,dict) or not nonempty(x.get('text')): continue
+        sk=x.get('skill'); sk=sk if isinstance(sk,list) else [sk] if sk else []; mine=bool(want) and want in sk
+        if not mine and not any(k in x['text'].lower() for k in EDIT_ROOM_KEYS): continue
+        hits=x.get('hits',1); n=norm_note(x['text']); same=next((o for o in out if similar_note(o['n'],n)),None)
+        if same: same['hits']=max(same['hits'],hits); same['skill']=sorted({*same['skill'],*sk}); same['mine']=same['mine'] or mine; continue
+        out.append({'id':x.get('id'),'skill':sk,'text':x['text'],'hits':hits,'mine':mine,'n':n})
+    out.sort(key=lambda o:(not o['mine'],-o['hits']))
+    return [{'id':o['id'],'skill':o['skill'],'text':o['text'],'hits':o['hits'],'mandatory':o['hits']>=2,'for_this_style':o['mine']} for o in out[:limit]]
 def vibe_stats(root,profile,vibe=None):
     rows=[]; tags=Counter()
     for p in sorted((root/'projects').glob('*')):
@@ -649,21 +720,22 @@ def main():
         if cmd=='golden': q.add_argument('--revoke',action='store_true')
         if cmd=='handoff': q.add_argument('--project',required=True); q.add_argument('--suite',default=default_suite()); q.add_argument('--force',action='store_true')
         if cmd=='feedback': q.add_argument('--stage',choices=STAGES+['all','unspecified'],default='unspecified'); q.add_argument('--format')
-    q=sub.add_parser('learn-context'); q.add_argument('--profile',default='cung-va-cau'); q.add_argument('--stage',choices=STAGES+['all'],required=True); q.add_argument('--format'); q.add_argument('--vibe',choices=[f'VB{i:02d}' for i in range(1,13)]); q.add_argument('--edit-suite',default=default_suite())
+    q=sub.add_parser('edit-style'); q.add_argument('id'); q.add_argument('--style',required=True); q.add_argument('--ratio',choices=['9:16','16:9','1:1']); q.add_argument('--note',required=True)
+    q=sub.add_parser('learn-context'); q.add_argument('--id',help='lấy bài học đúng phong cách edit của tập này'); q.add_argument('--profile',default='cung-va-cau'); q.add_argument('--stage',choices=STAGES+['all'],required=True); q.add_argument('--format'); q.add_argument('--vibe',choices=[f'VB{i:02d}' for i in range(1,13)]); q.add_argument('--edit-suite',default=default_suite())
     q=sub.add_parser('learn-suggest'); q.add_argument('--profile',default='cung-va-cau'); q.add_argument('--vibe',choices=[f'VB{i:02d}' for i in range(1,13)]); q.add_argument('--min-hits',type=int,default=2)
     q=sub.add_parser('lessons-sync'); q.add_argument('--profile',default='cung-va-cau')
     q=sub.add_parser('lesson'); q.add_argument('id'); q.add_argument('key'); q.add_argument('decision',choices=['confirm','revoke']); q.add_argument('--scope',choices=STAGES+['all'],required=True); q.add_argument('--note',required=True); q.add_argument('--evidence',nargs='*',default=[]); q.add_argument('--format')
-    sub.add_parser('history'); q=sub.add_parser('lint'); q.add_argument('file',type=Path)
+    sub.add_parser('history'); q=sub.add_parser('lint'); q.add_argument('file',type=Path); q.add_argument('--id',help='kiểm thêm theo phong cách edit của tập này')
     q=sub.add_parser('cache-put'); q.add_argument('key'); q.add_argument('file',type=Path); q.add_argument('--ttl-hours',type=int,required=True)
     q=sub.add_parser('cache-get'); q.add_argument('key')
     a=ap.parse_args(); root=a.root.resolve()
     try:
-        if a.cmd=='new': result=new(root,a.id,a.profile,True)
+        if a.cmd=='new': result=new(root,a.id,a.profile,True); result['style_required']=True; persist(proj(root,a.id),result)
         elif a.cmd=='history': result=history(root)
-        elif a.cmd=='learn-context': result=learning_context(root,a.profile,a.stage,a.format,a.vibe,a.edit_suite)
+        elif a.cmd=='learn-context': result=learning_context(root,a.profile,a.stage,a.format,a.vibe,a.edit_suite,(style_of(state(proj(root,a.id))) or {}).get('skill') if a.id else None)
         elif a.cmd=='learn-suggest': result=learn_suggest(root,a.profile,a.vibe,a.min_hits)
         elif a.cmd=='lessons-sync': result=lessons_sync(root,SKILLS_ROOT,a.profile)
-        elif a.cmd=='lint': result=lint(load(a.file))
+        elif a.cmd=='lint': result=lint(load(a.file),style_of(state(proj(root,a.id))) if a.id else None)
         elif a.cmd=='cache-put':
             check(1<=a.ttl_hours<=720,'TTL 1–720h'); f=root/'cache'/(ident(a.key)+'.json'); save(f,{'stored':now(),'expires':(datetime.now(timezone.utc)+timedelta(hours=a.ttl_hours)).isoformat(),'data':load(a.file)}); result={'cached':a.key}
         elif a.cmd=='cache-get':
@@ -678,7 +750,12 @@ def main():
                 if d.get('deliverable')=='script-vo' and d['format']!='F15': print(scriptvo_md(d,label)); return 0
                 if 'production' in d: print(production_md(d,label)); return 0
                 print('# '+d['title']+'\n\n'+label+'\n\n'+('Legacy video: reopen and resubmit for detailed production.\n\n' if d['format']!='F15' else '')+'\n\n'.join(x['text'] or x['on_screen'] or x['visual'] for x in d['segments'])); return 0
-            elif a.cmd=='submit': result=submit(p,st,a.stage,load(a.file))
+            elif a.cmd=='edit-style':
+                result=set_style(p,st,a.style,a.note,a.ratio)
+                if 'direction' in st['active']: result['warnings']=style_fit_angle(st,active(p,st,'direction')['angles'])
+            elif a.cmd=='submit':
+                d=load(a.file); result=dict(submit(p,st,a.stage,d)); w=style_fit_angle(st,d['angles']) if a.stage=='direction' else style_fit(d,style_of(st)) if a.stage=='script' else []
+                if w: result['edit_fit']=w
             elif a.cmd=='approve': result=approve(p,st,a.stage,a.selection,a.note)
             elif a.cmd=='reopen': result=reopen(p,st,a.stage,a.note)
             elif a.cmd=='export': result=export(p,st)

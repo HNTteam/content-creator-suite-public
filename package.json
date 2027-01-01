@@ -18,6 +18,8 @@
     "research:scan": "node scripts/research-radar.mjs",
     "topic:keywords": "node scripts/topic-keywords.mjs",
     "vo:preview": "node scripts/vo-preview.mjs",
+    "edit:styles": "node scripts/edit-styles.mjs",
+    "clean": "node scripts/clean.mjs",
     "skills:sources": "node scripts/sync-upstream.mjs sources",
     "skills:check": "node scripts/sync-upstream.mjs check",
     "skills:auto": "node scripts/sync-upstream.mjs auto",

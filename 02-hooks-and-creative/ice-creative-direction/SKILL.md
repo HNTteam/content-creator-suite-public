@@ -20,6 +20,7 @@ description: Giai đoạn G2 — Sáng tạo 2–4 hướng kể (H01–H04) và
    - **Khuyến nghị:** đặt `(Recommended)` cho phương án dễ hiểu nhất trong các phương án đạt; nói rõ phương án hài/lạ hơn đánh đổi độ dễ hiểu ra sao.
    - **VO đọc thử (bắt buộc, V1.1):** 2 câu lời đọc mẫu ngay sau hook, viết đúng nhịp và kiểu câu của vibe đã khóa (`00-orchestrator/ice-guided-workflow/references/vibes.md`), để người dùng nghe được giọng trước khi chọn. Ghi thêm `tone` và `pace` dự kiến.
    - Ưu tiên format có voice over (F04 Voiceover, F05 Mini documentary, F06 Visual explainer, F12, F13) vì đầu ra cuối là script + VO cho bộ Edit; format có nhân vật vẫn dùng được nếu người dùng chọn.
+   - **Dựng được:** theo phong cách edit đã chọn ở G1 (`status <ID>` › `edit_style`: `cast`, `seconds`, `inputs`, `cannot`). Submit trả `edit_fit` thì sửa hoặc nêu trong đánh đổi.
 2. **Nguyên tắc Hook & Story Library:**
    - Hook 0–5s cho short-form; vào thẳng chuyện, không hứa quá dữ kiện trong Claim Ledger, không bịa số hay trải nghiệm ngôi "tôi" giả, không FOMO.
    - Kiểm tra đa dạng với 3–5 tập gần nhất (tránh trùng kiểu hook, thứ tự beat, sắc thái giọng, kiểu kết).

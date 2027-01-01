@@ -1,0 +1,1738 @@
+{
+  "schemaVersion": 1,
+  "snapshotDate": "2027-01-01",
+  "styles": [
+    {
+      "id": "editorial-mascot-paper",
+      "label": "Giấy biên tập và một mascot chibi",
+      "track": "editorial-mascot",
+      "skill": "11-viral-blueprints/editorial-mascot-reel",
+      "styleId": "editorial-mascot-paper",
+      "ratios": [
+        "9:16"
+      ],
+      "cast": [
+        "narrator"
+      ],
+      "seconds": [
+        30,
+        60
+      ],
+      "bestFor": "Reel kiến thức, mẹo, giải thích một khái niệm, so sánh đúng sai, không cần lộ mặt",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "node-track1",
+        "ffmpeg"
+      ],
+      "inputs": [],
+      "scriptRules": [
+        "Một người kể, một mascot",
+        "Mỗi cảnh 2,5 đến 4,5 giây, một ý",
+        "Chữ lớn mỗi cảnh 6 đến 10 chữ",
+        "Mỗi cảnh hợp một trong 5 thẻ: đóng dấu, đúng sai, cửa sổ lệnh, chồng thẻ, danh sách",
+        "Không dùng emoji trong chữ trên hình"
+      ],
+      "cannot": [
+        "Hai nhân vật đối thoại nhép miệng",
+        "Video ngang 16:9"
+      ],
+      "fit": {
+        "maxBigWords": 10,
+        "maxSegmentSec": 9
+      },
+      "keywords": [
+        "giấy biên tập",
+        "nền giấy kem",
+        "mascot chibi",
+        "một mascot",
+        "linh vật",
+        "mẹo nhanh",
+        "mẹo ai",
+        "editorial paper",
+        "thẻ đúng sai",
+        "checklist",
+        "giải thích khái niệm"
+      ]
+    },
+    {
+      "id": "cartoon-edutainment",
+      "label": "Hoạt hình hai nhân vật đối thoại",
+      "track": "cartoon-edutainment",
+      "skill": "11-viral-blueprints/cartoon-edutainment",
+      "styleId": null,
+      "ratios": [
+        "9:16",
+        "16:9"
+      ],
+      "cast": [
+        "dialogue"
+      ],
+      "seconds": [
+        30,
+        150
+      ],
+      "bestFor": "Kể chuyện kiến thức, tài chính bằng hai nhân vật hỏi đáp có nhép miệng",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "node-track1",
+        "ffmpeg",
+        "mascot"
+      ],
+      "inputs": [],
+      "scriptRules": [
+        "Mỗi đoạn một người nói, đổi người nói thì tách đoạn",
+        "Mỗi cảnh 2,5 đến 4 giây, không hình tĩnh quá 4 giây",
+        "Hai nhân vật hai giọng khác hẳn nhau",
+        "Ý đồ hình chọn trong 6 loại cảnh: đối thoại hai người, cận mặt, khung truyện tranh, bảng minh họa, cảnh hành động, kết",
+        "Phụ đề chạy 3 đến 4 chữ một cụm"
+      ],
+      "cannot": [
+        "Nhân vật mới chưa có bộ tranh tách lớp",
+        "Ba nhân vật nói trở lên",
+        "Quay người thật"
+      ],
+      "fit": {
+        "oneSpeaker": true,
+        "speakers": 2,
+        "maxBigWords": 10,
+        "maxSegmentSec": 9
+      },
+      "keywords": [
+        "hoạt hình hai nhân vật",
+        "hoạt hình kể chuyện",
+        "hai nhân vật đối thoại",
+        "đối thoại",
+        "mascot đối thoại",
+        "bò gấu",
+        "nhép miệng",
+        "lip-sync",
+        "cartoon",
+        "hoạt hình 2d",
+        "hỏi đáp"
+      ]
+    },
+    {
+      "id": "cel-story-3d-viet",
+      "label": "Kể chuyện 3D nét viền kiểu truyện tranh",
+      "track": "3d-cinematic",
+      "skill": "15-community-styles/cel-story-viet",
+      "styleId": null,
+      "ratios": [
+        "9:16",
+        "16:9"
+      ],
+      "cast": [
+        "narrator"
+      ],
+      "seconds": [
+        30,
+        90
+      ],
+      "bestFor": "Kể chuyện lịch sử, cuộc đời một người hay một nghề bằng cảnh 3D",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "ffmpeg",
+        "cel-story"
+      ],
+      "inputs": [],
+      "scriptRules": [
+        "Một người kể, mỗi câu một cảnh",
+        "45 đến 60 giây viết 10 đến 14 câu",
+        "Câu mở có mốc thời gian hoặc con số",
+        "Số liệu lịch sử kiểm bằng hai nguồn",
+        "Chữ nhấn trên hình 1 đến 3 từ"
+      ],
+      "cannot": [
+        "Hai nhân vật đối thoại nhép miệng"
+      ],
+      "fit": {
+        "maxBigWords": 6,
+        "maxSegmentSec": 9
+      },
+      "keywords": [
+        "kể chuyện 3d",
+        "hoạt hình 3d",
+        "lịch sử 3d",
+        "kể chuyện lịch sử",
+        "cuộc đời của",
+        "cel-shaded",
+        "toon 3d",
+        "3d viền đen",
+        "life of",
+        "pov lịch sử"
+      ]
+    },
+    {
+      "id": "ai-tips-talking-head",
+      "label": "Người quay thật, vài mẹo có thẻ câu lệnh",
+      "track": "talking-head-vi",
+      "skill": "11-viral-blueprints/ai-tips-talking-head",
+      "styleId": null,
+      "ratios": [
+        "9:16"
+      ],
+      "cast": [
+        "presenter"
+      ],
+      "bestFor": "Người nói trước máy chia sẻ vài mẹo, mỗi mẹo có câu lệnh và hình kết quả",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "node-track1",
+        "ffmpeg",
+        "python"
+      ],
+      "inputs": [
+        "video quay người nói"
+      ],
+      "scriptRules": [
+        "Mở đầu khoảng 12% thời lượng, thân 82%, kết 6%",
+        "Mỗi mẹo: dẫn 2 đến 4 giây, câu lệnh 5 đến 7 giây, kết quả 5 đến 7 giây, rồi chốt",
+        "Phụ đề 2 đến 4 chữ một cụm"
+      ],
+      "cannot": [
+        "Dựng khi chưa có video người nói"
+      ],
+      "fit": {},
+      "keywords": [
+        "người thật nói",
+        "người quay",
+        "nhiều mẹo",
+        "mẹo dùng ai",
+        "thẻ prompt",
+        "talking head mẹo"
+      ]
+    },
+    {
+      "id": "ai-listicle-talking-head",
+      "label": "Người quay thật, liệt kê từng mục kèm quay màn hình",
+      "track": "talking-head-vi",
+      "skill": "11-viral-blueprints/ai-listicle-talking-head",
+      "styleId": null,
+      "ratios": [
+        "9:16"
+      ],
+      "cast": [
+        "presenter"
+      ],
+      "bestFor": "Danh sách mã, công cụ, câu lệnh; người nói thu vào khung tròn",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "node-track1",
+        "ffmpeg",
+        "python"
+      ],
+      "inputs": [
+        "video quay người nói",
+        "quay màn hình từng mục"
+      ],
+      "scriptRules": [
+        "Mỗi mục 7 đến 15 giây",
+        "Mỗi mục có một ví dụ quay màn hình thật",
+        "Nêu tổng số mục ngay câu mở"
+      ],
+      "cannot": [
+        "Dựng khi chưa có video người nói"
+      ],
+      "fit": {},
+      "keywords": [
+        "người thật nói",
+        "liệt kê",
+        "listicle",
+        "câu lệnh bí mật",
+        "quay màn hình",
+        "khung tròn người nói"
+      ]
+    },
+    {
+      "id": "ai-tips-remotion",
+      "label": "Người quay thật, thẻ mẹo dựng bằng mã",
+      "track": "talking-head-vi",
+      "skill": "11-viral-blueprints/ai-tips-remotion",
+      "styleId": null,
+      "ratios": [
+        "9:16"
+      ],
+      "cast": [
+        "presenter"
+      ],
+      "bestFor": "Bản dựng mẹo có người nói thu nhỏ khi hiện câu lệnh và ảnh kết quả",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "node-track1",
+        "ffmpeg",
+        "python"
+      ],
+      "inputs": [
+        "video quay người nói"
+      ],
+      "scriptRules": [
+        "Mỗi mẹo đi theo thứ tự dẫn, câu lệnh, kết quả",
+        "Câu lệnh trên thẻ giữ ngắn để đọc kịp"
+      ],
+      "cannot": [
+        "Dựng khi chưa có video người nói"
+      ],
+      "fit": {},
+      "keywords": [
+        "người thật nói",
+        "thẻ mẹo",
+        "mẹo dùng ai",
+        "ảnh demo"
+      ]
+    },
+    {
+      "id": "talking-head-remotion-edit",
+      "label": "Người thật nói trước máy quay, có phụ đề",
+      "track": "talking-head-vi",
+      "skill": "11-viral-blueprints/talking-head-remotion-edit",
+      "styleId": null,
+      "ratios": [
+        "9:16"
+      ],
+      "cast": [
+        "presenter"
+      ],
+      "bestFor": "Video quay thô một người nói: cắt khoảng lặng, phụ đề từng chữ, zoom mặt, tiếng động",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "node-track1",
+        "ffmpeg",
+        "python"
+      ],
+      "inputs": [
+        "video quay người nói"
+      ],
+      "scriptRules": [
+        "Một người nói",
+        "Câu ngắn nói trọn một hơi để cắt sạch",
+        "Chừa chỗ cho hình chèn minh họa ở ý chính"
+      ],
+      "cannot": [
+        "Dựng khi chưa có video người nói",
+        "Sửa khuôn mặt hay miệng người quay"
+      ],
+      "fit": {},
+      "keywords": [
+        "người thật nói trước máy quay",
+        "nói trước máy quay",
+        "người quay có phụ đề",
+        "phụ đề karaoke",
+        "cắt khoảng lặng",
+        "cắt ậm ừ",
+        "talking head",
+        "lộ mặt",
+        "vlog chia sẻ"
+      ]
+    },
+    {
+      "id": "short-comments-over-gameplay",
+      "label": "Đọc bình luận ngắn trên nền trò chơi",
+      "track": "remotion-social",
+      "skill": "11-viral-blueprints/short-comments-over-gameplay",
+      "styleId": null,
+      "ratios": [
+        "9:16"
+      ],
+      "cast": [
+        "narrator"
+      ],
+      "seconds": [
+        20,
+        45
+      ],
+      "bestFor": "Chuỗi bình luận hài, mỗi bình luận một thẻ",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "node-track1",
+        "ffmpeg"
+      ],
+      "inputs": [
+        "clip trò chơi dọc 9:16",
+        "bình luận thật"
+      ],
+      "scriptRules": [
+        "Một câu chủ đề mở đầu",
+        "Bình luận thật, giữ nguyên văn",
+        "Câu hài nhất để cuối"
+      ],
+      "cannot": [
+        "Bịa bình luận"
+      ],
+      "fit": {},
+      "keywords": [
+        "đọc bình luận",
+        "bình luận ngắn",
+        "nền gameplay",
+        "nền trò chơi",
+        "comment gameplay"
+      ]
+    },
+    {
+      "id": "long-comments-over-gameplay",
+      "label": "Đọc bài đăng dài trên nền trò chơi",
+      "track": "remotion-social",
+      "skill": "11-viral-blueprints/long-comments-over-gameplay",
+      "styleId": null,
+      "ratios": [
+        "9:16"
+      ],
+      "cast": [
+        "narrator"
+      ],
+      "seconds": [
+        60,
+        150
+      ],
+      "bestFor": "Đọc trọn 2 đến 4 câu chuyện dài",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "node-track1",
+        "ffmpeg"
+      ],
+      "inputs": [
+        "clip trò chơi dọc 9:16",
+        "bài đăng thật"
+      ],
+      "scriptRules": [
+        "Mở bằng một câu hỏi",
+        "2 đến 4 bài, mỗi bài 25 đến 40 giây",
+        "Giữ nguyên văn bài đăng"
+      ],
+      "cannot": [
+        "Bịa bài đăng"
+      ],
+      "fit": {},
+      "keywords": [
+        "đọc bài đăng",
+        "bình luận dài",
+        "chuyện kể trên mạng",
+        "nền gameplay",
+        "nền trò chơi"
+      ]
+    },
+    {
+      "id": "comments-over-cooking-broll",
+      "label": "Đoạn chat và bình luận trên nền nấu ăn",
+      "track": "remotion-social",
+      "skill": "11-viral-blueprints/comments-over-cooking-broll",
+      "styleId": null,
+      "ratios": [
+        "9:16"
+      ],
+      "cast": [
+        "narrator"
+      ],
+      "seconds": [
+        45,
+        75
+      ],
+      "bestFor": "Chuyện đời thường kể qua ảnh chụp chat",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "node-track1",
+        "ffmpeg"
+      ],
+      "inputs": [
+        "clip nấu ăn",
+        "ảnh chụp chat và bình luận thật"
+      ],
+      "scriptRules": [
+        "Đoạn chat mở đầu chiếm khoảng một phần ba",
+        "Chat hiện dần từng tin",
+        "Dùng ảnh chụp thật, che tên người"
+      ],
+      "cannot": [
+        "Bịa đoạn chat"
+      ],
+      "fit": {},
+      "keywords": [
+        "nền nấu ăn",
+        "đoạn chat",
+        "ảnh chụp bình luận",
+        "cooking broll",
+        "tin nhắn lộ dần"
+      ]
+    },
+    {
+      "id": "youtube-hyperframes",
+      "label": "Dựng từ lời kể: số liệu, sản phẩm, màn hình",
+      "track": "youtube-hyperframes",
+      "skill": "13-hyperframes-ytb-edit/ytb-kit-edit",
+      "styleId": null,
+      "ratios": [
+        "16:9",
+        "9:16"
+      ],
+      "cast": [
+        "narrator"
+      ],
+      "bestFor": "TVC sản phẩm, số liệu, phân tích, video YouTube dựng từ giọng kể",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "ffmpeg",
+        "hyperframes",
+        "python"
+      ],
+      "inputs": [],
+      "scriptRules": [
+        "Một người kể",
+        "Câu ngắn nói trọn một hơi, mỗi câu một ý",
+        "Kết quả hoặc điểm bất ngờ hiện trước giây 15",
+        "Hình mới mỗi 2 đến 3 giây, không cảnh nào quá 4,5 giây",
+        "Chữ trên hình dùng đúng từ trong lời",
+        "Có ví dụ và con số thật"
+      ],
+      "cannot": [
+        "Hai nhân vật đối thoại nhép miệng"
+      ],
+      "fit": {
+        "maxBigWords": 10,
+        "maxSegmentSec": 12
+      },
+      "keywords": [
+        "tvc sản phẩm",
+        "tvc",
+        "quảng cáo sản phẩm",
+        "phim quảng cáo",
+        "số liệu một người kể",
+        "một người kể",
+        "một người kể chuyện",
+        "giới thiệu sản phẩm",
+        "cửa sổ web",
+        "youtube dài",
+        "voiceover"
+      ]
+    },
+    {
+      "id": "trading-chart",
+      "label": "Biểu đồ nến, phân tích kỹ thuật",
+      "track": "trading-chart",
+      "skill": "11-viral-blueprints/trading-chart",
+      "styleId": null,
+      "ratios": [
+        "9:16",
+        "1:1",
+        "16:9"
+      ],
+      "cast": [
+        "narrator",
+        "presenter"
+      ],
+      "bestFor": "Giải thích mẫu hình giá, hỗ trợ kháng cự, chỉ báo trên biểu đồ nến",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "node-track1",
+        "ffmpeg"
+      ],
+      "inputs": [
+        "dữ liệu giá CSV hoặc JSON, hoặc chấp nhận nến minh họa"
+      ],
+      "scriptRules": [
+        "Mỗi cảnh một biểu đồ, một ý",
+        "Mọi con số trên hình phải có trong lời",
+        "Viết thuật ngữ theo cách đọc tiếng Việt",
+        "Tối đa 4 cụm chữ trên một cảnh",
+        "Không hứa lãi, không khuyên mua bán",
+        "Nến minh họa phải ghi là minh họa"
+      ],
+      "cannot": [
+        "Hứa lợi nhuận hoặc khuyến nghị mua bán",
+        "Hai nhân vật đối thoại nhép miệng"
+      ],
+      "fit": {
+        "maxBigWords": 10,
+        "cannotMatch": [
+          {
+            "pattern": "cam kết lãi|chắc chắn (?:lãi|thắng|lời)|bao lãi|(?:hãy|nên) (?:mua|bán) ngay",
+            "why": "phong cách này chặn lời hứa lãi và khuyến nghị mua bán"
+          }
+        ]
+      },
+      "keywords": [
+        "biểu đồ nến",
+        "phân tích kỹ thuật",
+        "trading chart",
+        "candlestick",
+        "chứng khoán",
+        "crypto",
+        "forex",
+        "chỉ báo",
+        "rsi",
+        "macd",
+        "volume profile",
+        "smc",
+        "fvg",
+        "order block",
+        "hỗ trợ kháng cự",
+        "biểu đồ giá"
+      ]
+    },
+    {
+      "id": "anim-anthropic",
+      "label": "Chân trời cố định, đổi thế giới",
+      "track": "code-reel-animations",
+      "skill": "14-code-animation-styles/anim-anthropic",
+      "styleId": null,
+      "ratios": [
+        "9:16"
+      ],
+      "cast": [
+        "none",
+        "narrator"
+      ],
+      "seconds": [
+        3,
+        10
+      ],
+      "bestFor": "Cảnh mở trầm, điện ảnh, đổi nhiều thế giới quanh một đường chân trời",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "ffmpeg",
+        "anim-kit",
+        "python"
+      ],
+      "inputs": [],
+      "scriptRules": [
+        "Chỉ một ý cho một cảnh khoảng 4 giây",
+        "1 đến 3 câu chữ ngắn",
+        "Số trên hình phải đúng nguồn"
+      ],
+      "cannot": [
+        "Dựng trọn một tập có lời dài"
+      ],
+      "fit": {
+        "maxBigWords": 8,
+        "maxTotalSec": 15
+      },
+      "keywords": [
+        "chân trời cố định",
+        "phim ra mắt",
+        "locked horizon",
+        "anthropic"
+      ]
+    },
+    {
+      "id": "anim-breakdown",
+      "label": "Bung từng lớp máy móc 3D",
+      "track": "code-reel-animations",
+      "skill": "14-code-animation-styles/anim-breakdown",
+      "styleId": null,
+      "ratios": [
+        "9:16"
+      ],
+      "cast": [
+        "none",
+        "narrator"
+      ],
+      "seconds": [
+        3,
+        10
+      ],
+      "bestFor": "Cho thấy bên trong một thiết bị",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "ffmpeg",
+        "anim-kit",
+        "python"
+      ],
+      "inputs": [],
+      "scriptRules": [
+        "Chỉ một ý cho một cảnh khoảng 4 giây",
+        "1 đến 3 câu chữ ngắn",
+        "Số trên hình phải đúng nguồn"
+      ],
+      "cannot": [
+        "Dựng trọn một tập có lời dài"
+      ],
+      "fit": {
+        "maxBigWords": 8,
+        "maxTotalSec": 15
+      },
+      "keywords": [
+        "bung từng lớp",
+        "tháo rời",
+        "exploded view",
+        "bên trong máy"
+      ]
+    },
+    {
+      "id": "anim-dan-koe",
+      "label": "Nét trắng tối giản trên nền đen",
+      "track": "code-reel-animations",
+      "skill": "14-code-animation-styles/anim-dan-koe",
+      "styleId": null,
+      "ratios": [
+        "9:16"
+      ],
+      "cast": [
+        "none",
+        "narrator"
+      ],
+      "seconds": [
+        3,
+        10
+      ],
+      "bestFor": "Một ý tưởng phát triển, rẽ nhánh",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "ffmpeg",
+        "anim-kit",
+        "python"
+      ],
+      "inputs": [],
+      "scriptRules": [
+        "Chỉ một ý cho một cảnh khoảng 4 giây",
+        "1 đến 3 câu chữ ngắn",
+        "Số trên hình phải đúng nguồn"
+      ],
+      "cannot": [
+        "Dựng trọn một tập có lời dài"
+      ],
+      "fit": {
+        "maxBigWords": 8,
+        "maxTotalSec": 15
+      },
+      "keywords": [
+        "nét trắng nền đen",
+        "dan koe",
+        "cây rẽ nhánh",
+        "tối giản triết lý"
+      ]
+    },
+    {
+      "id": "anim-graph",
+      "label": "Số đếm và đường tăng trưởng",
+      "track": "code-reel-animations",
+      "skill": "14-code-animation-styles/anim-graph",
+      "styleId": null,
+      "ratios": [
+        "9:16"
+      ],
+      "cast": [
+        "none",
+        "narrator"
+      ],
+      "seconds": [
+        3,
+        10
+      ],
+      "bestFor": "Một con số tăng cùng đường đồ thị",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "ffmpeg",
+        "anim-kit",
+        "python"
+      ],
+      "inputs": [],
+      "scriptRules": [
+        "Chỉ một ý cho một cảnh khoảng 4 giây",
+        "1 đến 3 câu chữ ngắn",
+        "Số trên hình phải đúng nguồn"
+      ],
+      "cannot": [
+        "Dựng trọn một tập có lời dài"
+      ],
+      "fit": {
+        "maxBigWords": 8,
+        "maxTotalSec": 15
+      },
+      "keywords": [
+        "số đếm",
+        "đường tăng trưởng",
+        "đồ thị đường",
+        "line graph"
+      ]
+    },
+    {
+      "id": "anim-kurzgesagt",
+      "label": "Vũ trụ phẳng nhiều màu",
+      "track": "code-reel-animations",
+      "skill": "14-code-animation-styles/anim-kurzgesagt",
+      "styleId": null,
+      "ratios": [
+        "9:16"
+      ],
+      "cast": [
+        "none",
+        "narrator"
+      ],
+      "seconds": [
+        3,
+        10
+      ],
+      "bestFor": "So sánh kích thước, khoảng cách trong vũ trụ",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "ffmpeg",
+        "anim-kit",
+        "python"
+      ],
+      "inputs": [],
+      "scriptRules": [
+        "Chỉ một ý cho một cảnh khoảng 4 giây",
+        "1 đến 3 câu chữ ngắn",
+        "Số trên hình phải đúng nguồn"
+      ],
+      "cannot": [
+        "Dựng trọn một tập có lời dài"
+      ],
+      "fit": {
+        "maxBigWords": 8,
+        "maxTotalSec": 15
+      },
+      "keywords": [
+        "vũ trụ phẳng",
+        "kurzgesagt",
+        "hành tinh",
+        "không gian vũ trụ"
+      ]
+    },
+    {
+      "id": "anim-low-poly",
+      "label": "3D ít khối kiểu game đời đầu",
+      "track": "code-reel-animations",
+      "skill": "14-code-animation-styles/anim-low-poly",
+      "styleId": null,
+      "ratios": [
+        "9:16"
+      ],
+      "cast": [
+        "none",
+        "narrator"
+      ],
+      "seconds": [
+        3,
+        10
+      ],
+      "bestFor": "Cảnh 3D hoài cổ, giàu cảm xúc",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "ffmpeg",
+        "anim-kit",
+        "python"
+      ],
+      "inputs": [],
+      "scriptRules": [
+        "Chỉ một ý cho một cảnh khoảng 4 giây",
+        "1 đến 3 câu chữ ngắn",
+        "Số trên hình phải đúng nguồn"
+      ],
+      "cannot": [
+        "Dựng trọn một tập có lời dài"
+      ],
+      "fit": {
+        "maxBigWords": 8,
+        "maxTotalSec": 15
+      },
+      "keywords": [
+        "low poly",
+        "ít khối",
+        "ps1",
+        "n64"
+      ]
+    },
+    {
+      "id": "anim-map-route",
+      "label": "Bản đồ 3D vẽ đường đi",
+      "track": "code-reel-animations",
+      "skill": "14-code-animation-styles/anim-map-route",
+      "styleId": null,
+      "ratios": [
+        "9:16"
+      ],
+      "cast": [
+        "none",
+        "narrator"
+      ],
+      "seconds": [
+        3,
+        10
+      ],
+      "bestFor": "Một chuyến đi từ điểm này tới điểm kia",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "ffmpeg",
+        "anim-kit",
+        "python"
+      ],
+      "inputs": [],
+      "scriptRules": [
+        "Chỉ một ý cho một cảnh khoảng 4 giây",
+        "1 đến 3 câu chữ ngắn",
+        "Số trên hình phải đúng nguồn"
+      ],
+      "cannot": [
+        "Dựng trọn một tập có lời dài"
+      ],
+      "fit": {
+        "maxBigWords": 8,
+        "maxTotalSec": 15
+      },
+      "keywords": [
+        "bản đồ",
+        "đường đi",
+        "lộ trình",
+        "map route"
+      ]
+    },
+    {
+      "id": "anim-minecraft",
+      "label": "Thế giới khối vuông",
+      "track": "code-reel-animations",
+      "skill": "14-code-animation-styles/anim-minecraft",
+      "styleId": null,
+      "ratios": [
+        "9:16"
+      ],
+      "cast": [
+        "none",
+        "narrator"
+      ],
+      "seconds": [
+        3,
+        10
+      ],
+      "bestFor": "Xây dựng dần từng khối",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "ffmpeg",
+        "anim-kit",
+        "python"
+      ],
+      "inputs": [],
+      "scriptRules": [
+        "Chỉ một ý cho một cảnh khoảng 4 giây",
+        "1 đến 3 câu chữ ngắn",
+        "Số trên hình phải đúng nguồn"
+      ],
+      "cannot": [
+        "Dựng trọn một tập có lời dài"
+      ],
+      "fit": {
+        "maxBigWords": 8,
+        "maxTotalSec": 15
+      },
+      "keywords": [
+        "minecraft",
+        "khối vuông",
+        "voxel"
+      ]
+    },
+    {
+      "id": "anim-minimalistic-graphics",
+      "label": "Nét mảnh đen trắng, leo bậc",
+      "track": "code-reel-animations",
+      "skill": "14-code-animation-styles/anim-minimalistic-graphics",
+      "styleId": null,
+      "ratios": [
+        "9:16"
+      ],
+      "cast": [
+        "none",
+        "narrator"
+      ],
+      "seconds": [
+        3,
+        10
+      ],
+      "bestFor": "Tiến bộ từng bước",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "ffmpeg",
+        "anim-kit",
+        "python"
+      ],
+      "inputs": [],
+      "scriptRules": [
+        "Chỉ một ý cho một cảnh khoảng 4 giây",
+        "1 đến 3 câu chữ ngắn",
+        "Số trên hình phải đúng nguồn"
+      ],
+      "cannot": [
+        "Dựng trọn một tập có lời dài"
+      ],
+      "fit": {
+        "maxBigWords": 8,
+        "maxTotalSec": 15
+      },
+      "keywords": [
+        "nét mảnh đen trắng",
+        "leo bậc",
+        "line art tối giản"
+      ]
+    },
+    {
+      "id": "anim-ps2",
+      "label": "Cảnh game thế giới mở đời 2000",
+      "track": "code-reel-animations",
+      "skill": "14-code-animation-styles/anim-ps2",
+      "styleId": null,
+      "ratios": [
+        "9:16"
+      ],
+      "cast": [
+        "none",
+        "narrator"
+      ],
+      "seconds": [
+        3,
+        10
+      ],
+      "bestFor": "Cảnh hoài niệm kiểu game cũ",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "ffmpeg",
+        "anim-kit",
+        "python"
+      ],
+      "inputs": [],
+      "scriptRules": [
+        "Chỉ một ý cho một cảnh khoảng 4 giây",
+        "1 đến 3 câu chữ ngắn",
+        "Số trên hình phải đúng nguồn"
+      ],
+      "cannot": [
+        "Dựng trọn một tập có lời dài"
+      ],
+      "fit": {
+        "maxBigWords": 8,
+        "maxTotalSec": 15
+      },
+      "keywords": [
+        "ps2",
+        "game thế giới mở",
+        "tivi cũ"
+      ]
+    },
+    {
+      "id": "anim-roblox",
+      "label": "Nhân vật khối nhựa bo tròn",
+      "track": "code-reel-animations",
+      "skill": "14-code-animation-styles/anim-roblox",
+      "styleId": null,
+      "ratios": [
+        "9:16"
+      ],
+      "cast": [
+        "none",
+        "narrator"
+      ],
+      "seconds": [
+        3,
+        10
+      ],
+      "bestFor": "Tình huống hài trong lớp học, phòng ở",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "ffmpeg",
+        "anim-kit",
+        "python"
+      ],
+      "inputs": [],
+      "scriptRules": [
+        "Chỉ một ý cho một cảnh khoảng 4 giây",
+        "1 đến 3 câu chữ ngắn",
+        "Số trên hình phải đúng nguồn"
+      ],
+      "cannot": [
+        "Dựng trọn một tập có lời dài"
+      ],
+      "fit": {
+        "maxBigWords": 8,
+        "maxTotalSec": 15
+      },
+      "keywords": [
+        "roblox",
+        "nhân vật khối nhựa"
+      ]
+    },
+    {
+      "id": "anim-sims",
+      "label": "Ngôi nhà cắt tường kiểu mô phỏng cuộc sống",
+      "track": "code-reel-animations",
+      "skill": "14-code-animation-styles/anim-sims",
+      "styleId": null,
+      "ratios": [
+        "9:16"
+      ],
+      "cast": [
+        "none",
+        "narrator"
+      ],
+      "seconds": [
+        3,
+        10
+      ],
+      "bestFor": "Tình huống sinh hoạt trong nhà",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "ffmpeg",
+        "anim-kit",
+        "python"
+      ],
+      "inputs": [],
+      "scriptRules": [
+        "Chỉ một ý cho một cảnh khoảng 4 giây",
+        "1 đến 3 câu chữ ngắn",
+        "Số trên hình phải đúng nguồn"
+      ],
+      "cannot": [
+        "Dựng trọn một tập có lời dài"
+      ],
+      "fit": {
+        "maxBigWords": 8,
+        "maxTotalSec": 15
+      },
+      "keywords": [
+        "sims",
+        "mô phỏng cuộc sống",
+        "nhà cắt tường"
+      ]
+    },
+    {
+      "id": "anim-vox",
+      "label": "Cắt dán giấy kiểu báo chí",
+      "track": "code-reel-animations",
+      "skill": "14-code-animation-styles/anim-vox",
+      "styleId": null,
+      "ratios": [
+        "9:16"
+      ],
+      "cast": [
+        "none",
+        "narrator"
+      ],
+      "seconds": [
+        3,
+        10
+      ],
+      "bestFor": "Giải thích một sự kiện bằng bản đồ giấy và ảnh cắt",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "ffmpeg",
+        "anim-kit",
+        "python"
+      ],
+      "inputs": [],
+      "scriptRules": [
+        "Chỉ một ý cho một cảnh khoảng 4 giây",
+        "1 đến 3 câu chữ ngắn",
+        "Số trên hình phải đúng nguồn"
+      ],
+      "cannot": [
+        "Dựng trọn một tập có lời dài"
+      ],
+      "fit": {
+        "maxBigWords": 8,
+        "maxTotalSec": 15
+      },
+      "keywords": [
+        "vox",
+        "cắt giấy",
+        "cắt dán",
+        "collage",
+        "bàn làm việc báo chí"
+      ]
+    },
+    {
+      "id": "anim-stick-figure",
+      "label": "Người que giải thích, có lời",
+      "track": "code-reel-animations",
+      "skill": "14-code-animation-styles/anim-stick-figure",
+      "styleId": null,
+      "ratios": [
+        "9:16"
+      ],
+      "cast": [
+        "narrator"
+      ],
+      "seconds": [
+        30,
+        45
+      ],
+      "bestFor": "Giải thích một câu hỏi bằng người que, có giọng kể",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "ffmpeg",
+        "anim-kit",
+        "anim-voice"
+      ],
+      "inputs": [],
+      "scriptRules": [
+        "Mở bằng câu hỏi giả định",
+        "Mỗi câu một ý, mỗi cảnh 2 đến 4 giây",
+        "Có một cú xoay ở giữa và câu chốt trả lời câu mở",
+        "Chữ trên hình 1 đến 2 từ",
+        "Kiểm chứng mọi khẳng định"
+      ],
+      "cannot": [
+        "Hai nhân vật đối thoại nhép miệng"
+      ],
+      "fit": {
+        "maxBigWords": 4,
+        "maxSegmentSec": 9
+      },
+      "keywords": [
+        "người que",
+        "hình que",
+        "stick figure",
+        "điều gì xảy ra nếu"
+      ]
+    },
+    {
+      "id": "anim-zach-d-films",
+      "label": "3D giả định chuyện gì xảy ra nếu",
+      "track": "code-reel-animations",
+      "skill": "14-code-animation-styles/anim-zach-d-films",
+      "styleId": null,
+      "ratios": [
+        "9:16"
+      ],
+      "cast": [
+        "narrator"
+      ],
+      "seconds": [
+        10,
+        40
+      ],
+      "bestFor": "Giải thích cơ chế cơ thể, vật lý bằng cảnh 3D",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "ffmpeg",
+        "anim-kit",
+        "anim-voice"
+      ],
+      "inputs": [],
+      "scriptRules": [
+        "Mở bằng câu \"Nếu bạn…\"",
+        "Nêu điều nhiều người tưởng rồi lật lại",
+        "Cảnh 2 đến 4 giây, cảnh cơ chế dài nhất",
+        "Câu chốt trả lời câu mở"
+      ],
+      "cannot": [
+        "Hai nhân vật đối thoại nhép miệng"
+      ],
+      "fit": {
+        "maxBigWords": 6,
+        "maxSegmentSec": 9
+      },
+      "keywords": [
+        "zack d films",
+        "zach d films",
+        "chuyện gì xảy ra nếu",
+        "giả định 3d"
+      ]
+    },
+    {
+      "id": "reel-uu-dai-15s",
+      "label": "Reel ưu đãi 15 giây",
+      "track": "remotion-social",
+      "skill": "11-viral-blueprints/reel-uu-dai-15s",
+      "styleId": null,
+      "ratios": [
+        "9:16"
+      ],
+      "cast": [
+        "none"
+      ],
+      "seconds": [
+        15,
+        15
+      ],
+      "bestFor": "Quảng bá một ưu đãi có giá cũ, giá mới",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "node-track1",
+        "ffmpeg"
+      ],
+      "inputs": [
+        "giá cũ, giá mới, hạn ưu đãi thật"
+      ],
+      "scriptRules": [
+        "Đúng 15 giây",
+        "Câu mở tối đa khoảng 7 từ",
+        "Đúng 3 lợi ích, mỗi ý tối đa 6 từ",
+        "Giá và hạn phải là thật"
+      ],
+      "cannot": [
+        "Lời kể dài",
+        "Nhiều sản phẩm trong một video"
+      ],
+      "fit": {
+        "maxBigWords": 7,
+        "maxTotalSec": 15
+      },
+      "keywords": [
+        "ưu đãi",
+        "giảm giá",
+        "khuyến mãi",
+        "flash sale",
+        "giá cũ giá mới"
+      ]
+    },
+    {
+      "id": "ve-lo-dat-flycam",
+      "label": "Vẽ ranh, chia lô đất trên flycam",
+      "track": "remotion-social",
+      "skill": "11-viral-blueprints/ve-lo-dat-flycam",
+      "styleId": null,
+      "ratios": [
+        "9:16",
+        "16:9"
+      ],
+      "cast": [
+        "none",
+        "narrator"
+      ],
+      "bestFor": "Giới thiệu khu đất, lô đất có ranh và diện tích",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "node-track1",
+        "ffmpeg"
+      ],
+      "inputs": [
+        "ảnh hoặc video flycam",
+        "ranh và diện tích do khách cung cấp"
+      ],
+      "scriptRules": [
+        "Diện tích, kích thước lấy từ khách, không tự ước lượng",
+        "Mỗi lô một nhãn ngắn"
+      ],
+      "cannot": [
+        "Tự suy ra ranh pháp lý từ ảnh"
+      ],
+      "fit": {
+        "maxBigWords": 10
+      },
+      "keywords": [
+        "flycam",
+        "lô đất",
+        "ranh đất",
+        "bất động sản",
+        "chia lô",
+        "phân lô"
+      ]
+    },
+    {
+      "id": "motion-styles-20",
+      "label": "Thẻ chữ chuyển động 20 kiểu",
+      "track": "remotion-social",
+      "skill": "15-community-styles/motion-styles-20",
+      "styleId": null,
+      "ratios": [
+        "9:16",
+        "16:9",
+        "1:1"
+      ],
+      "cast": [
+        "none"
+      ],
+      "seconds": [
+        3,
+        8
+      ],
+      "bestFor": "Thẻ mở đầu, thẻ chuyển đoạn, cảnh chữ ngắn",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "node-track1",
+        "ffmpeg"
+      ],
+      "inputs": [],
+      "scriptRules": [
+        "Mỗi thẻ 3 đến 8 giây",
+        "1 đến 3 từ chính trên một thẻ"
+      ],
+      "cannot": [
+        "Dựng trọn một tập có lời dài"
+      ],
+      "fit": {
+        "maxBigWords": 6,
+        "maxTotalSec": 30
+      },
+      "keywords": [
+        "neon",
+        "glitch",
+        "split flap",
+        "bảng lật",
+        "retro vhs",
+        "vhs",
+        "glassmorphism",
+        "pixel art",
+        "art deco",
+        "blueprint",
+        "thẻ chữ",
+        "comic"
+      ]
+    },
+    {
+      "id": "remotion-motion-recipes",
+      "label": "Chữ động và công thức video xã hội",
+      "track": "remotion-social",
+      "skill": "05-video-engines/remotion-motion-recipes",
+      "styleId": null,
+      "ratios": [
+        "9:16",
+        "16:9",
+        "1:1"
+      ],
+      "cast": [
+        "narrator",
+        "none"
+      ],
+      "bestFor": "Chữ động, đếm ngược, biểu đồ cột, trích đánh giá, mở đầu và kết kênh",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "node-track1",
+        "ffmpeg"
+      ],
+      "inputs": [],
+      "scriptRules": [
+        "Mỗi màn chữ một ý ngắn",
+        "Số và trích dẫn phải là thật"
+      ],
+      "cannot": [
+        "Hai nhân vật đối thoại nhép miệng"
+      ],
+      "fit": {
+        "maxBigWords": 10
+      },
+      "keywords": [
+        "chữ động",
+        "kinetic typography",
+        "đếm ngược",
+        "bar chart race",
+        "biểu đồ cột",
+        "đánh giá khách hàng",
+        "tin nhắn chat",
+        "intro kênh",
+        "outro kênh",
+        "logo động",
+        "sóng âm podcast",
+        "lower third"
+      ]
+    },
+    {
+      "id": "so-do-ky-thuat",
+      "label": "Sơ đồ, thuật toán, giải thích mã",
+      "track": "motion-canvas-tech",
+      "skill": "05-video-engines/motion-canvas-engine",
+      "styleId": null,
+      "ratios": [
+        "16:9",
+        "9:16"
+      ],
+      "cast": [
+        "narrator"
+      ],
+      "bestFor": "Giải thích thuật toán, kiến trúc, quy trình bằng sơ đồ",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "node-track2",
+        "ffmpeg"
+      ],
+      "inputs": [],
+      "scriptRules": [
+        "Mỗi câu ứng với một bước trên sơ đồ",
+        "Gọi tên khối đúng như chữ trên hình"
+      ],
+      "cannot": [
+        "Nhân vật diễn xuất"
+      ],
+      "fit": {
+        "maxBigWords": 10
+      },
+      "keywords": [
+        "sơ đồ",
+        "thuật toán",
+        "kiến trúc hệ thống",
+        "giải thích code",
+        "quy trình",
+        "code walkthrough",
+        "lưu đồ"
+      ]
+    },
+    {
+      "id": "san-pham-3d",
+      "label": "Giới thiệu sản phẩm 3D",
+      "track": "3d-cinematic",
+      "skill": "06-3d-graphics/three-r3f-scene",
+      "styleId": null,
+      "ratios": [
+        "16:9",
+        "9:16"
+      ],
+      "cast": [
+        "none",
+        "narrator"
+      ],
+      "bestFor": "Sản phẩm xoay, camera bay qua cảnh 3D",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "node-track3",
+        "ffmpeg"
+      ],
+      "inputs": [
+        "mô hình 3D hoặc ảnh nhiều góc của sản phẩm"
+      ],
+      "scriptRules": [
+        "Mỗi câu một đặc điểm nhìn thấy được",
+        "Thông số lấy từ chủ sản phẩm"
+      ],
+      "cannot": [
+        "Nhân vật diễn xuất nhép miệng"
+      ],
+      "fit": {
+        "maxBigWords": 10
+      },
+      "keywords": [
+        "sản phẩm 3d",
+        "3d product",
+        "cảnh 3d",
+        "camera bay",
+        "mô hình 3d",
+        "render 3d"
+      ]
+    },
+    {
+      "id": "footage-nhanh",
+      "label": "Cắt ghép footage có sẵn",
+      "track": "fast-media",
+      "skill": "07-audio-media-render/ffmpeg-render-export",
+      "styleId": null,
+      "ratios": [
+        "9:16",
+        "16:9",
+        "1:1"
+      ],
+      "cast": [
+        "none",
+        "narrator"
+      ],
+      "bestFor": "Cắt ghép clip có sẵn, thêm thẻ tiêu đề, giọng và nhạc",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "ffmpeg"
+      ],
+      "inputs": [
+        "clip gốc"
+      ],
+      "scriptRules": [
+        "Lời chỉ mô tả thứ có trong clip"
+      ],
+      "cannot": [
+        "Tự tạo cảnh chưa quay",
+        "Nhân vật diễn xuất nhép miệng"
+      ],
+      "fit": {
+        "maxBigWords": 10
+      },
+      "keywords": [
+        "footage có sẵn",
+        "cắt ghép",
+        "ghép clip",
+        "trộn âm",
+        "đổi định dạng",
+        "title card",
+        "dựng nhanh"
+      ]
+    },
+    {
+      "id": "ke-chuyen-kien-thuc-16x9",
+      "label": "Kể chuyện kiến thức ngang, cắt dồn dập",
+      "track": "reference-remake",
+      "skill": "08-video-analysis-reverse/reference-clone",
+      "styleId": "ke-chuyen-kien-thuc-16x9",
+      "ratios": [
+        "16:9"
+      ],
+      "cast": [
+        "narrator"
+      ],
+      "seconds": [
+        300,
+        600
+      ],
+      "bestFor": "Video ngang kể chuyện kiến thức 5 đến 10 phút, nền sáng",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "node-track1",
+        "ffmpeg",
+        "style-file"
+      ],
+      "inputs": [],
+      "scriptRules": [
+        "Nhịp rất nhanh, khoảng 0,7 giây một hình",
+        "Bốn lần đổi hình trong 3 giây đầu",
+        "Lời liền mạch, không khoảng lặng"
+      ],
+      "cannot": [
+        "Reel dọc ngắn ít chữ"
+      ],
+      "fit": {},
+      "keywords": [
+        "kể chuyện kiến thức",
+        "cắt dồn dập",
+        "video ngang nhịp nhanh"
+      ]
+    },
+    {
+      "id": "kien-thuc-nen-toi-16x9",
+      "label": "Giải thích chậm rãi, nền tối",
+      "track": "reference-remake",
+      "skill": "08-video-analysis-reverse/reference-clone",
+      "styleId": "kien-thuc-nen-toi-16x9",
+      "ratios": [
+        "16:9"
+      ],
+      "cast": [
+        "narrator"
+      ],
+      "seconds": [
+        240,
+        360
+      ],
+      "bestFor": "Giải thích một vấn đề tài chính, đời sống 4 đến 6 phút",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "node-track1",
+        "ffmpeg",
+        "style-file"
+      ],
+      "inputs": [],
+      "scriptRules": [
+        "Khoảng 6,8 giây một hình",
+        "Có khoảng nghỉ giữa các ý"
+      ],
+      "cannot": [
+        "Hook giật nhanh kiểu reel dọc"
+      ],
+      "fit": {},
+      "keywords": [
+        "giải thích chậm rãi",
+        "nền tối",
+        "điềm tĩnh"
+      ]
+    },
+    {
+      "id": "hoat-hinh-2d-vui-1x1",
+      "label": "Hoạt hình 2D vui nhộn khung vuông",
+      "track": "reference-remake",
+      "skill": "08-video-analysis-reverse/reference-clone",
+      "styleId": "hoat-hinh-2d-vui-1x1",
+      "ratios": [
+        "1:1"
+      ],
+      "cast": [
+        "dialogue"
+      ],
+      "seconds": [
+        45,
+        75
+      ],
+      "bestFor": "Mẩu hoạt hình hài khung vuông khoảng 1 phút",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "node-track1",
+        "ffmpeg",
+        "mascot",
+        "style-file"
+      ],
+      "inputs": [],
+      "scriptRules": [
+        "Khoảng 4,3 giây một hình",
+        "Đổi người nói thì cắt thẳng"
+      ],
+      "cannot": [
+        "Nhiều chữ, nhiều số liệu trên hình"
+      ],
+      "fit": {
+        "oneSpeaker": true,
+        "speakers": 2,
+        "maxBigWords": 6
+      },
+      "keywords": [
+        "hoạt hình vuông",
+        "hoạt hình 2d vui",
+        "mẩu hài",
+        "1:1"
+      ]
+    },
+    {
+      "id": "reel-phan-tich-ky-thuat-9x16",
+      "label": "Reel phân tích kỹ thuật, một biểu đồ liền mạch",
+      "track": "trading-chart",
+      "skill": "11-viral-blueprints/trading-chart",
+      "styleId": "reel-phan-tich-ky-thuat-9x16",
+      "ratios": [
+        "9:16"
+      ],
+      "cast": [
+        "narrator"
+      ],
+      "bestFor": "Một mẫu hình giá trên một cảnh biểu đồ liền mạch",
+      "level": "CHƯA KIỂM TRÊN MÁY",
+      "missing": [],
+      "needs": [
+        "node-track1",
+        "ffmpeg",
+        "style-file"
+      ],
+      "inputs": [
+        "dữ liệu giá CSV hoặc JSON, hoặc chấp nhận nến minh họa"
+      ],
+      "scriptRules": [
+        "Một cảnh biểu đồ, chú thích vẽ dần theo lời",
+        "Không hứa lãi, không khuyên mua bán"
+      ],
+      "cannot": [
+        "Video không có biểu đồ",
+        "Hai nhân vật đối thoại nhép miệng"
+      ],
+      "fit": {
+        "maxBigWords": 10
+      },
+      "keywords": [
+        "một biểu đồ liền mạch",
+        "chú thích vẽ dần",
+        "phân tích kỹ thuật nền tối"
+      ]
+    }
+  ]
+}
